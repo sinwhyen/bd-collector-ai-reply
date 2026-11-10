@@ -1,0 +1,3 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');const c=fs.readFileSync('outputs/bd-collector-step1/content.js','utf8'),ctx={assert};vm.createContext(ctx);vm.runInContext(fs.readFileSync('outputs/bd-collector-step1/status-config.js','utf8')+`\nconst {SAMPLE_TYPES,OUTCOMES}=BDC_STATUS_CONFIG;\n`+c.slice(c.indexOf('  const cleanBatchCell'),c.indexOf('  const batchKey'))+`
+for(const line of ['ciel.qq\\t买样返款\\t已收货','abc\\t免费样品\\t破冰','def\\t买样返款\\t资质差暂不合作','ghi\\t第三方','\\u200bfoo  买样返款  已收货\\r\\n','bar\\t\\u3000买样返款\\u00a0\\t\\u200b第三方']){const row=parseBatch(line)[0];const result=batchAnnotation(row,'');assert(!result.note,line);assert(result.state,line);}
+`,ctx);console.log('四条指定数据及空白字符测试通过');

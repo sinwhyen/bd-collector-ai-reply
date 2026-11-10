@@ -1,0 +1,1 @@
+const fs=require('fs');const j=JSON.parse(fs.readFileSync('/Users/yunfankuajing/Downloads/肖巧玉_越南箱包_2026-11-03.json'));for(const r of j.records)for(const m of r.messages)for(const im of m.images||[])delete im.thumb;fs.writeFileSync('work/vn-bags/local-no-thumbs.json',JSON.stringify(j));

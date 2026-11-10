@@ -1,0 +1,240 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>mock invite</title>
+<style>
+  body{margin:0;font:14px sans-serif;height:100vh;display:flex}
+  .contact-list__ContactListContainer-x{width:18%;border-right:1px solid #ddd;padding:12px;box-sizing:border-box}
+  .shop{display:flex;gap:8px}.av0{width:32px;height:32px;border-radius:50%;background:#f90}
+  .contactCard-x{display:flex;gap:6px;align-items:center;padding:6px;cursor:pointer}
+  .contactCard-x img{width:24px;height:24px;border-radius:50%}
+  .chatRoom-x{flex:1;display:flex;flex-direction:column}
+  .chatRoomTopBar-x{height:44px;display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1px solid #eee;box-sizing:border-box}
+  .chatRoomTopBar-x img{width:28px;height:28px;border-radius:50%}
+  .chatd-scrollView{flex:1;overflow:auto}
+  .chatd-scrollView-content{padding:12px}
+  .m{margin:6px 0;display:flex}.m span{padding:6px 10px;border-radius:8px;background:#eee;max-width:60%}
+  .m.me{justify-content:flex-end}.m.me span{background:#cde}
+  .limitTip{color:#b42318;font-size:12px;padding:4px 8px}
+  .composer{border-top:1px solid #eee;display:flex;gap:8px;padding:8px}
+  .editor{flex:1;min-height:40px;border:1px solid #ccc;border-radius:6px;padding:6px}
+  #send.disabled{opacity:.4;cursor:not-allowed}
+  .right{width:28%;border-left:1px solid #ddd;padding:16px;box-sizing:border-box}
+  .rtabs{display:flex;gap:16px;margin-bottom:12px;font-size:13px}.tab-item{cursor:pointer;color:#666;padding:2px 4px}.tab-item-active{color:#000;font-weight:700;border-bottom:2px solid #000}
+  .psearch{display:flex;gap:6px;align-items:center}.arco-select{border:1px solid #ccc;padding:4px 8px;border-radius:4px;cursor:pointer;white-space:nowrap}
+  #pinput{flex:1;min-width:0}.search-icon{cursor:pointer}
+  .opts{position:absolute;background:#fff;border:1px solid #ccc;box-shadow:0 2px 8px rgba(0,0,0,.15);z-index:5}.opts li{list-style:none;padding:4px 12px;cursor:pointer}
+  .ptype-wrap{display:flex;gap:2px;align-items:center;border:1px solid #ccc;padding:3px 6px;border-radius:4px}.arrow-icon{cursor:pointer;font-size:12px}
+  .radio-pop{position:absolute;background:#fff;border:1px solid #ccc;box-shadow:0 2px 8px rgba(0,0,0,.15);z-index:5;padding:4px 0}.radio-row{display:block;padding:4px 12px;cursor:pointer}
+  .send-btn{color:#16a34a;cursor:pointer;margin-left:auto;align-self:flex-end}
+  .css .pcard-r .send-btn{display:none}.css .pcard-r:hover .send-btn{display:inline}
+  .pcard-r{display:flex;gap:8px;border:1px solid #eee;border-radius:6px;padding:6px;margin-top:8px;cursor:pointer;font-size:12px}.pcard-r img{width:48px;height:48px}
+  .pv{position:relative;display:inline-block;margin:0 8px}.pv img{width:56px;height:56px;object-fit:cover;border-radius:4px}.pv-close{position:absolute;top:-6px;right:-6px;background:#333;color:#fff;border-radius:50%;width:16px;height:16px;font-size:12px;line-height:16px;text-align:center;cursor:pointer}
+  .m img.big{width:120px;height:120px;display:block}
+  .avatar{width:72px;height:72px;border-radius:50%;display:block}
+  .cname{font-size:16px;font-weight:700;margin-top:8px}
+  .stat{display:flex;justify-content:space-between;font-size:13px;margin:4px 0}
+</style></head>
+<body>
+<div class="contact-list__ContactListContainer-x">
+  <div class="shop"><div class="av0"></div><div><div>Bao Daren TH</div><div style="font-size:12px;color:#888">亚洲/曼谷 (GMT+7)</div></div></div>
+  <div style="margin:6px 0">泰国</div>
+  <div style="font-size:11px;color:#999">ID</div>
+  <input id="search" placeholder="搜索用户" style="width:100%;margin-top:20px">
+  <div id="cards"></div>
+</div>
+<div class="chatRoom-x">
+  <div class="chatRoomTopBar-x"><img id="hav"><span class="uname-x" id="hname"></span></div>
+  <div class="chatd-scrollView"><div class="chatd-scrollView-content" id="msgs"></div></div>
+  <div id="bottom"></div>
+  <div class="composer"><div id="pvBox"></div><input type="file" id="fileIn" accept="image/*" hidden><div class="editor" id="ed" contenteditable="true"></div><button id="send" class="disabled">发送</button></div>
+</div>
+<div class="right" id="workbench-container">
+  <div class="pulse-tabs" style="font-size:12px;border:1px dashed #ccc;padding:4px;margin-bottom:6px"><div class="pulse-tabs-pane-title-content"><font>商品</font></div>
+    <div>推荐 <span>名称</span> <input id="pulseInput" placeholder="干扰搜索框"></div><div>ID:1737460981141440555 干扰商品</div></div>
+  <div class="core-tabs">
+  <div class="core-tabs-header" role="tablist">
+    <div class="core-tabs-header-title core-tabs-header-title-active" role="tab" id="core-tabs-0-tab-0" aria-selected="true" data-tab="profile"><span>个人主页</span></div>
+    <div class="core-tabs-header-title" role="tab" id="core-tabs-0-tab-1" aria-selected="false" data-tab="product"><span id="ptab">商品5 ⓘ</span></div>
+    <div class="core-tabs-header-title" role="tab" id="core-tabs-0-tab-2" aria-selected="false" data-tab="target"><span>定向合作 ⓘ</span></div>
+  </div>
+  <div class="core-tabs-content" style="position:relative;overflow:hidden">
+  <!-- 「定向合作」放在前面：也有一套搜索框 + 名称/ID 下拉 + 商品，隐藏时 aria-hidden=true 但仍有尺寸（挪到右边外面） -->
+  <div class="core-tabs-content-item" role="tabpanel" id="core-tabs-0-panel-2" aria-labelledby="core-tabs-0-tab-2" aria-hidden="true" data-pane="target" style="position:absolute;top:0;left:100%;width:100%">
+    <div class="psearch"><div class="core-select ptype-wrap" role="combobox" id="tselect"><span class="core-select-view-value">名称</span><span class="core-select-arrow-icon">^</span></div><span class="core-input-group"><input class="core-input" id="tinput" placeholder="按名称搜索"><span class="core-input-suffix"><svg width="12" height="12" class="search-icon" id="ticon"><circle cx="6" cy="6" r="4" stroke="#333" fill="none"/></svg></span></span></div>
+    <div class="pcard-r"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'/%3E"><div><div>定向合作商品</div><div>ID:1737460981141440100</div></div></div>
+  </div>
+  <div class="core-tabs-content-item" role="tabpanel" id="core-tabs-0-panel-0" aria-labelledby="core-tabs-0-tab-0" aria-hidden="false" data-pane="profile" id2="profilePane">
+    <div id="profilePane"><div id="card"></div><div style="margin-top:10px">备注 <input id="decoy" placeholder="给达人写备注"></div></div>
+  </div>
+  <div class="core-tabs-content-item" role="tabpanel" id="core-tabs-0-panel-1" aria-labelledby="core-tabs-0-tab-1" aria-hidden="true" data-pane="product" style="position:absolute;top:0;left:100%;width:100%">
+    <div id="prodPane"><div class="psearch"><div class="core-select ptype-wrap" role="combobox" id="pselect"><span class="core-select-view-value" id="ptype">名称</span><span class="core-select-arrow-icon" id="parrow">^</span></div><span class="core-input-group"><input class="core-input" id="pinput" placeholder="按名称搜索"><span class="core-input-suffix"><svg width="12" height="12" class="search-icon" id="picon"><circle cx="6" cy="6" r="4" stroke="#333" fill="none"/></svg></span></span></div>
+    <div id="presults"></div></div>
+  </div>
+  </div></div>
+</div>
+<script src="stub.js?v=mon4"></script>
+<script>
+  const q = new URLSearchParams(location.search);
+  const DEAD = q.get('deadclick') === '1';   // DOM click 无效，只有 React onClick 能发
+  const NOSEND = q.get('nosend') === '1';    // 点了也发不出去（测「发送未确认」）
+  const LIMITED = (q.get('limit') || '').split(',');  // 这些达人底部显示每周上限
+  const av = (c) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72"><circle cx="36" cy="36" r="36" fill="${c}"/></svg>`);
+  const COLORS = ['#c9a', '#9ac', '#ca9', '#a9c', '#9ca', '#cc9', '#99c'];
+  const C = ['alpha_t', 'beta_t', 'gamma_t', 'delta_t', 'eps_t', 'zeta_t', 'eta_t'].map((name, i) => ({ name, color: COLORS[i], msgs: [['c', 'hello from ' + name]] }));
+  window.C = C; window.__sent = []; window.__clicks = 0; window.__reactClicks = 0;
+  let cur = -1;
+  const setProps = (el, p) => { el['__reactProps$mock'] = p; };
+  function renderMsgs() { const el = document.getElementById('msgs'); el.innerHTML = cur < 0 ? '' : C[cur].msgs.map(([s, t]) => s === 'me-img' ? `<div class="m me"><span><img class="big" src="${t}"></span></div>` : s === 'me-prod' ? `<div class="m me"><span>🛍 ${t}<br>฿99</span></div>` : s === 'sys' ? `<div class="m" style="justify-content:center;color:#999;font-size:12px">${t}</div>` : `<div class="m ${s}"><span>${t.replace(/</g, '&lt;')}</span></div>`).join(''); }
+  function renderCard(c) {
+    document.getElementById('card').innerHTML = `<img class="avatar" src="${av(c.color)}"><div class="cname"><font><font>${c.name}</font></font></div>
+      <div style="font-size:12px;margin:4px 0">3 级</div><div class="stat"><span>粉丝数</span><span>1.2万</span></div>`;
+  }
+  const ed = () => document.getElementById('ed');
+  const btn = document.getElementById('send');
+  // STALE：模拟页面内部状态跟不上——清空后第一次输入不会让按钮变可用，要再编辑一次（比如补一个空格）才同步
+  const STALE = q.get('stale') === '1', ENTERONLY = q.get('enteronly') === '1', BROKEN = q.get('broken') === '1';
+  let edits = 0;
+  const NOPASTE = q.get('nopaste') === '1', NOPREVIEW = q.get('nopreview') === '1';
+  let pvUrl = '';
+  window.__imgSent = []; window.__prodSent = [];
+  function addPreview(file) {
+    if (NOPREVIEW) return;
+    pvUrl = URL.createObjectURL(file);
+    document.getElementById('pvBox').innerHTML = `<span class="pv"><img src="${pvUrl}"><span class="pv-close">×</span></span>`;
+    document.querySelector('.pv-close').addEventListener('click', () => { pvUrl = ''; document.getElementById('pvBox').innerHTML = ''; refreshBtn(); });
+    refreshBtn();
+  }
+  ed().addEventListener('paste', (e) => { if (NOPASTE) return; const f = e.clipboardData && e.clipboardData.files[0]; if (f) { e.preventDefault(); addPreview(f); } });
+  document.getElementById('fileIn').addEventListener('change', (e) => { const f = e.target.files[0]; if (f) addPreview(f); });
+  const refreshBtn = () => {
+    const has = !!ed().innerText.trim() || !!pvUrl;
+    if (!has) edits = 0;
+    btn.classList.toggle('disabled', !has || (STALE && edits < 2));
+  };
+  ed().addEventListener('input', () => { if (ed().innerText.trim()) edits++; refreshBtn(); });
+  ed().addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.keyCode === 13 && !BROKEN) { e.preventDefault(); window.__enter = (window.__enter || 0) + 1; doSend(); } });
+  function doSend() {
+    if (pvUrl && cur >= 0) { // 发图片
+      const u = pvUrl; window.__imgSent.push(C[cur].name); pvUrl = ''; document.getElementById('pvBox').innerHTML = ''; refreshBtn();
+      setTimeout(() => { C[cur].msgs.push(['me-img', u]); renderMsgs(); }, 500);
+      return;
+    }
+    const t = ed().innerText.trim(); if (!t || cur < 0) return;
+    window.__sent.push({ to: C[cur].name, text: t });
+    if (NOSEND) return;
+    setTimeout(() => { C[cur].msgs.push(['me', t]); ed().innerHTML = ''; refreshBtn(); renderMsgs(); }, 400); // 服务器回执稍有延迟
+  }
+  // 模拟 React：处理函数挂在 __reactProps$ 上，由根节点统一分发；DEAD 模式下像某些组件一样忽略脚本触发的点击（isTrusted=false）
+  btn.addEventListener('click', () => { window.__clicks++; });
+  setProps(btn, { onClick: () => { window.__handler++; if (!btn.classList.contains('disabled') && !ENTERONLY && !BROKEN) doSend(); } });
+  window.__handler = 0;
+  document.addEventListener('click', (e) => {
+    if (DEAD && !e.isTrusted) return;
+    for (let n = e.target; n; n = n.parentElement) { const p = n['__reactProps$mock']; if (p && typeof p.onClick === 'function') { p.onClick({}); break; } }
+  });
+  window.openConv = (i) => {
+    cur = i; const c = C[i];
+    document.getElementById('hav').src = av(c.color);
+    document.getElementById('hname').innerHTML = `<font>${c.name}</font>`;
+    const BLOCKED = (q.get('blocked') || '').split(','), ENBLOCK = (q.get('enblocked') || '').split(','), OLDLIM = (q.get('oldlimit') || '').split(','), WEEK5 = (q.get('week5') || '').split(',');
+    const comp = document.querySelector('.composer');
+    if (BLOCKED.includes(c.name) || ENBLOCK.includes(c.name)) {
+      // 被屏蔽：没有输入框，聊天内容和右侧资料卡都不刷新
+      comp.style.display = 'none';
+      document.getElementById('bottom').innerHTML = BLOCKED.includes(c.name)
+        ? `<div class="limitTip">你已被屏蔽，无法向 ${c.name} 发送消息。</div>`
+        : `<div class="limitTip">You have been blocked and can't send messages to ${c.name}.</div>`;
+      return;
+    }
+    comp.style.display = '';
+    document.getElementById('bottom').innerHTML = LIMITED.includes(c.name) ? '<div class="limitTip">你每周最多可以向未联系达人发送 20 条消息</div>'
+      : WEEK5.includes(c.name) ? '<div class="limitTip">你每周最多可以向未联系达人发送 5 条消息，下周一再试</div>' : '';
+    ed().innerHTML = ''; edits = 0; refreshBtn();
+    if (OLDLIM.includes(c.name) && !c.msgs.some(m => m[0] === 'sys')) c.msgs.push(['sys', '在达人回复之前，你最多可以发送 5 条消息']);
+    renderMsgs(); renderCard(c);
+  };
+  function renderCards(filter) {
+    const box = document.getElementById('cards'); box.innerHTML = '';
+    C.forEach((c, i) => {
+      if (filter && !c.name.includes(filter)) return;
+      const d = document.createElement('div'); d.className = 'contactCard-x';
+      d.innerHTML = `<img src="${av(c.color)}"><span class="uname-x">${c.name}</span>`;
+      setProps(d, { onClick: () => setTimeout(() => openConv(i), 200) });
+      box.appendChild(d);
+    });
+  }
+  const PRODUCTS = [{ id: '1737460981141440099', title: '复古链条斜挎包 小方包 女' }, { id: '1737460981141440100', title: '大容量托特包 通勤 帆布' }, { id: '1737460981141440101', title: '迷你水桶包 夏季 草编' }];
+  const SEQONLY = q.get('seqonly') === '1', NOTAB = q.get('notab') === '1';
+  const showTab = (t) => {
+    document.querySelectorAll('.core-tabs-header-title').forEach(x => { const on = x.dataset.tab === t; x.classList.toggle('core-tabs-header-title-active', on); x.setAttribute('aria-selected', on); });
+    // 显示的分页：正常排布；没显示的：aria-hidden=true，挪到右边外面（仍有尺寸）
+    document.querySelectorAll('.core-tabs-content-item').forEach(p => { const on = p.dataset.pane === t; p.setAttribute('aria-hidden', on ? 'false' : 'true'); p.style.cssText = on ? '' : 'position:absolute;top:0;left:100%;width:100%'; });
+    window.__tab = t;
+  };
+  window.__tabAttempts = []; window.__pulseClicks = 0;
+  // 真实页面：右侧这一排是 core-tabs，role=tab 元素上挂 React onClick（reactClick 一下就切）
+  document.querySelectorAll('.core-tabs-header-title').forEach(x => setProps(x, { onClick: () => { window.__tabAttempts.push(x.dataset.tab); showTab(x.dataset.tab); } }));
+  document.querySelector('.pulse-tabs-pane-title-content').addEventListener('click', () => window.__pulseClicks++);
+  const CSSHOVER = q.get('csshover') === '1', NOSENDBTN = q.get('nosendbtn') === '1', NOSWITCH = q.get('noswitch') === '1';
+  if (CSSHOVER) document.body.classList.add('css');
+  const ptype = document.getElementById('ptype');
+  window.__arrowClicks = 0; window.__cardClicks = 0;
+  // 0.9.10 模拟：选项浮层一开始就渲染在 <body> 末尾（隐藏），按下鼠标（mousedown）才打开；只 click 打不开
+  const NOOPEN = q.get('noopen') === '1', NOID = q.get('noid') === '1', NOSELECT = q.get('noselect') === '1';
+  const pop = document.createElement('div');
+  pop.className = 'core-trigger-popup'; pop.style.cssText = 'position:absolute;display:none;background:#fff;border:1px solid #ccc;box-shadow:0 2px 8px rgba(0,0,0,.15);z-index:5;padding:4px 0';
+  pop.innerHTML = '<div class="core-select-popup">' + ['名称', ...(NOID ? [] : ['ID'])].map(v => `<label class="core-radio" role="radio" style="display:block;padding:4px 12px;cursor:pointer"><input type="radio" name="ptype2" ${v === '名称' ? 'checked' : ''}> <span>${v}</span></label>`).join('') + '</div>';
+  document.body.appendChild(pop);
+  const setOpen = (on) => { const r = document.getElementById('pselect').getBoundingClientRect(); pop.style.left = r.left + 'px'; pop.style.top = (r.bottom + 4) + 'px'; pop.style.display = on ? 'block' : 'none'; };
+  document.getElementById('pselect').addEventListener('mousedown', () => { window.__arrowClicks++; if (!NOOPEN) setOpen(pop.style.display === 'none'); });
+  pop.querySelectorAll('.core-radio').forEach(row => row.addEventListener('click', (e) => {
+    e.preventDefault();
+    const v = row.textContent.trim();
+    if (!NOSELECT) { ptype.textContent = v; document.getElementById('pinput').placeholder = v === 'ID' ? '按ID搜索' : '按名称搜索'; row.querySelector('input').checked = true; }
+    setOpen(false);
+  }));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelector('.radio-pop')?.remove(); });
+  const ALL = [...PRODUCTS, { id: '1737460981141440500', title: '链条腋下包' }, { id: '1737460981141440501', title: '编织托特包' }];
+  function renderResults(list) {
+    document.getElementById('ptab').textContent = `商品${list.length} ⓘ`;
+    const box = document.getElementById('presults'); box.innerHTML = '';
+    for (const p of list) {
+      const d = document.createElement('div'); d.className = 'pcard-r';
+      d.innerHTML = `<img src="${av('#e9a')}"><div><div>${p.title}</div><div>฿99</div><div>库存 120</div><div style="color:#aaa">ID:<span>\u200b${p.id}</span></div></div>` + (CSSHOVER && !NOSENDBTN ? '<span class="send-btn">发送</span>' : '');
+      d.addEventListener('click', (e) => { if (!e.target.closest('.send-btn')) window.__cardClicks++; }); // 点卡片本身不发送
+      const send = () => { window.__prodSent.push(p.id); setTimeout(() => { C[cur].msgs.push(['me-prod', p.title]); renderMsgs(); }, 500); };
+      if (CSSHOVER) { const b = d.querySelector('.send-btn'); if (b) setProps(b, { onClick: send }); }
+      else if (!NOSENDBTN) {
+        // 鼠标移上去才出现「发送」（React onMouseEnter 靠 mouseover 触发）
+        d.addEventListener('mouseover', () => { if (d.querySelector('.send-btn')) return; const b = document.createElement('span'); b.className = 'send-btn'; b.textContent = '发送'; setProps(b, { onClick: send }); d.appendChild(b); });
+        d.addEventListener('mouseleave', () => d.querySelector('.send-btn')?.remove());
+      }
+      box.appendChild(d);
+    }
+  }
+  function doSearch() {
+    const v = document.getElementById('pinput').value.trim(), byId = ptype.textContent === 'ID';
+    const list = !v ? ALL : byId ? ALL.filter(p => p.id === v) : ALL.filter(p => p.title.includes(v));
+    setTimeout(() => renderResults(list), 300);
+  }
+  renderResults(ALL); // 没搜索时显示全部商品
+  window.__targetTouched = [];
+  document.getElementById('tinput').addEventListener('keydown', () => window.__targetTouched.push('enter'));
+  document.getElementById('tinput').addEventListener('input', () => window.__targetTouched.push('input'));
+  document.getElementById('tselect').addEventListener('mousedown', () => window.__targetTouched.push('select'));
+  document.getElementById('pinput').addEventListener('keydown', (e) => { if (e.key === 'Enter' && q.get('enterdead') !== '1') doSearch(); });
+  if (q.get('enteronly') !== '1') document.getElementById('picon').addEventListener('click', doSearch);
+  const search = document.getElementById('search');
+  setProps(search, { onChange: (e) => setTimeout(() => renderCards(e.target.value), 150) });
+  renderCards('');
+  if (q.get('reset')) {
+    __seed({ config: { bdName: '测试BD', region: '', collapsed: false, sites: { [location.hostname]: { containerSel: '#msgs', containerSig: [] } } }, records: [], creators: {} });
+  }
+  openConv(6);
+</script>
+<script src="invite-helper.js"></script><script src="mock-controls.js"></script>
+<script src="status-config.js"></script>
+<script src="msgutil.js"></script>
+<script src="reply-lib.js"></script>
+<script>document.write('<script src="main-world.js?v=' + Date.now() + '"><\/script><script src="content.js?v=' + Date.now() + '"><\/script>');</script>
+</body></html>

@@ -1,0 +1,10 @@
+{
+  "enabled": true,
+  "aiStage": 1,
+  "autoSendEnabled": false,
+  "autoSendScenes": [],
+  "killSwitch": false,
+  "maxInputTokens": 6000,
+  "manualOnly": true,
+  "priceStatus": "待账单核对"
+}

@@ -1,0 +1,11 @@
+{
+  "enabled": true,
+  "aiStage": 1,
+  "autoSendEnabled": false,
+  "autoSendScenes": [],
+  "killSwitch": false,
+  "manualOnly": true,
+  "priceStatus": "按官方标价估算，第三方网关实际账单可能不同",
+  "modelContextTokens": 1000000,
+  "reviewFilter": false
+}

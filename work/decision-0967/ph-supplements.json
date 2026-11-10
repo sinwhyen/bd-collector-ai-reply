@@ -1,0 +1,18 @@
+{
+  "_说明": "场景库里还没写、但聊天里常见的场景。负责人以后写进场景库后，删掉这里对应的一条。",
+  "scenarios": [
+    {
+      "key": "Z03", "id": "Z03", "row": 0, "type": "免费样品", "name": "达人发了视频广告代码（补充：场景库未写）", "stage": "已发视频",
+      "must": ["已合作的免费样品达人", "达人发来视频广告代码（# 开头的一长串）或说发了视频代码"], "mustNot": ["对话中出现「下单、返款、收款账户」"],
+      "creatorSays": "#op0KiM1QToMU1n8ifTk70dASBdXRfy6ApWgpH+kgYr9Ajv2Dlyt1Y50EFoEKNbM=", "forbidden": ["不提返款、退款、收款账户", "不再催拍已经发了的视频"],
+      "focus": "① 确认收到视频代码，会帮忙投流推广 ② 鼓励持续发布视频（每月都有佣金奖励活动）；参考话术1一定要和参考话术2一起发送",
+      "refs": [
+        { "n": 1, "zh": "好的亲爱的，你发来的视频代码我们收到了，我们会帮你推广这个视频。", "local": "Okay, dear, we've received the video code you sent, and we'll promote the video for you.", "en": "Okay, dear, we've received the video code you sent, and we'll promote the video for you.", "translation": false, "from": "BD 真实回复（aemsfinds 对话）" },
+        { "n": 2, "zh": "加油亲爱的！我们每个月都有佣金奖励活动，请持续发布视频吧", "local": "Kaya mo 'yan, mahal! May commission reward campaign kami bawat buwan, kaya tuloy-tuloy lang sa pag-post ng videos!", "en": "Keep it up, dear! We have a commission reward campaign every month, so please keep posting videos!", "translation": true, "from": "话术整理 总表 z,3" }
+      ],
+      "antiExample": "达人已经发了视频代码，又催他「收到样品了吗、这周安排拍摄」——错在：阶段回退（2026-11-08 aemsfinds 实测）",
+      "tone": "亲切、简短，2 句", "market": "PH", "handoff": "否", "next": "继续鼓励发新视频；达人申请新品 → 免费样品流程", "related": "F02",
+      "status": "启用（补充场景）", "enabled": true, "together": [[1, 2]], "fixed": [], "supplement": true
+    }
+  ]
+}

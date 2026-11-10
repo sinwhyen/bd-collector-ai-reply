@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<style>
+  *{box-sizing:border-box;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  body{width:300px;margin:0;padding:14px;font-size:13px;color:#1f2329}
+  h1{font-size:15px;margin:0 0 12px}
+  label{display:flex;flex-direction:column;gap:4px;margin-bottom:10px;font-size:12px;color:#646a73}
+  input,select{border:1px solid #dcdfe4;border-radius:6px;padding:6px 8px;font-size:13px;outline:none}
+  input:focus,select:focus{border-color:#fe2c55}
+  button{width:100%;padding:8px 0;border-radius:6px;border:1px solid #dcdfe4;background:#fff;cursor:pointer;font-size:13px;margin-bottom:6px}
+  button.primary{background:#fe2c55;color:#fff;border:0;font-weight:600}
+  button.danger{color:#d4380d;border-color:#ffd8bf}
+  .stats{background:#f5f6f7;border-radius:8px;padding:10px;margin:12px 0;line-height:1.7;font-size:12px}
+  .stats b{font-size:18px;color:#fe2c55}
+  .stats .tline{margin-top:4px;line-height:1.5}
+  .stats .ttl{display:inline-block;font-weight:600;color:#1f2329;margin-right:6px}
+  .msg{font-size:12px;color:#22a55e;min-height:16px;margin-bottom:6px}
+  button:disabled{opacity:.6;cursor:wait}
+  .row{display:flex;gap:6px}.row button{flex:1}
+  .stats .pend{color:#d4380d;font-weight:600}
+  .stats .done{color:#22a55e}
+  button[hidden]{display:none}
+  .tip{font-size:11px;color:#a0a4aa;line-height:1.5;margin-top:6px}
+</style>
+</head>
+<body>
+  <h1>BD话术采集器</h1>
+  <label>你的名字<input id="bd" placeholder="例如：小林"></label>
+  <label>负责地区
+    <select id="region">
+      <option value="">自动识别</option>
+      <option value="th">泰国</option>
+      <option value="vn">越南</option>
+      <option value="id">印尼</option>
+      <option value="my">马来西亚</option>
+      <option value="ph">菲律宾</option>
+      <option value="sg">新加坡</option>
+    </select>
+  </label>
+  <label>电脑名（选填，监控看板上区分是哪台电脑）<input id="machine" placeholder="例如：前台-1"></label>
+  <label>监控地址（留空表示不上报）<input id="monitorUrl" placeholder="例如：http://192.168.1.20:8787"></label>
+  <label>监控口令（选填，监控设置了口令才需要）<input id="monitorToken" type="password"></label>
+  <button id="monitorTest">测试连接</button>
+  <button id="save" class="primary">保存设置</button>
+
+  <div class="stats" id="stats">统计中…</div>
+
+  <button id="export" class="primary">导出新内容 Excel / JSON</button>
+  <button id="exportAll" hidden>重新导出全部</button>
+  <div class="msg" id="msg"></div>
+  <script src="msgutil.js"></script>
+  <script src="xlsx.js"></script>
+  <script src="reply-lib.js"></script>
+  <script src="status-config.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

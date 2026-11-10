@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BD 批量任务监控</title>
+<style>
+  :root{--bg:#f5f6f8;--card:#fff;--line:#e5e7eb;--text:#1f2329;--mute:#6b7280;--green:#16a34a;--amber:#d97706;--red:#dc2626;--blue:#2563eb;--grey:#9ca3af;--numw:72px}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,"Microsoft YaHei","PingFang SC",sans-serif}
+  header{display:flex;align-items:center;gap:16px;padding:16px 24px;background:#161823;color:#fff}
+  header h1{font-size:18px;margin:0;flex:1}
+  header .t{font-size:12px;opacity:.7}
+  main{padding:20px 24px;max-width:1400px;margin:0 auto}
+  .sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:12px}
+  .sum > div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .sum b{display:block;font-size:26px;font-variant-numeric:tabular-nums}
+  .sum span{font-size:12px;color:var(--mute)}
+  /* 前四个状态卡片可以点：按状态筛选 */
+  .sum > div.pick{cursor:pointer;transition:border-color .15s,box-shadow .15s}
+  .sum > div.pick:hover{border-color:#9ca3af}
+  .sum > div.pick.on{border-color:var(--blue);box-shadow:0 0 0 2px #bfdbfe}
+  .sum > div.alert{border:2px solid var(--red);padding:11px 13px}
+  .sum > div.alert b{color:var(--red)}
+  .sum > div.alert.on{box-shadow:0 0 0 2px #fecaca}
+  .offl{background:#fff;border:1px solid #fecaca;border-radius:10px;padding:10px 14px;margin-bottom:12px}
+  .offl h3{margin:0 0 6px;font-size:13px;color:var(--red)}
+  .offl table{border:0}
+  .offl td,.offl th{border-bottom:1px dashed var(--line);padding:6px 8px}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+  select,button{font:inherit;padding:5px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:#fafafa;font-size:12px;color:var(--mute);font-weight:600;white-space:nowrap}
+  /* 已处理 / 成功 / 失败 / 跳过：表头和数字同宽、同内边距、都右对齐 */
+  th.n,td.n{width:var(--numw);min-width:var(--numw);max-width:var(--numw);padding-left:8px;padding-right:14px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  th.cur,td.cur{width:140px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  tr.grp td{background:#eef2ff;font-weight:600;color:#3730a3}
+  .st{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+  .running{background:#dcfce7;color:var(--green)}.done{background:#f3f4f6;color:#4b5563}
+  .paused{background:#fef3c7;color:var(--amber)}.offline{background:#fee2e2;color:var(--red)}.idle{background:#f3f4f6;color:var(--grey)}
+  .prog{width:140px;height:8px;background:#eef0f3;border-radius:4px;overflow:hidden;display:flex}
+  .prog i{display:block;height:100%}
+  .fail{color:var(--red);cursor:pointer;text-decoration:underline dotted}
+  .skip{color:var(--amber);cursor:pointer;text-decoration:underline dotted}
+  .sub{font-size:12px;color:var(--mute)}
+  .oldVersion{background:#fff2b2;color:#805000;border-radius:4px;padding:2px 5px}.clients{margin:12px 0}.clients h2{font-size:15px;margin:8px 0}.latest{color:var(--mute);font-size:12px}
+  .fl td{background:#fff7f7}.fl.sk td{background:#fffbeb}
+  .fl pre{margin:6px 0 0;white-space:pre-wrap;font:12px/1.6 Consolas,monospace;max-height:240px;overflow:auto}
+  .tag{display:inline-block;margin-left:6px;padding:0 6px;border-radius:4px;background:#eef0f3;color:#4b5563;font-size:11px;line-height:18px;cursor:pointer;white-space:nowrap;vertical-align:1px}
+  .tag:hover{background:#e1e4e8}
+  .empty{padding:40px;text-align:center;color:var(--mute);background:#fff;border:1px dashed var(--line);border-radius:10px}
+  .err{color:var(--red);font-weight:600}
+  /* 「活动 / 话术」小窗 */
+  .mask{position:fixed;inset:0;background:rgba(0,0,0,.25);display:flex;align-items:flex-start;justify-content:center;padding-top:10vh;z-index:10}
+  .mask[hidden]{display:none}
+  .pop{background:#fff;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.2);width:min(560px,92vw);max-height:76vh;overflow:auto;padding:16px 18px}
+  .pop h3{margin:0 0 4px;font-size:15px}
+  .pop .k{font-size:12px;color:var(--mute);margin-top:12px}
+  .pop .tpl{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:6px}
+  .pop .tpl .hd{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--mute);margin-bottom:4px}
+  .pop .tpl .hd button{padding:2px 8px;font-size:12px}
+  .pop .tpl .tx{white-space:pre-wrap;word-break:break-word}
+  .pop img{max-width:240px;max-height:240px;border:1px solid var(--line);border-radius:6px;margin-top:6px;display:block}
+  .pop .close{float:right;border:0;font-size:18px;line-height:1;padding:0 4px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header><h1>BD 批量任务监控</h1><span class="t" id="t">连接中…</span></header>
+<main>
+  <div class="clients"><h2>AI · 今日</h2><div id="aiMetrics">等待数据…</div></div><div class="clients"><h2>电脑插件版本 <span class="latest" id="latestVersion"></span></h2><div id="clients"></div></div>
+  <div class="sum" id="sum"></div>
+  <div id="offl"></div>
+  <div class="bar">
+    国家 <select id="fc"><option value="">全部</option></select>
+    店铺 <select id="fs"><option value="">全部</option></select>
+    状态 <select id="ft"><option value="">全部</option><option value="running">运行中</option><option value="offline">失联</option><option value="paused">暂停/停止</option><option value="done">已完成</option></select>
+    <button id="clear" title="只清除不在运行的任务">清除已结束的任务</button>
+  </div>
+  <div id="list"></div>
+</main>
+<div class="mask" id="mask" hidden><div class="pop" id="pop"></div></div>
+<script>
+const LABEL = { running: '运行中', offline: '失联', paused: '暂停/停止', done: '已完成', idle: '未运行' };
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const ago = (iso) => { const s = Math.round((Date.now() - Date.parse(iso)) / 1000); return s < 60 ? s + ' 秒前' : s < 3600 ? Math.round(s / 60) + ' 分钟前' : Math.round(s / 3600) + ' 小时前'; };
+// 旧版本插件 / 旧数据没有新字段：统一补成空值
+const norm = (t) => ({ ...t, failures: t.failures || [], skips: t.skips || [], templates: t.templates || [], productIds: t.productIds || [], campaign: t.campaign || '', posterThumb: t.posterThumb || '' });
+const hasInfo = (t) => !!(t.campaign || t.templates.length || t.posterThumb || t.productIds.length);
+let tasks = [], open = new Set(), popId = '',latestVersion='';
+function versionCompare(a,b){if(!/^\d+(?:\.\d+){1,3}$/.test(a||'')||!/^\d+(?:\.\d+){1,3}$/.test(b||''))return null;const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++)if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0)?1:-1;return 0;}
+function versionHtml(version){return `<span class="${versionCompare(version,latestVersion)===-1?'oldVersion':''}">${esc(version||'未上报')}${versionCompare(version,latestVersion)===-1?' · 可升级':''}</span>`;}
+function renderClients(clients,latest){
+ latestVersion=latest?.version||'';document.getElementById('latestVersion').textContent=latestVersion?'最新版 '+latestVersion:'尚未发布更新包';
+ document.getElementById('clients').innerHTML=clients.length?'<table><tr><th>电脑</th><th>BD</th><th>插件版本</th><th>最近上报</th></tr>'+clients.map(c=>`<tr><td>${esc(c.machine||c.ip)}</td><td>${esc(c.bd)}</td><td>${versionHtml(c.version)}</td><td>${esc(ago(c.updatedAt))}</td></tr>`).join('')+'</table>':'<div class="empty">等待电脑上报</div>';
+}
+function opts(sel, vals) {
+  const cur = sel.value;
+  sel.innerHTML = '<option value="">全部</option>' + [...new Set(vals)].filter(Boolean).sort().map((v) => `<option>${esc(v)}</option>`).join('');
+  sel.value = [...sel.options].some((o) => o.value === cur) ? cur : '';
+}
+function nameList(t, kind) {
+  const items = kind === 'skip' ? t.skips : t.failures;
+  const label = kind === 'skip' ? '跳过' : '失败';
+  return `<tr class="fl${kind === 'skip' ? ' sk' : ''}"><td colspan="10"><button data-copy="${esc(t.taskId)}" data-kind="${kind}">复制${label}名单</button>` +
+    `<pre>${items.length ? items.map((f) => esc(f.name + '\t' + f.reason)).join('\n') : `（这个任务的插件版本较旧，没有上报${label}名单）`}</pre></td></tr>`;
+}
+function render() {
+  const fc = document.getElementById('fc'), fs = document.getElementById('fs'), ft = document.getElementById('ft');
+  opts(fc, tasks.map((t) => t.country)); opts(fs, tasks.filter((t) => !fc.value || t.country === fc.value).map((t) => t.shop));
+  const list = tasks.filter((t) => (!fc.value || t.country === fc.value) && (!fs.value || t.shop === fs.value) && (!ft.value || t.state === ft.value));
+  const c = (s) => tasks.filter((t) => t.state === s).length;
+  const failSum = tasks.reduce((n, t) => n + t.failed, 0), doneSum = tasks.reduce((n, t) => n + t.done, 0), totalSum = tasks.reduce((n, t) => n + t.total, 0);
+  const cards = [['running', '运行中'], ['offline', '失联'], ['paused', '暂停/停止'], ['done', '已完成任务']].map(([s, k]) => {
+    const n = c(s), cls = ['pick', ft.value === s ? 'on' : '', s === 'offline' && n > 0 ? 'alert' : ''].filter(Boolean).join(' ');
+    return `<div class="${cls}" data-state="${s}" title="点击只看「${LABEL[s]}」，再点一次取消"><b>${n}</b><span>${k}</span></div>`;
+  });
+  document.getElementById('sum').innerHTML = cards.join('') +
+    [['已处理 / 总人数', doneSum + ' / ' + totalSum], ['失败人数', failSum]].map(([k, v]) => `<div><b>${v}</b><span>${k}</span></div>`).join('');
+  // 点了「失联」：卡片下面列出失联的电脑
+  const offl = document.getElementById('offl');
+  if (ft.value === 'offline') {
+    const lost = tasks.filter((t) => t.state === 'offline');
+    offl.innerHTML = `<div class="offl"><h3>失联的电脑</h3>` + (lost.length
+      ? '<table><tr><th>电脑</th><th>BD</th><th>国家 · 店铺</th><th>任务</th><th>最后一次上报</th><th>失联前停在</th></tr>' +
+        lost.map((t) => `<tr><td>${esc(t.machine || t.ip || '未知')}</td><td>${esc(t.bd)}</td><td>${esc((t.country || '未知国家') + ' · ' + (t.shop || '未知店铺'))}</td>` +
+          `<td>${esc(t.task)}</td><td>${ago(t.updatedAt)}</td><td>${esc(t.current) || '<span class="sub">—</span>'}</td></tr>`).join('') + '</table>'
+      : '<div class="sub">目前没有失联的电脑</div>') + '</div>';
+  } else offl.innerHTML = '';
+  if (!list.length) {
+    document.getElementById('list').innerHTML = `<div class="empty">${tasks.length ? '没有符合筛选条件的任务。' : '还没有任务上报。BD 在插件里填好监控地址并开始批量后，这里会自动出现。'}</div>`;
+    return;
+  }
+  let html = '<table><tr><th>BD</th><th>任务</th><th>状态</th><th>进度</th><th class="n">已处理</th><th class="n">成功</th><th class="n">失败</th><th class="n">跳过</th><th class="cur">当前达人</th><th>最近上报</th></tr>';
+  let grp = '';
+  for (const t of list) {
+    const g = (t.country || '未知国家') + ' · ' + (t.shop || '未知店铺');
+    if (g !== grp) { grp = g; html += `<tr class="grp"><td colspan="10">${esc(g)}</td></tr>`; }
+    const tot = Math.max(t.total, 1), w = (n) => (n / tot * 100).toFixed(1) + '%';
+    html += `<tr><td>${esc(t.bd)}<div class="sub">${esc(t.machine || t.ip)}${t.version ? ' · v' + versionHtml(t.version) : ''}</div></td>
+      <td>${esc(t.task)}${hasInfo(t) ? `<span class="tag" data-info="${esc(t.taskId)}">活动 / 话术</span>` : ''}${t.inviteStats?`<div class="sub">已发送 ${t.sentCount||0} · 已回复跳过 ${t.repliedSkipped||0} · 已被屏蔽跳过 ${t.blockedSkipped||0} · 本周上限跳过 ${t.limitSkipped||0} · 发了一半 ${t.partialCount||0} · 失败 ${t.failedCount||0}</div>`:''}</td>
+      <td><span class="st ${t.state}">${LABEL[t.state] || t.state}</span><div class="sub">${esc(t.phase)}</div></td>
+      <td><div class="prog"><i style="width:${w(t.success)};background:var(--green)"></i><i style="width:${w(t.failed)};background:var(--red)"></i><i style="width:${w(t.skipped)};background:var(--amber)"></i></div><div class="sub">${t.done} / ${t.total}</div></td>
+      <td class="n">${t.done}</td><td class="n">${t.success}</td>
+      <td class="n">${t.failed ? `<span class="fail" data-id="${esc(t.taskId)}" data-kind="fail">${t.failed}</span>` : 0}</td>
+      <td class="n">${t.skipped ? `<span class="skip" data-id="${esc(t.taskId)}" data-kind="skip">${t.skipped}</span>` : 0}</td>
+      <td class="cur" title="${esc(t.current)}">${esc(t.current) || '<span class="sub">—</span>'}</td><td>${ago(t.updatedAt)}${t.startedAt ? `<div class="sub">开始于 ${new Date(t.startedAt).toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })}</div>` : ''}</td></tr>`;
+    if (t.failed && open.has(t.taskId + '|fail')) html += nameList(t, 'fail');
+    if (t.skipped && open.has(t.taskId + '|skip')) html += nameList(t, 'skip');
+  }
+  document.getElementById('list').innerHTML = html + '</table>';
+}
+// 「活动 / 话术」小窗
+function showInfo(id) {
+  const t = tasks.find((x) => x.taskId === id);
+  if (!t) return;
+  popId = id;
+  let h = `<button class="close" data-close title="关闭（Esc）">×</button><h3>${esc(t.task)}</h3><div class="sub">${esc(t.bd)} · ${esc((t.country || '') + ' · ' + (t.shop || ''))}</div>`;
+  h += `<div class="k">活动标识</div><div>${esc(t.campaign) || '<span class="sub">（没有填写）</span>'}</div>`;
+  h += `<div class="k">话术</div>` + (t.templates.length
+    ? t.templates.map((x, i) => `<div class="tpl"><div class="hd">模板 ${i + 1}<button data-tpl="${i}">复制</button></div><div class="tx">${esc(x)}</div></div>`).join('')
+    : '<div class="sub">（没有上报话术）</div>');
+  if (t.posterThumb || t.productIds.length) {
+    h += `<div class="k">海报</div>${t.posterThumb ? `有<img src="${esc(t.posterThumb)}" alt="海报">` : '无'}`;
+    h += `<div class="k">商品 ID</div><div>${t.productIds.length ? t.productIds.map(esc).join('、') : '无'}</div>`;
+  }
+  document.getElementById('pop').innerHTML = h;
+  document.getElementById('mask').hidden = false;
+}
+const closeInfo = () => { popId = ''; document.getElementById('mask').hidden = true; };
+async function load() {
+  try {
+    const r = await fetch('/api/status', { cache: 'no-store' });
+    const j = await r.json();
+    const ai=await fetch('/api/ai-stats',{cache:'no-store'}).then(r=>r.json()).catch(()=>({shops:[]}));const table=document.getElementById('aiMetrics');table.replaceChildren();for(const s of ai.shops||[]){const row=document.createElement('div');row.textContent=`${s.shop} · 调用 ${s.calls} · 成功率 ${(s.successRate*100).toFixed(1)}% · 平均 ${(s.averageMs/1000).toFixed(2)}s · 费用 $${s.costUSD.toFixed(5)}${s.unknownUsage?'（'+s.unknownUsage+'次用量未知）':''} · 采纳 ${(s.adoptionRate*100).toFixed(1)}%`;table.append(row);}
+    renderClients(j.clients||[],j.latest);tasks = j.tasks.map(norm); render();
+    document.getElementById('t').textContent = '每 5 秒自动刷新 · 最近刷新 ' + new Date().toLocaleTimeString();
+  } catch (e) { document.getElementById('t').innerHTML = '<span class="err">连不上监控服务器，请确认那台电脑上的程序还开着</span>'; }
+}
+// 看板一般用 http://192.168.x.x 打开，浏览器不认为是安全页面，navigator.clipboard 不可用：改用隐藏文本框 + execCommand('copy')
+function copyFallback(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+  ta.remove();
+  return ok;
+}
+async function copy(btn, text) {
+  let ok = false;
+  if (navigator.clipboard && window.isSecureContext) {
+    try { await navigator.clipboard.writeText(text); ok = true; } catch (e) { ok = false; }
+  }
+  if (!ok) ok = copyFallback(text);
+  btn.textContent = ok ? '已复制' : '复制失败，请手动选择';
+}
+document.addEventListener('click', (e) => {
+  const mask = document.getElementById('mask');
+  if (!mask.hidden) {
+    if (e.target === mask || e.target.closest('[data-close]')) return closeInfo();
+    const b = e.target.closest('[data-tpl]');
+    if (b) { const t = tasks.find((x) => x.taskId === popId); if (t) copy(b, t.templates[+b.dataset.tpl] || ''); }
+    return;
+  }
+  const card = e.target.closest('.sum > div.pick');
+  if (card) { const ft = document.getElementById('ft'); ft.value = ft.value === card.dataset.state ? '' : card.dataset.state; render(); return; }
+  const info = e.target.closest('[data-info]');
+  if (info) return showInfo(info.dataset.info);
+  const f = e.target.closest('.fail, .skip');
+  if (f) { const k = f.dataset.id + '|' + f.dataset.kind; open.has(k) ? open.delete(k) : open.add(k); render(); return; }
+  const cp = e.target.closest('[data-copy]');
+  if (cp) {
+    const t = tasks.find((x) => x.taskId === cp.dataset.copy);
+    const items = cp.dataset.kind === 'skip' ? t.skips : t.failures;
+    copy(cp, items.map((x) => x.name + '\t' + x.reason).join('\n'));
+  }
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !document.getElementById('mask').hidden) closeInfo(); });
+['fc', 'fs', 'ft'].forEach((id) => document.getElementById(id).addEventListener('change', render));
+document.getElementById('clear').onclick = async () => { if (confirm('清除所有已经结束的任务记录？运行中的不会清除。')) { await fetch('/api/clear', { method: 'POST' }); load(); } };
+load(); setInterval(load, 5000);
+</script>
+</body>
+</html>

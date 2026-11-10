@@ -1,0 +1,22 @@
+{
+  "enabled": true,
+  "allowedShops": [
+    "PH"
+  ],
+  "manualClickOnly": true,
+  "automaticCalls": false,
+  "maxRetries": 0,
+  "thinking": false,
+  "cache": false,
+  "costControl": {
+    "enabled": false,
+    "amount": null,
+    "currency": null,
+    "scope": "manual_reply_test"
+  },
+  "allowedExtensionIds": [
+    "obikhmjbfpepkgdilcfejdkmakjnmblb"
+  ],
+  "fakeFixtureOnly": true,
+  "version": "0.9.53"
+}

@@ -1,0 +1,76 @@
+{
+  "manifest_version": 3,
+  "name": "BD话术采集器 · 人工回复测试版",
+  "version": "0.9.52",
+  "description": "采集 TikTok Shop 达人聊天，提供本地话术检索与推荐回复准备；新增模型调用默认阻断，数据保存在本机。",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "downloads",
+    "alarms",
+    "sidePanel",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "BD话术采集器"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.tiktok.com/*",
+        "https://*.tiktokglobalshop.com/*",
+        "https://*.tiktokshop.com/*",
+        "https://*.tiktokshopglobalselling.com/*",
+        "https://*.tiktokglobalselling.com/*"
+      ],
+      "js": [
+        "image-codec.js",
+        "main-world.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://*.tiktok.com/*",
+        "https://*.tiktokglobalshop.com/*",
+        "https://*.tiktokshop.com/*",
+        "https://*.tiktokshopglobalselling.com/*",
+        "https://*.tiktokglobalselling.com/*"
+      ],
+      "js": [
+        "image-codec.js",
+        "task-scope.js",
+        "invite-policy.js",
+        "update-utils.js",
+        "status-config.js",
+        "msgutil.js",
+        "reply-lib.js",
+        "batch-messages.js",
+        "context-planner.js",
+        "ai-privacy.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "toggle-panel": {
+      "suggested_key": {
+        "default": "Alt+Shift+B"
+      },
+      "description": "显示或隐藏BD插件面板"
+    }
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "minimum_chrome_version": "116"
+}

@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><title>mock 未回复</title>
+<style>body{margin:0;font:14px sans-serif;display:flex;height:100vh}.nav{width:200px;border-right:1px solid #ddd;padding:12px}.nav div{padding:8px;cursor:pointer}.nav .on{background:#eee}
+.contact-list__ContactListContainer-x{width:320px;border-right:1px solid #ddd;overflow:auto}.contactCard-x{display:flex;gap:8px;padding:10px;border-bottom:1px solid #eee;cursor:pointer;position:relative}
+.tag{font-size:11px;color:#e66;background:#fee;padding:0 4px}.av{width:36px;height:36px;border-radius:50%;background:#ccc}.star{position:absolute;right:8px;bottom:8px;width:16px;height:16px}
+.chatRoom-x{flex:1}.chatRoomTopBar-x{height:40px;border-bottom:1px solid #eee;padding:8px}</style></head><body>
+<div class="nav"><div>全部（4000）</div><div>未读（363）</div><div class="navU">未回复（<span id="cnt">4</span>）</div><div>已加星标</div></div>
+<div class="contact-list__ContactListContainer-x" id="list"></div>
+<div class="chatRoom-x"><div class="chatRoomTopBar-x"><span class="uname-top" id="top">（未选择）</span></div></div>
+<script>
+const P='__reactProps$mock';window.__clicks=[];window.__filterClicks=0;
+const ALL=[['balbinfinds','是的，当然可以。',0],['rachellejoimara4','你可以在邀请协作中发送物品…',0],['jayehero','[样品申请卡片]',1],['08kaycecanada','第二袋视频广告代码：#GV…',1]];
+function render(filtered){const l=document.getElementById('list');l.innerHTML='';for(const [n,t,star] of (filtered?ALL:ALL.slice(0,2))){const c=document.createElement('div');c.className='contactCard-x';c.innerHTML=`<div class="av"></div><div><span class="uname-x">${n}</span> <span class="tag">未回复</span><div>${t}</div></div>`+(star?'<svg class="'+(location.search.includes('nc=1')?'icon-x':'star')+'" style="position:absolute;right:8px;bottom:8px;width:16px;height:16px" viewBox="0 0 16 16"><path fill="rgb(247, 167, 0)" d="M8 1l2 5h5l-4 3 2 5-5-3-5 3 2-5-4-3h5z"/></svg>':'');c[P]={onClick:()=>{window.__clicks.push(n);setTimeout(()=>document.getElementById('top').textContent=n,200);}};l.append(c);}}
+render(false);const nav=document.querySelector('.navU');nav[P]={onClick:()=>{window.__filterClicks++;setTimeout(()=>render(true),150);}};
+</script><script src="image-codec.js"></script><script src="api-capture.js"></script><script src="main-world.js"></script></body></html>

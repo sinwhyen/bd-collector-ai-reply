@@ -1,0 +1,17 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');const dir='outputs/bd-collector-step1-0.9.23/';
+const scopeCode=fs.readFileSync(dir+'task-scope.js','utf8'),src=fs.readFileSync(dir+'content.js','utf8');let displayed={name:'Bao Daren TH',country:'泰国'};
+const ctx={URL,location:{href:'https://seller.example/seller/im?shop_id=111&shop_region=TH'},readShop:()=>displayed,config:{bdName:'test',region:'th',machine:'test'},REGIONS:{th:'泰国',my:'马来西亚'},guessRegion:()=> 'th',leaseShop:null,hashStr:s=>[...s].reduce((n,c)=>(n*31+c.charCodeAt(0))>>>0,0).toString(36),chrome:{runtime:{getManifest:()=>({version:'0.9.23'})}}};
+vm.createContext(ctx);vm.runInContext(scopeCode,ctx);vm.runInContext(src.slice(src.indexOf('  function taskShop('),src.indexOf('  function batchMonitorReport(')),ctx);
+const S=ctx.BDC_TASK_SCOPE,A=ctx.taskShop(),B=S.identity({shopId:'222',shopName:'Bao Daren MY',region:'my'});
+const a=ctx.monBase({taskId:'identical-local-task',task:'批量邀请',running:true,total:4,done:1},A),b=ctx.monBase({taskId:'identical-local-task',task:'批量邀请',running:true,total:4,done:2},B);
+assert.notEqual(a.taskId,b.taskId);assert.notEqual(a.shop,b.shop);assert(a.shop.includes('ID:111'));assert.equal(a.country,'泰国');assert.equal(b.country,'马来西亚');
+displayed={name:'Changed shop',country:'马来西亚'};ctx.location.href='https://seller.example/seller/im?shop_id=222&shop_region=MY';ctx.config.region='my';
+const finalA=ctx.monBase({taskId:'identical-local-task',task:'批量邀请',running:false},A);assert.equal(finalA.shop,a.shop);assert.equal(finalA.country,a.country);assert.equal(finalA.taskId,a.taskId);
+assert(ctx.recordInShop({shopName:'Bao Daren TH',shopCountry:'泰国'},A));assert(!ctx.recordInShop({shopId:'222',shopName:'Bao Daren TH',shopCountry:'泰国'},A));
+vm.runInContext(src.slice(src.indexOf('  const taskStorageKey ='),src.indexOf('  const INVITE_CONFIRM_MS')),ctx);
+vm.runInContext(src.slice(src.indexOf('  const batchKey ='),src.indexOf('  function batchRender(')),Object.assign(ctx,{HOST:'seller.example',A,B}));
+assert.notEqual(vm.runInContext('batchKey(A)',ctx),vm.runInContext('batchKey(B)',ctx));assert.notEqual(vm.runInContext("taskStorageKey('bdInviteResults',A)",ctx),vm.runInContext("taskStorageKey('bdInviteResults',B)",ctx));
+const server=fs.readFileSync('/Users/yunfankuajing/Downloads/BD监控/bd-monitor-server.js','utf8');vm.runInContext(server.slice(server.indexOf('const str ='),server.indexOf('function send(')),ctx);
+const accepted=[ctx.clean(a),ctx.clean(b)],tasks={};for(const r of accepted)tasks[r.taskId]=r;
+assert.equal(Object.keys(tasks).length,2);assert.equal(new Set(accepted.map(t=>t.country+' · '+t.shop)).size,2);assert(accepted.every(t=>t.shop.includes('ID:')));
+console.log('PASS monitor: frozen shop/name/region, distinct task IDs and existing dashboard groups, old server accepts both, isolated progress/results keys and legacy record store matching');

@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><title>mock 未读</title>
+<style>body{margin:0;font:14px sans-serif;display:flex;height:100vh}.nav{width:200px;border-right:1px solid #ddd;padding:12px}.nav div{padding:8px;cursor:pointer}
+.contact-list__ContactListContainer-x{width:340px;border-right:1px solid #ddd;overflow:auto}.contactCard-x{display:flex;gap:8px;padding:10px;border-bottom:1px solid #eee;position:relative}
+.tag{font-size:11px;color:#f60;background:#fff1e6;padding:0 4px}.avw{position:relative}.av{width:36px;height:36px;border-radius:50%;background:#ccc}
+.badge-x{position:absolute;left:-4px;top:-4px;min-width:16px;height:16px;border-radius:8px;background:rgb(254,44,85);color:#fff;font-size:11px;text-align:center;line-height:16px}
+.icon-x{position:absolute;right:8px;bottom:8px;width:16px;height:16px}.time{color:#999;font-size:12px}.chatRoom-x{flex:1}.chatRoomTopBar-x{height:40px;border-bottom:1px solid #eee;padding:8px}</style></head><body>
+<div class="nav"><div>全部（4000）</div><div class="navU">未回复（6）</div></div>
+<div class="contact-list__ContactListContainer-x" id="list"></div>
+<div class="chatRoom-x"><div class="chatRoomTopBar-x"><span class="uname-top" id="top">（未选择）</span></div></div>
+<script>
+const P='__reactProps$mock';
+window.DATA=[['balbinfinds','是的，当然可以。','下午2:45',1,0],['rachellejoimara4','你可以在邀请协作中发送物品…','下午2:44',4,0],['jayehero','[样品申请卡片]','下午2:42',2,1],['marianachong0','请求已完成','下午2:42',3,0],['08kaycecanada','第二袋视频广告代码：#GV…','下午2:40',2,1],['cartwhisper0','去你的','下午2:39',0,0]];
+window.render=function(){const l=document.getElementById('list');l.innerHTML='';for(const [n,t,tm,u,star] of DATA){const c=document.createElement('div');c.className='contactCard-x';c.innerHTML=`<div class="avw"><div class="av"></div>${u?`<span class="badge-x">${u}</span>`:''}</div><div><span class="uname-x">${n}</span> <span class="tag">未回复</span> <span class="time">${tm}</span><div>${t}</div></div>`+(star?'<svg class="icon-x" viewBox="0 0 16 16"><path fill="rgb(247, 167, 0)" d="M8 1l2 5h5l-4 3 2 5-5-3-5 3 2-5-4-3h5z"/></svg>':'');c[P]={onClick:()=>{const d=DATA.find(x=>x[0]===n);d[3]=0;render();setTimeout(()=>document.getElementById('top').textContent=n,100);}};l.append(c);}};
+render();document.querySelector('.navU')[P]={onClick:()=>setTimeout(render,100)};
+</script><script src="image-codec.js"></script><script src="api-capture.js"></script><script src="main-world.js"></script></body></html>

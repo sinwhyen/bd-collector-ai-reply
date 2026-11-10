@@ -1,0 +1,6111 @@
+{
+  "batchId": "handbook-all-shops-authorized-20261104-v1",
+  "status": "prepared_not_executed",
+  "model": "claude-sonnet-5-5",
+  "gateway": "https://model.hzysofti.cn",
+  "firstGate": {
+    "id": "FIRST-PH-SAMPLE",
+    "maxNewRequests": 1,
+    "retries": 0,
+    "probes": 0
+  },
+  "authorization": {
+    "approved": true,
+    "basis": "本轮用户明确授权首批通过后全店按阶段批量，不逐章申请",
+    "scopeStores": [
+      "TH",
+      "PH",
+      "MY",
+      "VN",
+      "TH_SWIM",
+      "PH_SWIM"
+    ],
+    "stages": [
+      "开场",
+      "介绍合作",
+      "寄样",
+      "收集地址",
+      "发货跟进",
+      "催发视频",
+      "复购 / 长期合作"
+    ],
+    "maxAttemptsPerTask": 1,
+    "probes": 0,
+    "retries": 0,
+    "automaticSend": false,
+    "deploy": false,
+    "activate": false
+  },
+  "costControl": {
+    "enabled": false,
+    "amount": null,
+    "currency": "CNY",
+    "priceStatus": "unknown",
+    "costStatus": "待账单核对",
+    "strictMonetaryCapVerified": false
+  },
+  "stores": [
+    {
+      "internalShopId": "TH",
+      "name": "Bao Daren TH",
+      "country": "泰国",
+      "category": "箱包",
+      "backendShopIds": [
+        "7495488156553611341"
+      ],
+      "backendIdStatus": "existing_config_not_newly_verified"
+    },
+    {
+      "internalShopId": "PH",
+      "name": "Bao Daren PH",
+      "country": "菲律宾",
+      "category": "箱包",
+      "backendShopIds": [],
+      "backendIdStatus": "unknown_not_guessed"
+    },
+    {
+      "internalShopId": "MY",
+      "name": "Bao Daren MY",
+      "country": "马来西亚",
+      "category": "箱包",
+      "backendShopIds": [],
+      "backendIdStatus": "unknown_not_guessed"
+    },
+    {
+      "internalShopId": "VN",
+      "name": "Bao Daren VN",
+      "country": "越南",
+      "category": "箱包",
+      "backendShopIds": [],
+      "backendIdStatus": "unknown_not_guessed"
+    },
+    {
+      "internalShopId": "TH_SWIM",
+      "name": "F Thailand",
+      "country": "泰国",
+      "category": "泳衣",
+      "backendShopIds": [
+        "8647693517663209413"
+      ],
+      "backendIdStatus": "existing_config_not_newly_verified"
+    },
+    {
+      "internalShopId": "PH_SWIM",
+      "name": "F PHILIPPINES",
+      "country": "菲律宾",
+      "category": "泳衣",
+      "backendShopIds": [
+        "8647693494696314821"
+      ],
+      "backendIdStatus": "existing_config_not_newly_verified"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "FIRST-PH-SAMPLE",
+      "kind": "pilot",
+      "shop": "PH",
+      "stage": "寄样",
+      "requestFile": "requests/FIRST-PH-SAMPLE.json",
+      "requestHash": "d9a641686dce4cd89696e04cf79413161c2912db9fbf216ec72379e0e2794b85",
+      "maxOutputTokens": 2048,
+      "timeoutMs": 30000,
+      "dependencies": [],
+      "status": "queued"
+    },
+    {
+      "id": "PH-S1-P1",
+      "kind": "chapter_part",
+      "shop": "PH",
+      "stage": "开场",
+      "requestFile": "requests/PH-S1-P1.json",
+      "requestHash": "2e8c79d36825e44132704e5f676f63bd4aa061684139887c34e41fe8ef595d49",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "PH-3b36664bc785adc4a329",
+        "PH-3c79c0111271a439d9ee",
+        "PH-40f839c3512bfe3c05d8",
+        "PH-433e9795fe0493dfc76e",
+        "PH-452712f95b4159d3dfd9",
+        "PH-455971635168c47e087f",
+        "PH-47a10dad4228d741ec03",
+        "PH-49450369b4e1b47db49b",
+        "PH-49958bb394a1f038efb8",
+        "PH-4aca941f071a3901abb4",
+        "PH-4b289f3651489e5d6b36",
+        "PH-4baee2d290863f55c279",
+        "PH-53c4177d0b0d8c5362e1",
+        "PH-574d7537216a588421a0",
+        "PH-59fb237b1fd795891531",
+        "PH-5b048b75dd6f5ea79402",
+        "PH-5b88194536473180c0b8",
+        "PH-5d5da833e66ced1bb316",
+        "PH-6a757f3bd95f8c5eff0f",
+        "PH-6bb7f4633cb6ab79511e",
+        "PH-6c80ae47e6bafc5ae903",
+        "PH-6d746b71099e2198c677",
+        "PH-700758d4eb589173f6b0",
+        "PH-792ca30b85a29fb89cd6",
+        "PH-7a66a1e530b810eca952",
+        "PH-7abe3c1eda66609be48f"
+      ],
+      "caseIds": [
+        "PH-3b36664bc785adc4a329-GS1-M000003",
+        "PH-3b36664bc785adc4a329-GS1-M000006",
+        "PH-3b36664bc785adc4a329-GS1-M000023",
+        "PH-3b36664bc785adc4a329-GS1-M000039",
+        "PH-3c79c0111271a439d9ee-GS2-M000011",
+        "PH-3c79c0111271a439d9ee-GS2-M000087"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "PH-S1-P2",
+      "kind": "chapter_part",
+      "shop": "PH",
+      "stage": "开场",
+      "requestFile": "requests/PH-S1-P2.json",
+      "requestHash": "9e5cf2939116a76068d09ac0e3fdb73f03ac61187aa53c81ddaefd4fb388d243",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "PH-7cb0e4a6403bac18756d",
+        "PH-7dac74d426535aa06f46",
+        "PH-8010cb7c18281ec43431",
+        "PH-80125604d5e2c623641a",
+        "PH-83fa52054001b3a41784",
+        "PH-860ca1d3c01cc5bdf8b9",
+        "PH-8834b796c33af0bb933b",
+        "PH-88501e29878189839351",
+        "PH-8b6b90dded1285ff5a29",
+        "PH-8c9652a3d7c99f83eb5a",
+        "PH-92c104263c034fa725ce",
+        "PH-950dd2a5c4c50057dce2",
+        "PH-95ee7bda3eb14cf6d678",
+        "PH-9aed3ba2f2197c454f4f",
+        "PH-a1fcc75d91e0077bdab4",
+        "PH-a3e20e83f1e6fef271ac",
+        "PH-a63dcbbf98a8bdbe33ab",
+        "PH-ae159c2b3e93cd65e25d",
+        "PH-af2969554ceaf78c854a",
+        "PH-af5ce0b7e8d6d8845ccb",
+        "PH-b2ca9f8c8b3566238906",
+        "PH-b684bb282449aa48eeb9",
+        "PH-ba46c184c998d8cc3df0",
+        "PH-be569212e0bacecf31d5",
+        "PH-c1e1694a336f37cadc01",
+        "PH-c5324d0e709f1f7a9e51"
+      ],
+      "caseIds": [
+        "PH-7cb0e4a6403bac18756d-GS1-M000075",
+        "PH-7cb0e4a6403bac18756d-GS1-M000095",
+        "PH-80125604d5e2c623641a-GS2-M000003",
+        "PH-80125604d5e2c623641a-GS2-M000082",
+        "PH-80125604d5e2c623641a-GS2-M000134",
+        "PH-83fa52054001b3a41784-GS1-M000022"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "PH-S1-P3",
+      "kind": "chapter_part",
+      "shop": "PH",
+      "stage": "开场",
+      "requestFile": "requests/PH-S1-P3.json",
+      "requestHash": "bae445cade34d9e2b1ba1fc78588b477dc3d5631ed28cbe1d0c93667496a8e8a",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "PH-c694e31cc912411fe4ef",
+        "PH-c9dbd217ce8a2e1ca3b9",
+        "PH-cbc5bb9759e444a9281d",
+        "PH-cdf6ad7beb28f01ac2ed",
+        "PH-d2f8cc39791d0f6a3d23",
+        "PH-d48a852c0eb07acb6314",
+        "PH-d686484c9a3f3902c228",
+        "PH-d99b6f3db673446ce1c6",
+        "PH-d9e590bbac6c5bcb3154",
+        "PH-df01741e963fb8f6ef79",
+        "PH-df14cee16dd1da06b76f",
+        "PH-e1b4df1b89442711344e",
+        "PH-e361cabcae984e5d7653",
+        "PH-e470ce1b179f0e5ff8f5",
+        "PH-e4ac036feeaa0ab21be3",
+        "PH-e5d3f8715d69fe0e0d1f",
+        "PH-e7e0ff36bbcb999b562e",
+        "PH-e80cbfee8ccceb1c741f",
+        "PH-efd8713c3fa3badc0c3c",
+        "PH-f0a92ad750ddf6dcb5ae",
+        "PH-f0bdee17b1398a8867ac",
+        "PH-f1d747b51ba68d95d694",
+        "PH-f4e016b0f23f908baa0a",
+        "PH-f89295275005f62050a6",
+        "PH-f96dbceaf230e6469645",
+        "PH-f9acc77ecbdf38a29113",
+        "PH-f9bf189ffe0b1bb5757a",
+        "PH-fb4ea4d0ac0c8b91a73e",
+        "PH-fb59e3bd8409a8fd0c87",
+        "PH-fcd46ca50265c49d40e6",
+        "PH-fe51c19e257e42b9c622",
+        "PH-feb9847efcf4323fe40a"
+      ],
+      "caseIds": [
+        "PH-cdf6ad7beb28f01ac2ed-GS1-M000003",
+        "PH-cdf6ad7beb28f01ac2ed-GS1-M000060",
+        "PH-d686484c9a3f3902c228-GS1-M000116",
+        "PH-d99b6f3db673446ce1c6-GS1-M000021",
+        "PH-e1b4df1b89442711344e-GS1-M000034",
+        "PH-e361cabcae984e5d7653-GS1-M000045"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "PH-S1-MERGE",
+      "kind": "merge",
+      "shop": "PH",
+      "stage": "开场",
+      "dependencies": [
+        "PH-S1-P1",
+        "PH-S1-P2",
+        "PH-S1-P3"
+      ],
+      "maxOutputTokens": 8192,
+      "timeoutMs": 240000,
+      "status": "waiting_dependencies"
+    },
+    {
+      "id": "PH-S2-P1",
+      "kind": "chapter_part",
+      "shop": "PH",
+      "stage": "介绍合作",
+      "requestFile": "requests/PH-S2-P1.json",
+      "requestHash": "812a375b75cbd201da3c4278640282b353c9e7f369dd3c486645e32467e8c9a9",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "PH-37c6cffe26a085fe3b08",
+        "PH-3b36664bc785adc4a329",
+        "PH-3c79c0111271a439d9ee",
+        "PH-3ec7287f236259c86304",
+        "PH-40f839c3512bfe3c05d8",
+        "PH-433e9795fe0493dfc76e",
+        "PH-452712f95b4159d3dfd9",
+        "PH-455971635168c47e087f",
+        "PH-47a10dad4228d741ec03",
+        "PH-47c7f9b1fd331264c297",
+        "PH-49450369b4e1b47db49b",
+        "PH-49958bb394a1f038efb8",
+        "PH-4aca941f071a3901abb4",
+        "PH-4b289f3651489e5d6b36",
+        "PH-4baee2d290863f55c279",
+        "PH-53c4177d0b0d8c5362e1",
+        "PH-574d7537216a588421a0",
+        "PH-58fee176310fd5c44d61",
+        "PH-59fb237b1fd795891531",
+        "PH-5b048b75dd6f5ea79402",
+        "PH-5b88194536473180c0b8",
+        "PH-5d5da833e66ced1bb316",
+        "PH-6300e49ae010365a6025",
+        "PH-6a757f3bd95f8c5eff0f",
+        "PH-6bb7f4633cb6ab79511e",
+        "PH-6c80ae47e6bafc5ae903",
+        "PH-6d746b71099e2198c677",
+        "PH-6e7826bd3368975a59a5",
+        "PH-700758d4eb589173f6b0",
+        "PH-72b9c16029a5d119522d",
+        "PH-7539994cc1af0243add6"
+      ],
+      "caseIds": [
+        "PH-3b36664bc785adc4a329-GS1-M000006",
+        "PH-3b36664bc785adc4a329-GS1-M000023",
+        "PH-3c79c0111271a439d9ee-GS2-M000011",
+        "PH-3c79c0111271a439d9ee-GS2-M000087",
+        "PH-3c79c0111271a439d9ee-GS2-M000101",
+        "PH-3ec7287f236259c86304-GS2-M000004"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "PH-S2-P2",
+      "kind": "chapter_part",
+      "shop": "PH",
+      "stage": "介绍合作",
+      "requestFile": "requests/PH-S2-P2.json",
+      "requestHash": "86e60870b8577e3dfc55acb87a16db7a7989b63fc59d94b5a0254fe7c282ee45",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "PH-792ca30b85a29fb89cd6",
+        "PH-7a66a1e530b810eca952",
+        "PH-7abe3c1eda66609be48f",
+        "PH-7c54110b260c0287083a",
+        "PH-7cb0e4a6403bac18756d",
+        "PH-7dac74d426535aa06f46",
+        "PH-8010cb7c18281ec43431",
+        "PH-80125604d5e2c623641a",
+        "PH-83fa52054001b3a41784",
+        "PH-860ca1d3c01cc5bdf8b9",
+        "PH-865ff9f7da25589a077d",
+        "PH-8834b796c33af0bb933b",
+        "PH-88501e29878189839351",
+        "PH-8b6b90dded1285ff5a29",
+        "PH-8c164aeb46c36be30965",
+        "PH-8c9652a3d7c99f83eb5a",
+        "PH-92c104263c034fa725ce",
+        "PH-950dd2a5c4c50057dce2",
+        "PH-95ee7bda3eb14cf6d678",
+        "PH-98593cde02e80e8599ce",
+        "PH-9aed3ba2f2197c454f4f",
+        "PH-a1fcc75d91e0077bdab4",
+        "PH-a3e20e83f1e6fef271ac",
+        "PH-a63dcbbf98a8bdbe33ab",
+        "PH-a847e390bc0a6d02e880",
+        "PH-ae159c2b3e93cd65e25d",
+        "PH-af2969554ceaf78c854a",
+        "PH-af5ce0b7e8d6d8845ccb",
+        "PH-b2ca9f8c8b3566238906",
+        "PH-b684bb282449aa48eeb9",
+        "PH-ba46c184c998d8cc3df0",
+        "PH-bb3fd57964df5fd6bfb2"
+      ],
+      "caseIds": [
+        "PH-792ca30b85a29fb89cd6-GS1-M000003",
+        "PH-792ca30b85a29fb89cd6-GS1-M000015",
+        "PH-792ca30b85a29fb89cd6-GS1-M000039",
+        "PH-7a66a1e530b810eca952-GS1-M000008",
+        "PH-7a66a1e530b810eca952-GS1-M000024",
+        "PH-7a66a1e530b810eca952-GS1-M000028"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "PH-S2-P3",
+      "kind": "chapter_part",
+      "shop": "PH",
+      "stage": "介绍合作",
+      "requestFile": "requests/PH-S2-P3.json",
+      "requestHash": "ef06763dd5b64fc128a6fc8edb1a8cceac7fc1718577180bd854d757f207ac00",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "PH-be569212e0bacecf31d5",
+        "PH-c1e1694a336f37cadc01",
+        "PH-c5324d0e709f1f7a9e51",
+        "PH-c694e31cc912411fe4ef",
+        "PH-c6a34107db67cda2161d",
+        "PH-cbc5bb9759e444a9281d",
+        "PH-cdf6ad7beb28f01ac2ed",
+        "PH-d2f8cc39791d0f6a3d23",
+        "PH-d48a852c0eb07acb6314",
+        "PH-d686484c9a3f3902c228",
+        "PH-d99b6f3db673446ce1c6",
+        "PH-d9e590bbac6c5bcb3154",
+        "PH-df01741e963fb8f6ef79",
+        "PH-df14cee16dd1da06b76f",
+        "PH-e045d272a87a17d3c5a7",
+        "PH-e1b4df1b89442711344e",
+        "PH-e361cabcae984e5d7653",
+        "PH-e470ce1b179f0e5ff8f5",
+        "PH-e4ac036feeaa0ab21be3",
+        "PH-e5d3f8715d69fe0e0d1f",
+        "PH-e7e0ff36bbcb999b562e",
+        "PH-e80cbfee8ccceb1c741f",
+        "PH-ec5658c88c3876a6ffb6",
+        "PH-ecc27375783a227f6d5a",
+        "PH-efd8713c3fa3badc0c3c",
+        "PH-f0a92ad750ddf6dcb5ae",
+        "PH-f0bdee17b1398a8867ac",
+        "PH-f1d747b51ba68d95d694",
+        "PH-f4e016b0f23f908baa0a",
+        "PH-f788698ba6a1dad23289",
+        "PH-f96dbceaf230e6469645",
+        "PH-f9acc77ecbdf38a29113",
+        "PH-f9bf189ffe0b1bb5757a",
+        "PH-fb4ea4d0ac0c8b91a73e",
+        "PH-fb59e3bd8409a8fd0c87",
+        "PH-fcd46ca50265c49d40e6",
+        "PH-fe51c19e257e42b9c622",
+        "PH-feb9847efcf4323fe40a"
+      ],
+      "caseIds": [
+        "PH-be569212e0bacecf31d5-GS2-M000003",
+        "PH-be569212e0bacecf31d5-GS2-M000011",
+        "PH-be569212e0bacecf31d5-GS2-M000035",
+        "PH-be569212e0bacecf31d5-GS2-M000090",
+        "PH-be569212e0bacecf31d5-GS2-M000116",
+        "PH-be569212e0bacecf31d5-GS2-M000131"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "PH-S2-MERGE",
+      "kind": "merge",
+      "shop": "PH",
+      "stage": "介绍合作",
+      "dependencies": [
+        "PH-S2-P1",
+        "PH-S2-P2",
+        "PH-S2-P3"
+      ],
+      "maxOutputTokens": 8192,
+      "timeoutMs": 240000,
+      "status": "waiting_dependencies"
+    },
+    {
+      "id": "PH-S3-P1",
+      "kind": "chapter_part",
+      "shop": "PH",
+      "stage": "寄样",
+      "requestFile": "requests/PH-S3-P1.json",
+      "requestHash": "cbc07c0a853a8a216f5c5f70b0ce914d8345b8450da4be7d6f3389c41dc52b58",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "PH-37c6cffe26a085fe3b08",
+        "PH-3b36664bc785adc4a329",
+        "PH-3c79c0111271a439d9ee",
+        "PH-3ec7287f236259c86304",
+        "PH-40f839c3512bfe3c05d8",
+        "PH-433e9795fe0493dfc76e",
+        "PH-452712f95b4159d3dfd9",
+        "PH-455971635168c47e087f",
+        "PH-47a10dad4228d741ec03",
+        "PH-47c7f9b1fd331264c297",
+        "PH-49450369b4e1b47db49b",
+        "PH-49958bb394a1f038efb8",
+        "PH-4aca941f071a3901abb4",
+        "PH-4b289f3651489e5d6b36",
+        "PH-4baee2d290863f55c279",
+        "PH-53c4177d0b0d8c5362e1",
+        "PH-574d7537216a588421a0",
+        "PH-58fee176310fd5c44d61",
+        "PH-59fb237b1fd795891531",
+        "PH-5b048b75dd6f5ea79402",
+        "PH-5b88194536473180c0b8",
+        "PH-5d5da833e66ced1bb316",
+        "PH-6300e49ae010365a6025",
+        "PH-6a757f3bd95f8c5eff0f",
+        "PH-6bb7f4633cb6ab79511e",
+        "PH-6c80ae47e6bafc5ae903",
+        "PH-6d746b71099e2198c677"
+      ],
+      "caseIds": [
+        "PH-37c6cffe26a085fe3b08-GS1-M000014",
+        "PH-37c6cffe26a085fe3b08-GS1-M000020",
+        "PH-37c6cffe26a085fe3b08-GS1-M000039",
+        "PH-37c6cffe26a085fe3b08-GS1-M000045",
+        "PH-37c6cffe26a085fe3b08-GS1-M000048",
+        "PH-37c6cffe26a085fe3b08-GS1-M000052"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "PH-S3-P2",
+      "kind": "chapter_part",
+      "shop": "PH",
+      "stage": "寄样",
+      "requestFile": "requests/PH-S3-P2.json",
+      "requestHash": "2949aa26739a73d9383dc2d7a39c6f998b64429cdf6aa7b294ed8dc0d23e5a79",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "PH-6e7826bd3368975a59a5",
+        "PH-700758d4eb589173f6b0",
+        "PH-72b9c16029a5d119522d",
+        "PH-7539994cc1af0243add6",
+        "PH-792ca30b85a29fb89cd6",
+        "PH-7a66a1e530b810eca952",
+        "PH-7abe3c1eda66609be48f",
+        "PH-7c54110b260c0287083a",
+        "PH-7cb0e4a6403bac18756d",
+        "PH-7dac74d426535aa06f46",
+        "PH-8010cb7c18281ec43431",
+        "PH-80125604d5e2c623641a",
+        "PH-83fa52054001b3a41784",
+        "PH-860ca1d3c01cc5bdf8b9",
+        "PH-865ff9f7da25589a077d",
+        "PH-8834b796c33af0bb933b",
+        "PH-88501e29878189839351",
+        "PH-8b6b90dded1285ff5a29",
+        "PH-8c164aeb46c36be30965",
+        "PH-8c9652a3d7c99f83eb5a",
+        "PH-92c104263c034fa725ce",
+        "PH-950dd2a5c4c50057dce2",
+        "PH-95ee7bda3eb14cf6d678",
+        "PH-98593cde02e80e8599ce",
+        "PH-9aed3ba2f2197c454f4f",
+        "PH-a1fcc75d91e0077bdab4",
+        "PH-a3e20e83f1e6fef271ac",
+        "PH-a63dcbbf98a8bdbe33ab",
+        "PH-a847e390bc0a6d02e880",
+        "PH-ae159c2b3e93cd65e25d"
+      ],
+      "caseIds": [
+        "PH-6e7826bd3368975a59a5-GS1-M000004",
+        "PH-6e7826bd3368975a59a5-GS1-M000009",
+        "PH-6e7826bd3368975a59a5-GS1-M000012",
+        "PH-6e7826bd3368975a59a5-GS1-M000016",
+        "PH-6e7826bd3368975a59a5-GS1-M000039",
+        "PH-6e7826bd3368975a59a5-GS1-M000048"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "PH-S3-P3",
+      "kind": "chapter_part",
+      "shop": "PH",
+      "stage": "寄样",
+      "requestFile": "requests/PH-S3-P3.json",
+      "requestHash": "4b647a36cbb6ab45a43324b791ceeb774b78c63f6663dd1b810583dc2305b5a9",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "PH-af2969554ceaf78c854a",
+        "PH-af5ce0b7e8d6d8845ccb",
+        "PH-b2ca9f8c8b3566238906",
+        "PH-b684bb282449aa48eeb9",
+        "PH-ba46c184c998d8cc3df0",
+        "PH-bb3fd57964df5fd6bfb2",
+        "PH-be569212e0bacecf31d5",
+        "PH-c1e1694a336f37cadc01",
+        "PH-c5324d0e709f1f7a9e51",
+        "PH-c694e31cc912411fe4ef",
+        "PH-c6a34107db67cda2161d",
+        "PH-c9dbd217ce8a2e1ca3b9",
+        "PH-cbc5bb9759e444a9281d",
+        "PH-cdf6ad7beb28f01ac2ed",
+        "PH-d2f8cc39791d0f6a3d23",
+        "PH-d48a852c0eb07acb6314",
+        "PH-d686484c9a3f3902c228",
+        "PH-d99b6f3db673446ce1c6",
+        "PH-d9e590bbac6c5bcb3154",
+        "PH-df01741e963fb8f6ef79",
+        "PH-df14cee16dd1da06b76f",
+        "PH-e045d272a87a17d3c5a7",
+        "PH-e1b4df1b89442711344e",
+        "PH-e361cabcae984e5d7653",
+        "PH-e470ce1b179f0e5ff8f5",
+        "PH-e4ac036feeaa0ab21be3",
+        "PH-e5d3f8715d69fe0e0d1f",
+        "PH-e7e0ff36bbcb999b562e",
+        "PH-e80cbfee8ccceb1c741f",
+        "PH-ec5658c88c3876a6ffb6",
+        "PH-ecc27375783a227f6d5a",
+        "PH-efd8713c3fa3badc0c3c",
+        "PH-f0a92ad750ddf6dcb5ae",
+        "PH-f0bdee17b1398a8867ac",
+        "PH-f1d747b51ba68d95d694"
+      ],
+      "caseIds": [
+        "PH-af2969554ceaf78c854a-GS2-M000003",
+        "PH-af2969554ceaf78c854a-GS2-M000005",
+        "PH-af2969554ceaf78c854a-GS2-M000041",
+        "PH-af2969554ceaf78c854a-GS2-M000133",
+        "PH-af2969554ceaf78c854a-GS2-M000135",
+        "PH-af2969554ceaf78c854a-GS2-M000175"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "PH-S3-P4",
+      "kind": "chapter_part",
+      "shop": "PH",
+      "stage": "寄样",
+      "requestFile": "requests/PH-S3-P4.json",
+      "requestHash": "70b79298e9ea43f4cec852d71cba4f0261221afc8e04c28a3a6e22ae29aaa61b",
+      "maxOutputTokens": 6144,
+      "timeoutMs": 184320,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "PH-f4e016b0f23f908baa0a",
+        "PH-f788698ba6a1dad23289",
+        "PH-f89295275005f62050a6",
+        "PH-f96dbceaf230e6469645",
+        "PH-f9acc77ecbdf38a29113",
+        "PH-f9bf189ffe0b1bb5757a",
+        "PH-fb4ea4d0ac0c8b91a73e",
+        "PH-fb59e3bd8409a8fd0c87",
+        "PH-fcd46ca50265c49d40e6",
+        "PH-fe51c19e257e42b9c622",
+        "PH-feb9847efcf4323fe40a"
+      ],
+      "caseIds": [
+        "PH-f4e016b0f23f908baa0a-GS2-M000152",
+        "PH-f4e016b0f23f908baa0a-GS2-M000155",
+        "PH-f4e016b0f23f908baa0a-GS2-M000161",
+        "PH-f4e016b0f23f908baa0a-GS2-M000175",
+        "PH-f4e016b0f23f908baa0a-GS2-M000244",
+        "PH-f788698ba6a1dad23289-GS1-M000026"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "PH-S3-MERGE",
+      "kind": "merge",
+      "shop": "PH",
+      "stage": "寄样",
+      "dependencies": [
+        "PH-S3-P1",
+        "PH-S3-P2",
+        "PH-S3-P3",
+        "PH-S3-P4"
+      ],
+      "maxOutputTokens": 8192,
+      "timeoutMs": 240000,
+      "status": "waiting_dependencies"
+    },
+    {
+      "id": "PH-S4-P1",
+      "kind": "chapter_part",
+      "shop": "PH",
+      "stage": "收集地址",
+      "requestFile": "requests/PH-S4-P1.json",
+      "requestHash": "2d878cb5a49644b276216626445556447befc0b2f1fab207ac5390157447c6a1",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "PH-37c6cffe26a085fe3b08",
+        "PH-3b36664bc785adc4a329",
+        "PH-3c79c0111271a439d9ee",
+        "PH-3ec7287f236259c86304",
+        "PH-40f839c3512bfe3c05d8",
+        "PH-433e9795fe0493dfc76e",
+        "PH-452712f95b4159d3dfd9",
+        "PH-455971635168c47e087f",
+        "PH-47a10dad4228d741ec03",
+        "PH-49450369b4e1b47db49b",
+        "PH-49958bb394a1f038efb8",
+        "PH-4aca941f071a3901abb4",
+        "PH-4b289f3651489e5d6b36",
+        "PH-53c4177d0b0d8c5362e1",
+        "PH-574d7537216a588421a0",
+        "PH-58fee176310fd5c44d61",
+        "PH-59fb237b1fd795891531",
+        "PH-5b048b75dd6f5ea79402",
+        "PH-5b88194536473180c0b8",
+        "PH-5d5da833e66ced1bb316",
+        "PH-6300e49ae010365a6025",
+        "PH-6a757f3bd95f8c5eff0f",
+        "PH-6bb7f4633cb6ab79511e",
+        "PH-6c80ae47e6bafc5ae903",
+        "PH-6d746b71099e2198c677",
+        "PH-6e7826bd3368975a59a5",
+        "PH-700758d4eb589173f6b0",
+        "PH-72b9c16029a5d119522d",
+        "PH-7539994cc1af0243add6",
+        "PH-792ca30b85a29fb89cd6",
+        "PH-7a66a1e530b810eca952"
+      ],
+      "caseIds": [
+        "PH-37c6cffe26a085fe3b08-GS1-M000020",
+        "PH-3b36664bc785adc4a329-GS1-M000045",
+        "PH-3c79c0111271a439d9ee-GS2-M000124",
+        "PH-3c79c0111271a439d9ee-GS2-M000138",
+        "PH-3ec7287f236259c86304-GS2-M000009",
+        "PH-40f839c3512bfe3c05d8-GS1-M000017"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "PH-S4-P2",
+      "kind": "chapter_part",
+      "shop": "PH",
+      "stage": "收集地址",
+      "requestFile": "requests/PH-S4-P2.json",
+      "requestHash": "2d28539d84059f2f1a5cb194e1682df0759afe1d640cea154fb193fe64c75def",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "PH-7abe3c1eda66609be48f",
+        "PH-7c54110b260c0287083a",
+        "PH-7cb0e4a6403bac18756d",
+        "PH-7dac74d426535aa06f46",
+        "PH-8010cb7c18281ec43431",
+        "PH-80125604d5e2c623641a",
+        "PH-83fa52054001b3a41784",
+        "PH-860ca1d3c01cc5bdf8b9",
+        "PH-865ff9f7da25589a077d",
+        "PH-8834b796c33af0bb933b",
+        "PH-8b6b90dded1285ff5a29",
+        "PH-8c164aeb46c36be30965",
+        "PH-8c9652a3d7c99f83eb5a",
+        "PH-92c104263c034fa725ce",
+        "PH-95ee7bda3eb14cf6d678",
+        "PH-98593cde02e80e8599ce",
+        "PH-9aed3ba2f2197c454f4f",
+        "PH-a1fcc75d91e0077bdab4",
+        "PH-a3e20e83f1e6fef271ac",
+        "PH-a63dcbbf98a8bdbe33ab",
+        "PH-ae159c2b3e93cd65e25d",
+        "PH-af2969554ceaf78c854a",
+        "PH-af5ce0b7e8d6d8845ccb",
+        "PH-b2ca9f8c8b3566238906",
+        "PH-b684bb282449aa48eeb9",
+        "PH-ba46c184c998d8cc3df0",
+        "PH-bb3fd57964df5fd6bfb2",
+        "PH-be569212e0bacecf31d5",
+        "PH-c1e1694a336f37cadc01",
+        "PH-c5324d0e709f1f7a9e51",
+        "PH-c694e31cc912411fe4ef"
+      ],
+      "caseIds": [
+        "PH-7c54110b260c0287083a-GS1-M000012",
+        "PH-7c54110b260c0287083a-GS1-M000053",
+        "PH-7cb0e4a6403bac18756d-GS1-M000006",
+        "PH-8010cb7c18281ec43431-GS1-M000010",
+        "PH-80125604d5e2c623641a-GS2-M000006",
+        "PH-80125604d5e2c623641a-GS2-M000111"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "PH-S4-P3",
+      "kind": "chapter_part",
+      "shop": "PH",
+      "stage": "收集地址",
+      "requestFile": "requests/PH-S4-P3.json",
+      "requestHash": "c95fecbe5db30747edb954761b63eaf8661818a947b1c4fcf5ac33cb9262b8eb",
+      "maxOutputTokens": 7168,
+      "timeoutMs": 215040,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "PH-c6a34107db67cda2161d",
+        "PH-cbc5bb9759e444a9281d",
+        "PH-cdf6ad7beb28f01ac2ed",
+        "PH-d2f8cc39791d0f6a3d23",
+        "PH-d48a852c0eb07acb6314",
+        "PH-d686484c9a3f3902c228",
+        "PH-d99b6f3db673446ce1c6",
+        "PH-d9e590bbac6c5bcb3154",
+        "PH-df01741e963fb8f6ef79",
+        "PH-df14cee16dd1da06b76f",
+        "PH-e045d272a87a17d3c5a7",
+        "PH-e1b4df1b89442711344e",
+        "PH-e361cabcae984e5d7653",
+        "PH-e470ce1b179f0e5ff8f5",
+        "PH-e5d3f8715d69fe0e0d1f",
+        "PH-e7e0ff36bbcb999b562e",
+        "PH-e80cbfee8ccceb1c741f",
+        "PH-ec5658c88c3876a6ffb6",
+        "PH-ecc27375783a227f6d5a",
+        "PH-efd8713c3fa3badc0c3c",
+        "PH-f1d747b51ba68d95d694",
+        "PH-f4e016b0f23f908baa0a",
+        "PH-f788698ba6a1dad23289",
+        "PH-f96dbceaf230e6469645",
+        "PH-f9bf189ffe0b1bb5757a",
+        "PH-fb4ea4d0ac0c8b91a73e",
+        "PH-fe51c19e257e42b9c622",
+        "PH-feb9847efcf4323fe40a"
+      ],
+      "caseIds": [
+        "PH-c6a34107db67cda2161d-GS1-M000003",
+        "PH-c6a34107db67cda2161d-GS1-M000010",
+        "PH-c6a34107db67cda2161d-GS1-M000049",
+        "PH-c6a34107db67cda2161d-GS1-M000068",
+        "PH-cbc5bb9759e444a9281d-GS1-M000034",
+        "PH-d2f8cc39791d0f6a3d23-GS2-M000014"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "PH-S4-MERGE",
+      "kind": "merge",
+      "shop": "PH",
+      "stage": "收集地址",
+      "dependencies": [
+        "PH-S4-P1",
+        "PH-S4-P2",
+        "PH-S4-P3"
+      ],
+      "maxOutputTokens": 8192,
+      "timeoutMs": 240000,
+      "status": "waiting_dependencies"
+    },
+    {
+      "id": "PH-S5-P1",
+      "kind": "chapter_part",
+      "shop": "PH",
+      "stage": "发货跟进",
+      "requestFile": "requests/PH-S5-P1.json",
+      "requestHash": "d13d94ce533129e4a8a1d4a433a75398659556312f62f7bbd57e331c96da5fc8",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "PH-37c6cffe26a085fe3b08",
+        "PH-3b36664bc785adc4a329",
+        "PH-3c79c0111271a439d9ee",
+        "PH-3ec7287f236259c86304",
+        "PH-40f839c3512bfe3c05d8",
+        "PH-433e9795fe0493dfc76e",
+        "PH-47a10dad4228d741ec03",
+        "PH-47c7f9b1fd331264c297",
+        "PH-49450369b4e1b47db49b",
+        "PH-49958bb394a1f038efb8",
+        "PH-4aca941f071a3901abb4",
+        "PH-4b289f3651489e5d6b36",
+        "PH-4baee2d290863f55c279",
+        "PH-53c4177d0b0d8c5362e1",
+        "PH-574d7537216a588421a0",
+        "PH-58fee176310fd5c44d61",
+        "PH-59fb237b1fd795891531",
+        "PH-5b048b75dd6f5ea79402",
+        "PH-5b88194536473180c0b8",
+        "PH-5d5da833e66ced1bb316",
+        "PH-6300e49ae010365a6025",
+        "PH-6a757f3bd95f8c5eff0f",
+        "PH-6bb7f4633cb6ab79511e",
+        "PH-6c80ae47e6bafc5ae903",
+        "PH-6d746b71099e2198c677",
+        "PH-6e7826bd3368975a59a5",
+        "PH-700758d4eb589173f6b0",
+        "PH-72b9c16029a5d119522d",
+        "PH-7539994cc1af0243add6",
+        "PH-792ca30b85a29fb89cd6"
+      ],
+      "caseIds": [
+        "PH-3ec7287f236259c86304-GS2-M000065",
+        "PH-4aca941f071a3901abb4-GS1-M000017",
+        "PH-4aca941f071a3901abb4-GS1-M000062",
+        "PH-4aca941f071a3901abb4-GS1-M000092",
+        "PH-5b88194536473180c0b8-GS2-M000097",
+        "PH-5d5da833e66ced1bb316-GS1-M000082"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "PH-S5-P2",
+      "kind": "chapter_part",
+      "shop": "PH",
+      "stage": "发货跟进",
+      "requestFile": "requests/PH-S5-P2.json",
+      "requestHash": "e4e38bc97b8a758feac6db8a9a97acbd4ef4996554a35825833670df57a3a26a",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "PH-7a66a1e530b810eca952",
+        "PH-7abe3c1eda66609be48f",
+        "PH-7c54110b260c0287083a",
+        "PH-7cb0e4a6403bac18756d",
+        "PH-7dac74d426535aa06f46",
+        "PH-8010cb7c18281ec43431",
+        "PH-80125604d5e2c623641a",
+        "PH-83fa52054001b3a41784",
+        "PH-860ca1d3c01cc5bdf8b9",
+        "PH-865ff9f7da25589a077d",
+        "PH-8834b796c33af0bb933b",
+        "PH-88501e29878189839351",
+        "PH-8b6b90dded1285ff5a29",
+        "PH-8c164aeb46c36be30965",
+        "PH-8c9652a3d7c99f83eb5a",
+        "PH-92c104263c034fa725ce",
+        "PH-95ee7bda3eb14cf6d678",
+        "PH-9aed3ba2f2197c454f4f",
+        "PH-a1fcc75d91e0077bdab4",
+        "PH-a3e20e83f1e6fef271ac",
+        "PH-a63dcbbf98a8bdbe33ab",
+        "PH-a847e390bc0a6d02e880",
+        "PH-ae159c2b3e93cd65e25d",
+        "PH-af2969554ceaf78c854a",
+        "PH-af5ce0b7e8d6d8845ccb",
+        "PH-b2ca9f8c8b3566238906",
+        "PH-b684bb282449aa48eeb9",
+        "PH-ba46c184c998d8cc3df0"
+      ],
+      "caseIds": [
+        "PH-7abe3c1eda66609be48f-GS1-M000179",
+        "PH-7dac74d426535aa06f46-GS1-M000178",
+        "PH-8010cb7c18281ec43431-GS1-M000032",
+        "PH-8010cb7c18281ec43431-GS1-M000043",
+        "PH-8010cb7c18281ec43431-GS1-M000073",
+        "PH-80125604d5e2c623641a-GS2-M000134"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "PH-S5-P3",
+      "kind": "chapter_part",
+      "shop": "PH",
+      "stage": "发货跟进",
+      "requestFile": "requests/PH-S5-P3.json",
+      "requestHash": "3a42add9c2341893c12e96818365792ffc25bebd9ba221597d8908f60800f560",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "PH-bb3fd57964df5fd6bfb2",
+        "PH-be569212e0bacecf31d5",
+        "PH-c1e1694a336f37cadc01",
+        "PH-c5324d0e709f1f7a9e51",
+        "PH-c694e31cc912411fe4ef",
+        "PH-c6a34107db67cda2161d",
+        "PH-cdf6ad7beb28f01ac2ed",
+        "PH-d48a852c0eb07acb6314",
+        "PH-d686484c9a3f3902c228",
+        "PH-d99b6f3db673446ce1c6",
+        "PH-d9e590bbac6c5bcb3154",
+        "PH-df14cee16dd1da06b76f",
+        "PH-e045d272a87a17d3c5a7",
+        "PH-e1b4df1b89442711344e",
+        "PH-e361cabcae984e5d7653",
+        "PH-e470ce1b179f0e5ff8f5",
+        "PH-e4ac036feeaa0ab21be3",
+        "PH-e7e0ff36bbcb999b562e",
+        "PH-e80cbfee8ccceb1c741f",
+        "PH-ec5658c88c3876a6ffb6",
+        "PH-efd8713c3fa3badc0c3c",
+        "PH-f4e016b0f23f908baa0a",
+        "PH-f788698ba6a1dad23289",
+        "PH-f96dbceaf230e6469645",
+        "PH-f9acc77ecbdf38a29113",
+        "PH-f9bf189ffe0b1bb5757a",
+        "PH-fb4ea4d0ac0c8b91a73e",
+        "PH-fb59e3bd8409a8fd0c87",
+        "PH-fcd46ca50265c49d40e6",
+        "PH-feb9847efcf4323fe40a"
+      ],
+      "caseIds": [
+        "PH-be569212e0bacecf31d5-GS2-M000046",
+        "PH-be569212e0bacecf31d5-GS2-M000050",
+        "PH-c1e1694a336f37cadc01-GS1-M000194",
+        "PH-cdf6ad7beb28f01ac2ed-GS1-M000040",
+        "PH-cdf6ad7beb28f01ac2ed-GS1-M000044",
+        "PH-d99b6f3db673446ce1c6-GS1-M000021"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "PH-S5-MERGE",
+      "kind": "merge",
+      "shop": "PH",
+      "stage": "发货跟进",
+      "dependencies": [
+        "PH-S5-P1",
+        "PH-S5-P2",
+        "PH-S5-P3"
+      ],
+      "maxOutputTokens": 8192,
+      "timeoutMs": 240000,
+      "status": "waiting_dependencies"
+    },
+    {
+      "id": "PH-S6-P1",
+      "kind": "chapter_part",
+      "shop": "PH",
+      "stage": "催发视频",
+      "requestFile": "requests/PH-S6-P1.json",
+      "requestHash": "1599adec5e0113fbdaf154b767d475b88dc69d5d5ed3a817e54c46a93dcfd93a",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "PH-37c6cffe26a085fe3b08",
+        "PH-3b36664bc785adc4a329",
+        "PH-3c79c0111271a439d9ee",
+        "PH-3ec7287f236259c86304",
+        "PH-40f839c3512bfe3c05d8",
+        "PH-433e9795fe0493dfc76e",
+        "PH-452712f95b4159d3dfd9",
+        "PH-455971635168c47e087f",
+        "PH-47a10dad4228d741ec03",
+        "PH-47c7f9b1fd331264c297",
+        "PH-49450369b4e1b47db49b",
+        "PH-49958bb394a1f038efb8",
+        "PH-4aca941f071a3901abb4",
+        "PH-4b289f3651489e5d6b36",
+        "PH-4baee2d290863f55c279",
+        "PH-53c4177d0b0d8c5362e1",
+        "PH-574d7537216a588421a0",
+        "PH-58fee176310fd5c44d61",
+        "PH-59fb237b1fd795891531",
+        "PH-5b048b75dd6f5ea79402",
+        "PH-5b88194536473180c0b8",
+        "PH-5d5da833e66ced1bb316",
+        "PH-6300e49ae010365a6025",
+        "PH-6a757f3bd95f8c5eff0f",
+        "PH-6bb7f4633cb6ab79511e",
+        "PH-6c80ae47e6bafc5ae903",
+        "PH-6d746b71099e2198c677",
+        "PH-6e7826bd3368975a59a5",
+        "PH-700758d4eb589173f6b0",
+        "PH-72b9c16029a5d119522d"
+      ],
+      "caseIds": [
+        "PH-3c79c0111271a439d9ee-GS2-M000087",
+        "PH-3c79c0111271a439d9ee-GS2-M000138",
+        "PH-3ec7287f236259c86304-GS2-M000063",
+        "PH-40f839c3512bfe3c05d8-GS1-M000061",
+        "PH-40f839c3512bfe3c05d8-GS1-M000071",
+        "PH-452712f95b4159d3dfd9-GS2-M000081"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "PH-S6-P2",
+      "kind": "chapter_part",
+      "shop": "PH",
+      "stage": "催发视频",
+      "requestFile": "requests/PH-S6-P2.json",
+      "requestHash": "97d775e4fe3d686e8d60175ec76c2674244fb01bf04bf17bb39295221b0a5745",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "PH-7539994cc1af0243add6",
+        "PH-792ca30b85a29fb89cd6",
+        "PH-7a66a1e530b810eca952",
+        "PH-7abe3c1eda66609be48f",
+        "PH-7c54110b260c0287083a",
+        "PH-7cb0e4a6403bac18756d",
+        "PH-7dac74d426535aa06f46",
+        "PH-8010cb7c18281ec43431",
+        "PH-80125604d5e2c623641a",
+        "PH-83fa52054001b3a41784",
+        "PH-860ca1d3c01cc5bdf8b9",
+        "PH-8834b796c33af0bb933b",
+        "PH-88501e29878189839351",
+        "PH-8b6b90dded1285ff5a29",
+        "PH-8c164aeb46c36be30965",
+        "PH-8c9652a3d7c99f83eb5a",
+        "PH-92c104263c034fa725ce",
+        "PH-950dd2a5c4c50057dce2",
+        "PH-95ee7bda3eb14cf6d678",
+        "PH-98593cde02e80e8599ce",
+        "PH-9aed3ba2f2197c454f4f",
+        "PH-a1fcc75d91e0077bdab4",
+        "PH-a3e20e83f1e6fef271ac",
+        "PH-a63dcbbf98a8bdbe33ab",
+        "PH-a847e390bc0a6d02e880",
+        "PH-ae159c2b3e93cd65e25d",
+        "PH-af2969554ceaf78c854a",
+        "PH-af5ce0b7e8d6d8845ccb",
+        "PH-b2ca9f8c8b3566238906",
+        "PH-b684bb282449aa48eeb9"
+      ],
+      "caseIds": [
+        "PH-792ca30b85a29fb89cd6-GS1-M000060",
+        "PH-792ca30b85a29fb89cd6-GS1-M000103",
+        "PH-7a66a1e530b810eca952-GS1-M000024",
+        "PH-7a66a1e530b810eca952-GS1-M000028",
+        "PH-7a66a1e530b810eca952-GS1-M000034",
+        "PH-7abe3c1eda66609be48f-GS1-M000211"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "PH-S6-P3",
+      "kind": "chapter_part",
+      "shop": "PH",
+      "stage": "催发视频",
+      "requestFile": "requests/PH-S6-P3.json",
+      "requestHash": "96914213a3efdbb3e93452275f3b96a5fcaa46b214e017cc799282f68b748805",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "PH-ba46c184c998d8cc3df0",
+        "PH-bb3fd57964df5fd6bfb2",
+        "PH-be569212e0bacecf31d5",
+        "PH-c1e1694a336f37cadc01",
+        "PH-c5324d0e709f1f7a9e51",
+        "PH-c694e31cc912411fe4ef",
+        "PH-c6a34107db67cda2161d",
+        "PH-c9dbd217ce8a2e1ca3b9",
+        "PH-cbc5bb9759e444a9281d",
+        "PH-cdf6ad7beb28f01ac2ed",
+        "PH-d2f8cc39791d0f6a3d23",
+        "PH-d48a852c0eb07acb6314",
+        "PH-d686484c9a3f3902c228",
+        "PH-d99b6f3db673446ce1c6",
+        "PH-d9e590bbac6c5bcb3154",
+        "PH-df14cee16dd1da06b76f",
+        "PH-e045d272a87a17d3c5a7",
+        "PH-e1b4df1b89442711344e",
+        "PH-e361cabcae984e5d7653",
+        "PH-e470ce1b179f0e5ff8f5",
+        "PH-e4ac036feeaa0ab21be3",
+        "PH-e5d3f8715d69fe0e0d1f",
+        "PH-e7e0ff36bbcb999b562e",
+        "PH-e80cbfee8ccceb1c741f",
+        "PH-ec5658c88c3876a6ffb6",
+        "PH-ecc27375783a227f6d5a",
+        "PH-efd8713c3fa3badc0c3c",
+        "PH-f0a92ad750ddf6dcb5ae",
+        "PH-f0bdee17b1398a8867ac",
+        "PH-f1d747b51ba68d95d694",
+        "PH-f4e016b0f23f908baa0a",
+        "PH-f788698ba6a1dad23289",
+        "PH-f89295275005f62050a6",
+        "PH-f96dbceaf230e6469645",
+        "PH-f9acc77ecbdf38a29113",
+        "PH-f9bf189ffe0b1bb5757a",
+        "PH-fb4ea4d0ac0c8b91a73e",
+        "PH-fb59e3bd8409a8fd0c87",
+        "PH-fcd46ca50265c49d40e6",
+        "PH-fe51c19e257e42b9c622",
+        "PH-feb9847efcf4323fe40a"
+      ],
+      "caseIds": [
+        "PH-be569212e0bacecf31d5-GS2-M000090",
+        "PH-be569212e0bacecf31d5-GS2-M000131",
+        "PH-be569212e0bacecf31d5-GS2-M000134",
+        "PH-c5324d0e709f1f7a9e51-GS2-M000010",
+        "PH-c5324d0e709f1f7a9e51-GS2-M000110",
+        "PH-c5324d0e709f1f7a9e51-GS2-M000122"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "PH-S6-MERGE",
+      "kind": "merge",
+      "shop": "PH",
+      "stage": "催发视频",
+      "dependencies": [
+        "PH-S6-P1",
+        "PH-S6-P2",
+        "PH-S6-P3"
+      ],
+      "maxOutputTokens": 8192,
+      "timeoutMs": 240000,
+      "status": "waiting_dependencies"
+    },
+    {
+      "id": "PH-S7-P1",
+      "kind": "chapter_part",
+      "shop": "PH",
+      "stage": "复购 / 长期合作",
+      "requestFile": "requests/PH-S7-P1.json",
+      "requestHash": "1a52d8c85bd8677dea8d0d299637098dadd13b94da03bb961a72ae3ca4faeb15",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "PH-37c6cffe26a085fe3b08",
+        "PH-3b36664bc785adc4a329",
+        "PH-3c79c0111271a439d9ee",
+        "PH-3ec7287f236259c86304",
+        "PH-40f839c3512bfe3c05d8",
+        "PH-433e9795fe0493dfc76e",
+        "PH-452712f95b4159d3dfd9",
+        "PH-455971635168c47e087f",
+        "PH-47a10dad4228d741ec03",
+        "PH-47c7f9b1fd331264c297",
+        "PH-49450369b4e1b47db49b",
+        "PH-49958bb394a1f038efb8",
+        "PH-4aca941f071a3901abb4",
+        "PH-4b289f3651489e5d6b36",
+        "PH-4baee2d290863f55c279",
+        "PH-53c4177d0b0d8c5362e1",
+        "PH-574d7537216a588421a0",
+        "PH-58fee176310fd5c44d61",
+        "PH-59fb237b1fd795891531",
+        "PH-5b048b75dd6f5ea79402",
+        "PH-5b88194536473180c0b8",
+        "PH-5d5da833e66ced1bb316",
+        "PH-6300e49ae010365a6025",
+        "PH-6a757f3bd95f8c5eff0f",
+        "PH-6bb7f4633cb6ab79511e",
+        "PH-6c80ae47e6bafc5ae903",
+        "PH-6d746b71099e2198c677",
+        "PH-6e7826bd3368975a59a5",
+        "PH-700758d4eb589173f6b0",
+        "PH-72b9c16029a5d119522d",
+        "PH-792ca30b85a29fb89cd6"
+      ],
+      "caseIds": [
+        "PH-452712f95b4159d3dfd9-GS2-M000107",
+        "PH-452712f95b4159d3dfd9-GS2-M000136",
+        "PH-452712f95b4159d3dfd9-GS2-M000179",
+        "PH-452712f95b4159d3dfd9-GS2-M000211",
+        "PH-455971635168c47e087f-GS2-M000056",
+        "PH-49450369b4e1b47db49b-GS2-M000092"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "PH-S7-P2",
+      "kind": "chapter_part",
+      "shop": "PH",
+      "stage": "复购 / 长期合作",
+      "requestFile": "requests/PH-S7-P2.json",
+      "requestHash": "16ef85c40c74a558717a94e2ffec458b7cd4ce2da6f56f9fbf42c3e9d898fcd3",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "PH-7a66a1e530b810eca952",
+        "PH-7abe3c1eda66609be48f",
+        "PH-7c54110b260c0287083a",
+        "PH-7cb0e4a6403bac18756d",
+        "PH-7dac74d426535aa06f46",
+        "PH-8010cb7c18281ec43431",
+        "PH-80125604d5e2c623641a",
+        "PH-83fa52054001b3a41784",
+        "PH-860ca1d3c01cc5bdf8b9",
+        "PH-865ff9f7da25589a077d",
+        "PH-8834b796c33af0bb933b",
+        "PH-88501e29878189839351",
+        "PH-8b6b90dded1285ff5a29",
+        "PH-8c164aeb46c36be30965",
+        "PH-8c9652a3d7c99f83eb5a",
+        "PH-92c104263c034fa725ce",
+        "PH-950dd2a5c4c50057dce2",
+        "PH-95ee7bda3eb14cf6d678",
+        "PH-9aed3ba2f2197c454f4f",
+        "PH-a1fcc75d91e0077bdab4",
+        "PH-a3e20e83f1e6fef271ac",
+        "PH-a63dcbbf98a8bdbe33ab",
+        "PH-a847e390bc0a6d02e880",
+        "PH-ae159c2b3e93cd65e25d",
+        "PH-af2969554ceaf78c854a",
+        "PH-af5ce0b7e8d6d8845ccb",
+        "PH-b2ca9f8c8b3566238906",
+        "PH-b684bb282449aa48eeb9",
+        "PH-ba46c184c998d8cc3df0",
+        "PH-bb3fd57964df5fd6bfb2",
+        "PH-be569212e0bacecf31d5",
+        "PH-c1e1694a336f37cadc01"
+      ],
+      "caseIds": [
+        "PH-7abe3c1eda66609be48f-GS1-M000151",
+        "PH-7c54110b260c0287083a-GS1-M000066",
+        "PH-80125604d5e2c623641a-GS2-M000134",
+        "PH-92c104263c034fa725ce-GS1-M000215",
+        "PH-92c104263c034fa725ce-GS1-M000217",
+        "PH-92c104263c034fa725ce-GS1-M000231"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "PH-S7-P3",
+      "kind": "chapter_part",
+      "shop": "PH",
+      "stage": "复购 / 长期合作",
+      "requestFile": "requests/PH-S7-P3.json",
+      "requestHash": "b8836283a0e363476f5178017b4eb1b75ed12d7fe4543286cdafbe699179309f",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "PH-c5324d0e709f1f7a9e51",
+        "PH-c694e31cc912411fe4ef",
+        "PH-c6a34107db67cda2161d",
+        "PH-c9dbd217ce8a2e1ca3b9",
+        "PH-cbc5bb9759e444a9281d",
+        "PH-cdf6ad7beb28f01ac2ed",
+        "PH-d2f8cc39791d0f6a3d23",
+        "PH-d48a852c0eb07acb6314",
+        "PH-d686484c9a3f3902c228",
+        "PH-d99b6f3db673446ce1c6",
+        "PH-d9e590bbac6c5bcb3154",
+        "PH-df01741e963fb8f6ef79",
+        "PH-df14cee16dd1da06b76f",
+        "PH-e045d272a87a17d3c5a7",
+        "PH-e1b4df1b89442711344e",
+        "PH-e361cabcae984e5d7653",
+        "PH-e4ac036feeaa0ab21be3",
+        "PH-e5d3f8715d69fe0e0d1f",
+        "PH-e7e0ff36bbcb999b562e",
+        "PH-e80cbfee8ccceb1c741f",
+        "PH-ec5658c88c3876a6ffb6",
+        "PH-efd8713c3fa3badc0c3c",
+        "PH-f0bdee17b1398a8867ac",
+        "PH-f1d747b51ba68d95d694",
+        "PH-f4e016b0f23f908baa0a",
+        "PH-f788698ba6a1dad23289",
+        "PH-f89295275005f62050a6",
+        "PH-f9acc77ecbdf38a29113",
+        "PH-f9bf189ffe0b1bb5757a",
+        "PH-fb4ea4d0ac0c8b91a73e",
+        "PH-fb59e3bd8409a8fd0c87",
+        "PH-fcd46ca50265c49d40e6",
+        "PH-fe51c19e257e42b9c622",
+        "PH-feb9847efcf4323fe40a"
+      ],
+      "caseIds": [
+        "PH-c5324d0e709f1f7a9e51-GS2-M000010",
+        "PH-cbc5bb9759e444a9281d-GS1-M000034",
+        "PH-cbc5bb9759e444a9281d-GS1-M000076",
+        "PH-cbc5bb9759e444a9281d-GS1-M000083",
+        "PH-d686484c9a3f3902c228-GS1-M000020",
+        "PH-d9e590bbac6c5bcb3154-GS1-M000032"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "PH-S7-MERGE",
+      "kind": "merge",
+      "shop": "PH",
+      "stage": "复购 / 长期合作",
+      "dependencies": [
+        "PH-S7-P1",
+        "PH-S7-P2",
+        "PH-S7-P3"
+      ],
+      "maxOutputTokens": 8192,
+      "timeoutMs": 240000,
+      "status": "waiting_dependencies"
+    },
+    {
+      "id": "MY-S1-P1",
+      "kind": "chapter_part",
+      "shop": "MY",
+      "stage": "开场",
+      "requestFile": "requests/MY-S1-P1.json",
+      "requestHash": "9c90f1d45d179a5d115bdcf0cc80fd2ba43afb8f6dab064145686124a6c97166",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "MY-30984eb5dc81835d301c",
+        "MY-30a7f8af2fe284141449",
+        "MY-363ba2e037851f88cfe0",
+        "MY-393c8c368cd48a1a274e",
+        "MY-39f2f50e0894fe3c7013",
+        "MY-3d5b7940f60e6e0e5bf9",
+        "MY-3f4611d01c3c47839437",
+        "MY-49526d8d2fc845a2206f",
+        "MY-4bbc93a7e05f8bedd1db",
+        "MY-4e056103f1ee14087adb",
+        "MY-577221d7d71ca8c9845b",
+        "MY-57d21829e6a6eb0f06c4",
+        "MY-5ddfd18ca63b88f6b32a",
+        "MY-61c59651bd2a6c93a8f7",
+        "MY-62906d22d3087799f89d",
+        "MY-662b1e6c18bfcede8240",
+        "MY-6a12154c9a367157e907",
+        "MY-6eb7d67750ada5a7153f",
+        "MY-706781c4dd51c19e9921",
+        "MY-71dcb2b682ef34a53d65",
+        "MY-73e01547bacb5a9a1c89",
+        "MY-7406e908a7501542980a",
+        "MY-75ecbefd2a3c681be70d",
+        "MY-79decb6d0369b373c930",
+        "MY-7d271744e3deed2a4f2b",
+        "MY-85ce345125c9bcc35764",
+        "MY-8f3ce6c9fc1cc4decdd7"
+      ],
+      "caseIds": [
+        "MY-4bbc93a7e05f8bedd1db-GS3-M000085",
+        "MY-577221d7d71ca8c9845b-GS3-M000004"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "MY-S1-P2",
+      "kind": "chapter_part",
+      "shop": "MY",
+      "stage": "开场",
+      "requestFile": "requests/MY-S1-P2.json",
+      "requestHash": "cc5336dab2232163dd89b8ee69a0c1bdfe3f4fc55bb45c115f4bc949fb4096e2",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "MY-944acdada72582ed259e",
+        "MY-960643a93037b106e6c2",
+        "MY-9aab9b1c279a33ce9f9e",
+        "MY-9df6976a0a2ba880f988",
+        "MY-a029baba86ca6ffcba97",
+        "MY-a0a7bf1601844ed5ccf3",
+        "MY-a1311ce76723943146ec",
+        "MY-a1b83e8e002791fe1b26",
+        "MY-a5f4e03710c4a2112280",
+        "MY-a80a003b32367e147a23",
+        "MY-a9ef2693878e5ba34478",
+        "MY-a9f019b122611dd7a272",
+        "MY-ab12cfbd2a394bcc7e32",
+        "MY-ad6434b06c767ee9f1e3",
+        "MY-b04039b03eccb069db16",
+        "MY-b310f70c1a50f59f62a1",
+        "MY-b4e90fbd820294fe8eea",
+        "MY-ba3357090863f97bed0a",
+        "MY-bb849e878e836055dc72",
+        "MY-bceb0369a12f2489cdfb",
+        "MY-c18eb0e83051be8667e1",
+        "MY-c28fe3bc37d22cbcac8a"
+      ],
+      "caseIds": [
+        "MY-a1b83e8e002791fe1b26-GS3-M000506",
+        "MY-ba3357090863f97bed0a-GS3-M000113"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "MY-S1-P3",
+      "kind": "chapter_part",
+      "shop": "MY",
+      "stage": "开场",
+      "requestFile": "requests/MY-S1-P3.json",
+      "requestHash": "11b5f3e172df88191fceb88d62c4f221a3d1ab50ec294ca76f3fa991b2e92263",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "MY-c348dcf655fc0ca6b0ea",
+        "MY-c833bf736bd54bf94e2e",
+        "MY-d021072c3da98139b3b9",
+        "MY-d1d9b1c96984807bb7c1",
+        "MY-d2cd71c45cb68671594b",
+        "MY-d5a23cf9f6d51f5bfe7a",
+        "MY-decfa24269ce06acdd55",
+        "MY-e77b921ec953667209d4",
+        "MY-ea34b89b121cd3b031b4",
+        "MY-ee146ed53d740089624d",
+        "MY-f076177ff33427a82f1f",
+        "MY-f0fed17e93115aa8083e",
+        "MY-f2546033d7352aa362d9",
+        "MY-f359f50cacbd7940d330",
+        "MY-f519f88cca26512a1f3d",
+        "MY-f56f222ba57cbecf09e1"
+      ],
+      "caseIds": [
+        "MY-c833bf736bd54bf94e2e-GS3-M000158",
+        "MY-ea34b89b121cd3b031b4-GS3-M000003",
+        "MY-ea34b89b121cd3b031b4-GS3-M000009",
+        "MY-ea34b89b121cd3b031b4-GS3-M000018"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "MY-S1-P4",
+      "kind": "chapter_part",
+      "shop": "MY",
+      "stage": "开场",
+      "requestFile": "requests/MY-S1-P4.json",
+      "requestHash": "39deac2a40af8a0eb3e5091cd186aed390b433ee8e34b28fb31a4c45f9964d41",
+      "maxOutputTokens": 5120,
+      "timeoutMs": 153600,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "MY-f9a91998f572f1262b80",
+        "MY-fb0465ca24ea7cfd7eec",
+        "MY-fe7f7deb6075f2a06857"
+      ],
+      "caseIds": [],
+      "status": "queued"
+    },
+    {
+      "id": "MY-S1-MERGE",
+      "kind": "merge",
+      "shop": "MY",
+      "stage": "开场",
+      "dependencies": [
+        "MY-S1-P1",
+        "MY-S1-P2",
+        "MY-S1-P3",
+        "MY-S1-P4"
+      ],
+      "maxOutputTokens": 8192,
+      "timeoutMs": 240000,
+      "status": "waiting_dependencies"
+    },
+    {
+      "id": "MY-S2-P1",
+      "kind": "chapter_part",
+      "shop": "MY",
+      "stage": "介绍合作",
+      "requestFile": "requests/MY-S2-P1.json",
+      "requestHash": "76f7ebb842ba61a8d617678426d653a2d043aa39116eef277cc3bfc7926c6edf",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "MY-2e6d6f672de16c23faca",
+        "MY-30984eb5dc81835d301c",
+        "MY-30a7f8af2fe284141449",
+        "MY-363ba2e037851f88cfe0",
+        "MY-3783be4c9ce96a082e0a",
+        "MY-387b77a2c288adad009f",
+        "MY-393c8c368cd48a1a274e",
+        "MY-39f2f50e0894fe3c7013",
+        "MY-3d5b7940f60e6e0e5bf9",
+        "MY-3e362bada65c1b75729d",
+        "MY-3f4611d01c3c47839437",
+        "MY-49526d8d2fc845a2206f",
+        "MY-4bbc93a7e05f8bedd1db",
+        "MY-4e056103f1ee14087adb",
+        "MY-53d1272609ed426fa34f",
+        "MY-572a5eaf0e06110a13e8",
+        "MY-577221d7d71ca8c9845b",
+        "MY-57d21829e6a6eb0f06c4",
+        "MY-58c1c4c134dfd24b2020",
+        "MY-5b53130da8028ba3979d",
+        "MY-5ddfd18ca63b88f6b32a",
+        "MY-61c59651bd2a6c93a8f7",
+        "MY-62906d22d3087799f89d",
+        "MY-662b1e6c18bfcede8240",
+        "MY-6a12154c9a367157e907",
+        "MY-6de56c87f162190d6358",
+        "MY-6eb7d67750ada5a7153f",
+        "MY-6ef13c0be7a7e51e511c",
+        "MY-706781c4dd51c19e9921",
+        "MY-71dcb2b682ef34a53d65"
+      ],
+      "caseIds": [
+        "MY-2e6d6f672de16c23faca-GS3-M000003",
+        "MY-387b77a2c288adad009f-GS3-M000017",
+        "MY-39f2f50e0894fe3c7013-GS3-M000052",
+        "MY-3d5b7940f60e6e0e5bf9-GS3-M000004",
+        "MY-3d5b7940f60e6e0e5bf9-GS3-M000009",
+        "MY-3f4611d01c3c47839437-GS3-M000045"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "MY-S2-P2",
+      "kind": "chapter_part",
+      "shop": "MY",
+      "stage": "介绍合作",
+      "requestFile": "requests/MY-S2-P2.json",
+      "requestHash": "d8e17a1b61a92e9655031b0f6759a4ba0b95241947ad0d432c5d6c07d733403c",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "MY-73e01547bacb5a9a1c89",
+        "MY-7406e908a7501542980a",
+        "MY-75ecbefd2a3c681be70d",
+        "MY-767d93348cf616f89dfe",
+        "MY-79decb6d0369b373c930",
+        "MY-7d271744e3deed2a4f2b",
+        "MY-7f6d18b4f8b3c77514c5",
+        "MY-7f999844d8ad8b2d874e",
+        "MY-83a132ce129140338c6e",
+        "MY-85ce345125c9bcc35764",
+        "MY-8e2d4e516c439bb4a572",
+        "MY-8f3ce6c9fc1cc4decdd7",
+        "MY-8f4c882ae8cac8ff59b4",
+        "MY-9091529182ebd6685042",
+        "MY-944acdada72582ed259e",
+        "MY-95e3b07a6ed6ceda6577",
+        "MY-960643a93037b106e6c2",
+        "MY-9aab9b1c279a33ce9f9e",
+        "MY-9df6976a0a2ba880f988",
+        "MY-9faf397d1e5ac6f2e860",
+        "MY-a029baba86ca6ffcba97",
+        "MY-a0a7bf1601844ed5ccf3",
+        "MY-a1311ce76723943146ec",
+        "MY-a1b83e8e002791fe1b26",
+        "MY-a57b1a8465d6c0af9670",
+        "MY-a5f4e03710c4a2112280",
+        "MY-a80a003b32367e147a23"
+      ],
+      "caseIds": [
+        "MY-73e01547bacb5a9a1c89-GS3-M000015",
+        "MY-7406e908a7501542980a-GS3-M000036",
+        "MY-7d271744e3deed2a4f2b-GS3-M000019",
+        "MY-7d271744e3deed2a4f2b-GS3-M000042",
+        "MY-7d271744e3deed2a4f2b-GS3-M000085",
+        "MY-7d271744e3deed2a4f2b-GS3-M000093"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "MY-S2-P3",
+      "kind": "chapter_part",
+      "shop": "MY",
+      "stage": "介绍合作",
+      "requestFile": "requests/MY-S2-P3.json",
+      "requestHash": "2d36a6b52b6f62fafdc8582d99c50393c90c455e3affe56b04d11703e62e5890",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "MY-a9ef2693878e5ba34478",
+        "MY-a9f019b122611dd7a272",
+        "MY-ab12cfbd2a394bcc7e32",
+        "MY-ad6434b06c767ee9f1e3",
+        "MY-b04039b03eccb069db16",
+        "MY-b2843c178ee9dbcb37ea",
+        "MY-b310f70c1a50f59f62a1",
+        "MY-b4e90fbd820294fe8eea",
+        "MY-ba3357090863f97bed0a",
+        "MY-bb849e878e836055dc72",
+        "MY-bceb0369a12f2489cdfb",
+        "MY-c18eb0e83051be8667e1",
+        "MY-c28fe3bc37d22cbcac8a",
+        "MY-c348dcf655fc0ca6b0ea",
+        "MY-c3817b078ed2cec5dbb8",
+        "MY-c6b18a94c4511b47ebaa",
+        "MY-c7f7e099aba6687106e6",
+        "MY-c833bf736bd54bf94e2e",
+        "MY-d021072c3da98139b3b9",
+        "MY-d1d9b1c96984807bb7c1",
+        "MY-d2538c0b401fbb00b196",
+        "MY-d2cd71c45cb68671594b",
+        "MY-d5a23cf9f6d51f5bfe7a",
+        "MY-d69a289a75b3fe75c1e2"
+      ],
+      "caseIds": [
+        "MY-a9f019b122611dd7a272-GS3-M000003",
+        "MY-a9f019b122611dd7a272-GS3-M000065",
+        "MY-ab12cfbd2a394bcc7e32-GS3-M000010",
+        "MY-ad6434b06c767ee9f1e3-GS3-M000005",
+        "MY-ad6434b06c767ee9f1e3-GS3-M000023",
+        "MY-ad6434b06c767ee9f1e3-GS3-M000034"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "MY-S2-P4",
+      "kind": "chapter_part",
+      "shop": "MY",
+      "stage": "介绍合作",
+      "requestFile": "requests/MY-S2-P4.json",
+      "requestHash": "3387b0a08171d716229ec7c692c84e7ddbdfd1174246630d92a16bd367844cb9",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "MY-de2a5c032a64368bdb23",
+        "MY-decfa24269ce06acdd55",
+        "MY-e77b921ec953667209d4",
+        "MY-e91f6e3240cc74a4b1d8",
+        "MY-ea34b89b121cd3b031b4",
+        "MY-ee146ed53d740089624d",
+        "MY-f076177ff33427a82f1f",
+        "MY-f0fed17e93115aa8083e",
+        "MY-f1193299d6f87d377417",
+        "MY-f2546033d7352aa362d9",
+        "MY-f359f50cacbd7940d330",
+        "MY-f519f88cca26512a1f3d",
+        "MY-f56f222ba57cbecf09e1",
+        "MY-f58d72c3361ef7315a3e",
+        "MY-f9a91998f572f1262b80",
+        "MY-fb0465ca24ea7cfd7eec",
+        "MY-fe7f7deb6075f2a06857"
+      ],
+      "caseIds": [
+        "MY-de2a5c032a64368bdb23-GS3-M000012",
+        "MY-de2a5c032a64368bdb23-GS3-M000087",
+        "MY-de2a5c032a64368bdb23-GS3-M000124",
+        "MY-de2a5c032a64368bdb23-GS3-M000174",
+        "MY-decfa24269ce06acdd55-GS3-M000004",
+        "MY-e91f6e3240cc74a4b1d8-GS3-M000137"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "MY-S2-MERGE",
+      "kind": "merge",
+      "shop": "MY",
+      "stage": "介绍合作",
+      "dependencies": [
+        "MY-S2-P1",
+        "MY-S2-P2",
+        "MY-S2-P3",
+        "MY-S2-P4"
+      ],
+      "maxOutputTokens": 8192,
+      "timeoutMs": 240000,
+      "status": "waiting_dependencies"
+    },
+    {
+      "id": "MY-S3-P1",
+      "kind": "chapter_part",
+      "shop": "MY",
+      "stage": "寄样",
+      "requestFile": "requests/MY-S3-P1.json",
+      "requestHash": "1f9b3f75bde3d2387ff49beb630396eeb28a87c0bf65445b1898af20fb18ada5",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "MY-2e6d6f672de16c23faca",
+        "MY-30984eb5dc81835d301c",
+        "MY-30a7f8af2fe284141449",
+        "MY-363ba2e037851f88cfe0",
+        "MY-3783be4c9ce96a082e0a",
+        "MY-387b77a2c288adad009f",
+        "MY-393c8c368cd48a1a274e",
+        "MY-39f2f50e0894fe3c7013",
+        "MY-3d5b7940f60e6e0e5bf9",
+        "MY-3e362bada65c1b75729d",
+        "MY-3f4611d01c3c47839437",
+        "MY-49526d8d2fc845a2206f",
+        "MY-4bbc93a7e05f8bedd1db",
+        "MY-4e056103f1ee14087adb",
+        "MY-53d1272609ed426fa34f",
+        "MY-572a5eaf0e06110a13e8",
+        "MY-577221d7d71ca8c9845b",
+        "MY-57d21829e6a6eb0f06c4",
+        "MY-58c1c4c134dfd24b2020",
+        "MY-5b53130da8028ba3979d",
+        "MY-5ddfd18ca63b88f6b32a",
+        "MY-5e19ff25f4ed31cdf772",
+        "MY-61c59651bd2a6c93a8f7",
+        "MY-62906d22d3087799f89d",
+        "MY-662b1e6c18bfcede8240"
+      ],
+      "caseIds": [
+        "MY-2e6d6f672de16c23faca-GS3-M000003",
+        "MY-30a7f8af2fe284141449-GS3-M000043",
+        "MY-30a7f8af2fe284141449-GS3-M000046",
+        "MY-30a7f8af2fe284141449-GS3-M000051",
+        "MY-30a7f8af2fe284141449-GS3-M000096",
+        "MY-387b77a2c288adad009f-GS3-M000012"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "MY-S3-P2",
+      "kind": "chapter_part",
+      "shop": "MY",
+      "stage": "寄样",
+      "requestFile": "requests/MY-S3-P2.json",
+      "requestHash": "4364f23fbc1ba56aa2726b7cea8dc3da3472fbb5524f2c081171c5f7f392fe56",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "MY-6a12154c9a367157e907",
+        "MY-6de56c87f162190d6358",
+        "MY-6eb7d67750ada5a7153f",
+        "MY-6ef13c0be7a7e51e511c",
+        "MY-706781c4dd51c19e9921",
+        "MY-71dcb2b682ef34a53d65",
+        "MY-73e01547bacb5a9a1c89",
+        "MY-7406e908a7501542980a",
+        "MY-75ecbefd2a3c681be70d",
+        "MY-767d93348cf616f89dfe",
+        "MY-79decb6d0369b373c930",
+        "MY-7d271744e3deed2a4f2b",
+        "MY-7f6d18b4f8b3c77514c5",
+        "MY-7f999844d8ad8b2d874e",
+        "MY-83a132ce129140338c6e",
+        "MY-85ce345125c9bcc35764",
+        "MY-8e2d4e516c439bb4a572",
+        "MY-8f3ce6c9fc1cc4decdd7",
+        "MY-8f4c882ae8cac8ff59b4",
+        "MY-9091529182ebd6685042",
+        "MY-944acdada72582ed259e",
+        "MY-95e3b07a6ed6ceda6577",
+        "MY-960643a93037b106e6c2",
+        "MY-9aab9b1c279a33ce9f9e",
+        "MY-9df6976a0a2ba880f988",
+        "MY-9faf397d1e5ac6f2e860",
+        "MY-a029baba86ca6ffcba97",
+        "MY-a0a7bf1601844ed5ccf3"
+      ],
+      "caseIds": [
+        "MY-6a12154c9a367157e907-GS3-M000060",
+        "MY-6de56c87f162190d6358-GS3-M000005",
+        "MY-6eb7d67750ada5a7153f-GS3-M000029",
+        "MY-73e01547bacb5a9a1c89-GS3-M000006",
+        "MY-73e01547bacb5a9a1c89-GS3-M000015",
+        "MY-73e01547bacb5a9a1c89-GS3-M000060"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "MY-S3-P3",
+      "kind": "chapter_part",
+      "shop": "MY",
+      "stage": "寄样",
+      "requestFile": "requests/MY-S3-P3.json",
+      "requestHash": "ceddff1cf79bab686d10a150d0c6a7b9ca2b6ed103d13077b0f8783ba9eb83c7",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "MY-a1311ce76723943146ec",
+        "MY-a1b83e8e002791fe1b26",
+        "MY-a57b1a8465d6c0af9670",
+        "MY-a5f4e03710c4a2112280",
+        "MY-a80a003b32367e147a23",
+        "MY-a9ef2693878e5ba34478",
+        "MY-a9f019b122611dd7a272",
+        "MY-ab12cfbd2a394bcc7e32",
+        "MY-ad6434b06c767ee9f1e3",
+        "MY-b04039b03eccb069db16",
+        "MY-b2843c178ee9dbcb37ea",
+        "MY-b310f70c1a50f59f62a1",
+        "MY-b4e90fbd820294fe8eea",
+        "MY-ba3357090863f97bed0a",
+        "MY-bb849e878e836055dc72",
+        "MY-bceb0369a12f2489cdfb",
+        "MY-c18eb0e83051be8667e1",
+        "MY-c28fe3bc37d22cbcac8a",
+        "MY-c348dcf655fc0ca6b0ea",
+        "MY-c3817b078ed2cec5dbb8",
+        "MY-c6b18a94c4511b47ebaa",
+        "MY-c7f7e099aba6687106e6"
+      ],
+      "caseIds": [
+        "MY-a1311ce76723943146ec-GS3-M000026",
+        "MY-a1311ce76723943146ec-GS3-M000031",
+        "MY-a1311ce76723943146ec-GS3-M000048",
+        "MY-a1311ce76723943146ec-GS3-M000051",
+        "MY-a1311ce76723943146ec-GS3-M000058",
+        "MY-a1b83e8e002791fe1b26-GS3-M000104"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "MY-S3-P4",
+      "kind": "chapter_part",
+      "shop": "MY",
+      "stage": "寄样",
+      "requestFile": "requests/MY-S3-P4.json",
+      "requestHash": "e9d3f40fa244ac584101cb1c450777259790701551f2a844903c5d91359b68db",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "MY-c833bf736bd54bf94e2e",
+        "MY-d021072c3da98139b3b9",
+        "MY-d1d9b1c96984807bb7c1",
+        "MY-d2538c0b401fbb00b196",
+        "MY-d2cd71c45cb68671594b",
+        "MY-d5a23cf9f6d51f5bfe7a",
+        "MY-d69a289a75b3fe75c1e2",
+        "MY-de2a5c032a64368bdb23",
+        "MY-decfa24269ce06acdd55",
+        "MY-e77b921ec953667209d4",
+        "MY-e91f6e3240cc74a4b1d8",
+        "MY-ea34b89b121cd3b031b4",
+        "MY-ee146ed53d740089624d",
+        "MY-f076177ff33427a82f1f",
+        "MY-f0fed17e93115aa8083e",
+        "MY-f1193299d6f87d377417",
+        "MY-f2546033d7352aa362d9"
+      ],
+      "caseIds": [
+        "MY-c833bf736bd54bf94e2e-GS3-M000006",
+        "MY-c833bf736bd54bf94e2e-GS3-M000021",
+        "MY-c833bf736bd54bf94e2e-GS3-M000056",
+        "MY-c833bf736bd54bf94e2e-GS3-M000077",
+        "MY-c833bf736bd54bf94e2e-GS3-M000103",
+        "MY-c833bf736bd54bf94e2e-GS3-M000150"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "MY-S3-P5",
+      "kind": "chapter_part",
+      "shop": "MY",
+      "stage": "寄样",
+      "requestFile": "requests/MY-S3-P5.json",
+      "requestHash": "f5d89f39a9fab9c86f3f5f42c3437429e3b298028841b38b801e444e3064bc0d",
+      "maxOutputTokens": 6144,
+      "timeoutMs": 184320,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "MY-f359f50cacbd7940d330",
+        "MY-f519f88cca26512a1f3d",
+        "MY-f56f222ba57cbecf09e1",
+        "MY-f58d72c3361ef7315a3e",
+        "MY-f9a91998f572f1262b80",
+        "MY-fb0465ca24ea7cfd7eec",
+        "MY-fe7f7deb6075f2a06857"
+      ],
+      "caseIds": [
+        "MY-f359f50cacbd7940d330-GS3-M000002",
+        "MY-f359f50cacbd7940d330-GS3-M000010",
+        "MY-f359f50cacbd7940d330-GS3-M000048",
+        "MY-f359f50cacbd7940d330-GS3-M000052",
+        "MY-f359f50cacbd7940d330-GS3-M000059",
+        "MY-f359f50cacbd7940d330-GS3-M000066"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "MY-S3-MERGE",
+      "kind": "merge",
+      "shop": "MY",
+      "stage": "寄样",
+      "dependencies": [
+        "MY-S3-P1",
+        "MY-S3-P2",
+        "MY-S3-P3",
+        "MY-S3-P4",
+        "MY-S3-P5"
+      ],
+      "maxOutputTokens": 8192,
+      "timeoutMs": 240000,
+      "status": "waiting_dependencies"
+    },
+    {
+      "id": "MY-S4-P1",
+      "kind": "chapter_part",
+      "shop": "MY",
+      "stage": "收集地址",
+      "requestFile": "requests/MY-S4-P1.json",
+      "requestHash": "0349902013ec3ea9dc4b7eb9e75b53e090415d47c11dcf12a2236517ffc667d5",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "MY-387b77a2c288adad009f",
+        "MY-4e056103f1ee14087adb",
+        "MY-577221d7d71ca8c9845b",
+        "MY-58c1c4c134dfd24b2020",
+        "MY-61c59651bd2a6c93a8f7",
+        "MY-62906d22d3087799f89d",
+        "MY-6ef13c0be7a7e51e511c",
+        "MY-71dcb2b682ef34a53d65",
+        "MY-767d93348cf616f89dfe",
+        "MY-7f6d18b4f8b3c77514c5",
+        "MY-83a132ce129140338c6e",
+        "MY-8f4c882ae8cac8ff59b4",
+        "MY-9091529182ebd6685042",
+        "MY-960643a93037b106e6c2",
+        "MY-9faf397d1e5ac6f2e860",
+        "MY-a1311ce76723943146ec",
+        "MY-a1b83e8e002791fe1b26",
+        "MY-a57b1a8465d6c0af9670",
+        "MY-ab12cfbd2a394bcc7e32",
+        "MY-ad6434b06c767ee9f1e3",
+        "MY-b2843c178ee9dbcb37ea",
+        "MY-b4e90fbd820294fe8eea",
+        "MY-bceb0369a12f2489cdfb",
+        "MY-c28fe3bc37d22cbcac8a"
+      ],
+      "caseIds": [],
+      "status": "queued"
+    },
+    {
+      "id": "MY-S4-P2",
+      "kind": "chapter_part",
+      "shop": "MY",
+      "stage": "收集地址",
+      "requestFile": "requests/MY-S4-P2.json",
+      "requestHash": "f49e311ef57074f1532d0b902ee94e68b41aa42daabdd05f854e3916323c3f9d",
+      "maxOutputTokens": 7168,
+      "timeoutMs": 215040,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "MY-c348dcf655fc0ca6b0ea",
+        "MY-c3817b078ed2cec5dbb8",
+        "MY-c833bf736bd54bf94e2e",
+        "MY-d021072c3da98139b3b9",
+        "MY-de2a5c032a64368bdb23",
+        "MY-ea34b89b121cd3b031b4",
+        "MY-ee146ed53d740089624d",
+        "MY-f0fed17e93115aa8083e",
+        "MY-f359f50cacbd7940d330",
+        "MY-fe7f7deb6075f2a06857"
+      ],
+      "caseIds": [],
+      "status": "queued"
+    },
+    {
+      "id": "MY-S4-MERGE",
+      "kind": "merge",
+      "shop": "MY",
+      "stage": "收集地址",
+      "dependencies": [
+        "MY-S4-P1",
+        "MY-S4-P2"
+      ],
+      "maxOutputTokens": 8192,
+      "timeoutMs": 240000,
+      "status": "waiting_dependencies"
+    },
+    {
+      "id": "MY-S5-P1",
+      "kind": "chapter_part",
+      "shop": "MY",
+      "stage": "发货跟进",
+      "requestFile": "requests/MY-S5-P1.json",
+      "requestHash": "7be990cdad663ee6533d8318be42ddbbac63641113170697f41e3bb7b54ff639",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "MY-4bbc93a7e05f8bedd1db",
+        "MY-4e056103f1ee14087adb",
+        "MY-58c1c4c134dfd24b2020",
+        "MY-61c59651bd2a6c93a8f7",
+        "MY-6eb7d67750ada5a7153f",
+        "MY-7406e908a7501542980a",
+        "MY-767d93348cf616f89dfe",
+        "MY-79decb6d0369b373c930",
+        "MY-7d271744e3deed2a4f2b",
+        "MY-83a132ce129140338c6e",
+        "MY-8f3ce6c9fc1cc4decdd7",
+        "MY-960643a93037b106e6c2",
+        "MY-9df6976a0a2ba880f988",
+        "MY-a029baba86ca6ffcba97",
+        "MY-a1b83e8e002791fe1b26",
+        "MY-a5f4e03710c4a2112280",
+        "MY-ad6434b06c767ee9f1e3",
+        "MY-bceb0369a12f2489cdfb"
+      ],
+      "caseIds": [
+        "MY-4e056103f1ee14087adb-GS3-M000029",
+        "MY-4e056103f1ee14087adb-GS3-M000044",
+        "MY-4e056103f1ee14087adb-GS3-M000092",
+        "MY-58c1c4c134dfd24b2020-GS3-M000150",
+        "MY-61c59651bd2a6c93a8f7-GS3-M000139",
+        "MY-a1b83e8e002791fe1b26-GS3-M000345"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "MY-S5-P2",
+      "kind": "chapter_part",
+      "shop": "MY",
+      "stage": "发货跟进",
+      "requestFile": "requests/MY-S5-P2.json",
+      "requestHash": "ee3a45010c1bad5899a6c18cbef062bac70aa91770fd58c2ee0bfe6c7166a112",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "MY-c18eb0e83051be8667e1",
+        "MY-c348dcf655fc0ca6b0ea",
+        "MY-c833bf736bd54bf94e2e",
+        "MY-d1d9b1c96984807bb7c1",
+        "MY-d2538c0b401fbb00b196",
+        "MY-d2cd71c45cb68671594b",
+        "MY-de2a5c032a64368bdb23",
+        "MY-decfa24269ce06acdd55",
+        "MY-ea34b89b121cd3b031b4",
+        "MY-f0fed17e93115aa8083e",
+        "MY-f359f50cacbd7940d330",
+        "MY-f9a91998f572f1262b80"
+      ],
+      "caseIds": [
+        "MY-c348dcf655fc0ca6b0ea-GS3-M000003",
+        "MY-c348dcf655fc0ca6b0ea-GS3-M000007",
+        "MY-c833bf736bd54bf94e2e-GS3-M000021",
+        "MY-d2538c0b401fbb00b196-GS3-M000064",
+        "MY-de2a5c032a64368bdb23-GS3-M000204",
+        "MY-f359f50cacbd7940d330-GS3-M000048"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "MY-S5-MERGE",
+      "kind": "merge",
+      "shop": "MY",
+      "stage": "发货跟进",
+      "dependencies": [
+        "MY-S5-P1",
+        "MY-S5-P2"
+      ],
+      "maxOutputTokens": 8192,
+      "timeoutMs": 240000,
+      "status": "waiting_dependencies"
+    },
+    {
+      "id": "MY-S6-P1",
+      "kind": "chapter_part",
+      "shop": "MY",
+      "stage": "催发视频",
+      "requestFile": "requests/MY-S6-P1.json",
+      "requestHash": "8321d7081f155085a981a74cfee55dcf302151868628f4a2900701581e6656c7",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "MY-2e6d6f672de16c23faca",
+        "MY-30984eb5dc81835d301c",
+        "MY-30a7f8af2fe284141449",
+        "MY-363ba2e037851f88cfe0",
+        "MY-3783be4c9ce96a082e0a",
+        "MY-387b77a2c288adad009f",
+        "MY-393c8c368cd48a1a274e",
+        "MY-39f2f50e0894fe3c7013",
+        "MY-3d5b7940f60e6e0e5bf9",
+        "MY-3e362bada65c1b75729d",
+        "MY-3f4611d01c3c47839437",
+        "MY-49526d8d2fc845a2206f",
+        "MY-4bbc93a7e05f8bedd1db",
+        "MY-4e056103f1ee14087adb",
+        "MY-53d1272609ed426fa34f",
+        "MY-572a5eaf0e06110a13e8",
+        "MY-577221d7d71ca8c9845b",
+        "MY-57d21829e6a6eb0f06c4",
+        "MY-58c1c4c134dfd24b2020",
+        "MY-5b53130da8028ba3979d",
+        "MY-5ddfd18ca63b88f6b32a",
+        "MY-5e19ff25f4ed31cdf772",
+        "MY-61c59651bd2a6c93a8f7",
+        "MY-62906d22d3087799f89d",
+        "MY-662b1e6c18bfcede8240",
+        "MY-6a12154c9a367157e907",
+        "MY-6de56c87f162190d6358",
+        "MY-6eb7d67750ada5a7153f"
+      ],
+      "caseIds": [
+        "MY-2e6d6f672de16c23faca-GS3-M000003",
+        "MY-30984eb5dc81835d301c-GS3-M000083",
+        "MY-30a7f8af2fe284141449-GS3-M000043",
+        "MY-30a7f8af2fe284141449-GS3-M000046",
+        "MY-30a7f8af2fe284141449-GS3-M000051",
+        "MY-30a7f8af2fe284141449-GS3-M000082"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "MY-S6-P2",
+      "kind": "chapter_part",
+      "shop": "MY",
+      "stage": "催发视频",
+      "requestFile": "requests/MY-S6-P2.json",
+      "requestHash": "ffb6e4061f7b1f1302bac93c26cbdc4dfc74d0b00b972fd1fd1cf77f8fab0369",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "MY-6ef13c0be7a7e51e511c",
+        "MY-706781c4dd51c19e9921",
+        "MY-71dcb2b682ef34a53d65",
+        "MY-73e01547bacb5a9a1c89",
+        "MY-7406e908a7501542980a",
+        "MY-75ecbefd2a3c681be70d",
+        "MY-767d93348cf616f89dfe",
+        "MY-79decb6d0369b373c930",
+        "MY-7d271744e3deed2a4f2b",
+        "MY-7f6d18b4f8b3c77514c5",
+        "MY-7f999844d8ad8b2d874e",
+        "MY-83a132ce129140338c6e",
+        "MY-85ce345125c9bcc35764",
+        "MY-8e2d4e516c439bb4a572",
+        "MY-8f3ce6c9fc1cc4decdd7",
+        "MY-8f4c882ae8cac8ff59b4",
+        "MY-9091529182ebd6685042",
+        "MY-944acdada72582ed259e",
+        "MY-95e3b07a6ed6ceda6577",
+        "MY-960643a93037b106e6c2",
+        "MY-9aab9b1c279a33ce9f9e",
+        "MY-9df6976a0a2ba880f988",
+        "MY-9faf397d1e5ac6f2e860",
+        "MY-a029baba86ca6ffcba97",
+        "MY-a0a7bf1601844ed5ccf3",
+        "MY-a1311ce76723943146ec",
+        "MY-a1b83e8e002791fe1b26"
+      ],
+      "caseIds": [
+        "MY-73e01547bacb5a9a1c89-GS3-M000081",
+        "MY-73e01547bacb5a9a1c89-GS3-M000083",
+        "MY-73e01547bacb5a9a1c89-GS3-M000089",
+        "MY-73e01547bacb5a9a1c89-GS3-M000115",
+        "MY-7406e908a7501542980a-GS3-M000027",
+        "MY-7406e908a7501542980a-GS3-M000036"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "MY-S6-P3",
+      "kind": "chapter_part",
+      "shop": "MY",
+      "stage": "催发视频",
+      "requestFile": "requests/MY-S6-P3.json",
+      "requestHash": "b3cc2a031ee235a0936643e196e8ebbef9c96d57a463fb0ae3be0310a9e7ec4f",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "MY-a57b1a8465d6c0af9670",
+        "MY-a5f4e03710c4a2112280",
+        "MY-a80a003b32367e147a23",
+        "MY-a9ef2693878e5ba34478",
+        "MY-a9f019b122611dd7a272",
+        "MY-ab12cfbd2a394bcc7e32",
+        "MY-ad6434b06c767ee9f1e3",
+        "MY-b04039b03eccb069db16",
+        "MY-b2843c178ee9dbcb37ea",
+        "MY-b310f70c1a50f59f62a1",
+        "MY-b4e90fbd820294fe8eea",
+        "MY-ba3357090863f97bed0a",
+        "MY-bb849e878e836055dc72",
+        "MY-bceb0369a12f2489cdfb",
+        "MY-c18eb0e83051be8667e1",
+        "MY-c28fe3bc37d22cbcac8a",
+        "MY-c348dcf655fc0ca6b0ea",
+        "MY-c3817b078ed2cec5dbb8",
+        "MY-c6b18a94c4511b47ebaa",
+        "MY-c7f7e099aba6687106e6",
+        "MY-c833bf736bd54bf94e2e",
+        "MY-d021072c3da98139b3b9",
+        "MY-d1d9b1c96984807bb7c1",
+        "MY-d2538c0b401fbb00b196"
+      ],
+      "caseIds": [
+        "MY-a57b1a8465d6c0af9670-GS3-M000101",
+        "MY-a80a003b32367e147a23-GS3-M000040",
+        "MY-a80a003b32367e147a23-GS3-M000070",
+        "MY-a80a003b32367e147a23-GS3-M000087",
+        "MY-a9f019b122611dd7a272-GS3-M000051",
+        "MY-a9f019b122611dd7a272-GS3-M000065"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "MY-S6-P4",
+      "kind": "chapter_part",
+      "shop": "MY",
+      "stage": "催发视频",
+      "requestFile": "requests/MY-S6-P4.json",
+      "requestHash": "996e705329b36713dda6e2c02c01ba45e8c4de73de8a70b9176d501804ec0e1d",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "MY-d2cd71c45cb68671594b",
+        "MY-d5a23cf9f6d51f5bfe7a",
+        "MY-d69a289a75b3fe75c1e2",
+        "MY-de2a5c032a64368bdb23",
+        "MY-decfa24269ce06acdd55",
+        "MY-e77b921ec953667209d4",
+        "MY-e91f6e3240cc74a4b1d8",
+        "MY-ea34b89b121cd3b031b4",
+        "MY-ee146ed53d740089624d",
+        "MY-f076177ff33427a82f1f",
+        "MY-f0fed17e93115aa8083e",
+        "MY-f1193299d6f87d377417",
+        "MY-f2546033d7352aa362d9",
+        "MY-f359f50cacbd7940d330",
+        "MY-f519f88cca26512a1f3d",
+        "MY-f56f222ba57cbecf09e1",
+        "MY-f58d72c3361ef7315a3e",
+        "MY-f9a91998f572f1262b80"
+      ],
+      "caseIds": [
+        "MY-d2cd71c45cb68671594b-GS3-M000019",
+        "MY-d2cd71c45cb68671594b-GS3-M000062",
+        "MY-d2cd71c45cb68671594b-GS3-M000067",
+        "MY-d2cd71c45cb68671594b-GS3-M000073",
+        "MY-d2cd71c45cb68671594b-GS3-M000116",
+        "MY-d2cd71c45cb68671594b-GS3-M000128"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "MY-S6-P5",
+      "kind": "chapter_part",
+      "shop": "MY",
+      "stage": "催发视频",
+      "requestFile": "requests/MY-S6-P5.json",
+      "requestHash": "99398b69487d1604cce54b89ad3c1a4d2d21b82d14243a4c0f3a23d80fe3a765",
+      "maxOutputTokens": 4096,
+      "timeoutMs": 122880,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "MY-fb0465ca24ea7cfd7eec",
+        "MY-fe7f7deb6075f2a06857"
+      ],
+      "caseIds": [
+        "MY-fb0465ca24ea7cfd7eec-GS3-M000004",
+        "MY-fb0465ca24ea7cfd7eec-GS3-M000006",
+        "MY-fb0465ca24ea7cfd7eec-GS3-M000043",
+        "MY-fb0465ca24ea7cfd7eec-GS3-M000048",
+        "MY-fb0465ca24ea7cfd7eec-GS3-M000070",
+        "MY-fb0465ca24ea7cfd7eec-GS3-M000073"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "MY-S6-MERGE",
+      "kind": "merge",
+      "shop": "MY",
+      "stage": "催发视频",
+      "dependencies": [
+        "MY-S6-P1",
+        "MY-S6-P2",
+        "MY-S6-P3",
+        "MY-S6-P4",
+        "MY-S6-P5"
+      ],
+      "maxOutputTokens": 8192,
+      "timeoutMs": 240000,
+      "status": "waiting_dependencies"
+    },
+    {
+      "id": "MY-S7-P1",
+      "kind": "chapter_part",
+      "shop": "MY",
+      "stage": "复购 / 长期合作",
+      "requestFile": "requests/MY-S7-P1.json",
+      "requestHash": "eaa8e66dada3b0f03138c515681b105ff16c4fdecafda33d50e04338d3842164",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "MY-30984eb5dc81835d301c",
+        "MY-30a7f8af2fe284141449",
+        "MY-363ba2e037851f88cfe0",
+        "MY-3783be4c9ce96a082e0a",
+        "MY-387b77a2c288adad009f",
+        "MY-393c8c368cd48a1a274e",
+        "MY-39f2f50e0894fe3c7013",
+        "MY-3d5b7940f60e6e0e5bf9",
+        "MY-3e362bada65c1b75729d",
+        "MY-3f4611d01c3c47839437",
+        "MY-49526d8d2fc845a2206f",
+        "MY-4bbc93a7e05f8bedd1db",
+        "MY-4e056103f1ee14087adb",
+        "MY-53d1272609ed426fa34f",
+        "MY-572a5eaf0e06110a13e8",
+        "MY-577221d7d71ca8c9845b",
+        "MY-57d21829e6a6eb0f06c4",
+        "MY-58c1c4c134dfd24b2020",
+        "MY-5b53130da8028ba3979d",
+        "MY-5ddfd18ca63b88f6b32a",
+        "MY-61c59651bd2a6c93a8f7",
+        "MY-62906d22d3087799f89d",
+        "MY-662b1e6c18bfcede8240",
+        "MY-6a12154c9a367157e907",
+        "MY-6de56c87f162190d6358",
+        "MY-6eb7d67750ada5a7153f",
+        "MY-6ef13c0be7a7e51e511c",
+        "MY-706781c4dd51c19e9921",
+        "MY-73e01547bacb5a9a1c89"
+      ],
+      "caseIds": [
+        "MY-4bbc93a7e05f8bedd1db-GS3-M000081",
+        "MY-57d21829e6a6eb0f06c4-GS3-M000081"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "MY-S7-P2",
+      "kind": "chapter_part",
+      "shop": "MY",
+      "stage": "复购 / 长期合作",
+      "requestFile": "requests/MY-S7-P2.json",
+      "requestHash": "ef1316242fe264b851b9ad93b37fffaa640117cd1f3f02c261dbd88379f3e1af",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "MY-7406e908a7501542980a",
+        "MY-75ecbefd2a3c681be70d",
+        "MY-767d93348cf616f89dfe",
+        "MY-79decb6d0369b373c930",
+        "MY-7d271744e3deed2a4f2b",
+        "MY-7f6d18b4f8b3c77514c5",
+        "MY-7f999844d8ad8b2d874e",
+        "MY-83a132ce129140338c6e",
+        "MY-85ce345125c9bcc35764",
+        "MY-8e2d4e516c439bb4a572",
+        "MY-8f3ce6c9fc1cc4decdd7",
+        "MY-8f4c882ae8cac8ff59b4",
+        "MY-9091529182ebd6685042",
+        "MY-944acdada72582ed259e",
+        "MY-95e3b07a6ed6ceda6577",
+        "MY-960643a93037b106e6c2",
+        "MY-9aab9b1c279a33ce9f9e",
+        "MY-9df6976a0a2ba880f988",
+        "MY-9faf397d1e5ac6f2e860",
+        "MY-a029baba86ca6ffcba97",
+        "MY-a0a7bf1601844ed5ccf3",
+        "MY-a1311ce76723943146ec",
+        "MY-a1b83e8e002791fe1b26",
+        "MY-a57b1a8465d6c0af9670",
+        "MY-a80a003b32367e147a23",
+        "MY-a9ef2693878e5ba34478",
+        "MY-a9f019b122611dd7a272",
+        "MY-ab12cfbd2a394bcc7e32"
+      ],
+      "caseIds": [
+        "MY-7406e908a7501542980a-GS3-M000036",
+        "MY-83a132ce129140338c6e-GS3-M000049",
+        "MY-85ce345125c9bcc35764-GS3-M000105",
+        "MY-9df6976a0a2ba880f988-GS3-M000109",
+        "MY-a1b83e8e002791fe1b26-GS3-M000104"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "MY-S7-P3",
+      "kind": "chapter_part",
+      "shop": "MY",
+      "stage": "复购 / 长期合作",
+      "requestFile": "requests/MY-S7-P3.json",
+      "requestHash": "4ae49348e188ef6423f1738a7b075b3177e66d4043b61eb7520d598d0139e40d",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "MY-ad6434b06c767ee9f1e3",
+        "MY-b04039b03eccb069db16",
+        "MY-b2843c178ee9dbcb37ea",
+        "MY-ba3357090863f97bed0a",
+        "MY-bb849e878e836055dc72",
+        "MY-bceb0369a12f2489cdfb",
+        "MY-c18eb0e83051be8667e1",
+        "MY-c348dcf655fc0ca6b0ea",
+        "MY-c3817b078ed2cec5dbb8",
+        "MY-c6b18a94c4511b47ebaa",
+        "MY-c7f7e099aba6687106e6",
+        "MY-d021072c3da98139b3b9",
+        "MY-d1d9b1c96984807bb7c1",
+        "MY-d2538c0b401fbb00b196",
+        "MY-d2cd71c45cb68671594b",
+        "MY-d5a23cf9f6d51f5bfe7a",
+        "MY-d69a289a75b3fe75c1e2",
+        "MY-de2a5c032a64368bdb23",
+        "MY-decfa24269ce06acdd55",
+        "MY-e77b921ec953667209d4",
+        "MY-e91f6e3240cc74a4b1d8",
+        "MY-ea34b89b121cd3b031b4"
+      ],
+      "caseIds": [
+        "MY-ad6434b06c767ee9f1e3-GS3-M000008",
+        "MY-ba3357090863f97bed0a-GS3-M000118",
+        "MY-c18eb0e83051be8667e1-GS3-M000013",
+        "MY-d2cd71c45cb68671594b-GS3-M000067",
+        "MY-d2cd71c45cb68671594b-GS3-M000138",
+        "MY-d2cd71c45cb68671594b-GS3-M000428"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "MY-S7-P4",
+      "kind": "chapter_part",
+      "shop": "MY",
+      "stage": "复购 / 长期合作",
+      "requestFile": "requests/MY-S7-P4.json",
+      "requestHash": "8b2f4c5e589f165ceeab87221e3473d207cbdf29f4ff0f8ffbcef98d0bf9fb44",
+      "maxOutputTokens": 7168,
+      "timeoutMs": 215040,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "MY-ee146ed53d740089624d",
+        "MY-f076177ff33427a82f1f",
+        "MY-f0fed17e93115aa8083e",
+        "MY-f1193299d6f87d377417",
+        "MY-f2546033d7352aa362d9",
+        "MY-f359f50cacbd7940d330",
+        "MY-f519f88cca26512a1f3d",
+        "MY-f58d72c3361ef7315a3e",
+        "MY-f9a91998f572f1262b80",
+        "MY-fb0465ca24ea7cfd7eec",
+        "MY-fe7f7deb6075f2a06857"
+      ],
+      "caseIds": [
+        "MY-ee146ed53d740089624d-GS3-M000232",
+        "MY-f359f50cacbd7940d330-GS3-M000221",
+        "MY-f359f50cacbd7940d330-GS3-M000564",
+        "MY-fb0465ca24ea7cfd7eec-GS3-M000094"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "MY-S7-MERGE",
+      "kind": "merge",
+      "shop": "MY",
+      "stage": "复购 / 长期合作",
+      "dependencies": [
+        "MY-S7-P1",
+        "MY-S7-P2",
+        "MY-S7-P3",
+        "MY-S7-P4"
+      ],
+      "maxOutputTokens": 8192,
+      "timeoutMs": 240000,
+      "status": "waiting_dependencies"
+    },
+    {
+      "id": "VN-S1-P1",
+      "kind": "chapter_part",
+      "shop": "VN",
+      "stage": "开场",
+      "requestFile": "requests/VN-S1-P1.json",
+      "requestHash": "a000745e441fb805379b8702de6a7192e636d091168c6000695364b4ffb906a0",
+      "maxOutputTokens": 7168,
+      "timeoutMs": 215040,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "VN-39b16dc4ae56caa6a3d4",
+        "VN-3eb5303f9f4e1325cfae",
+        "VN-41b3614cbd524dd3d37c",
+        "VN-42319bc3f63c8fc67c3c",
+        "VN-438791e179792aacf870",
+        "VN-464abcfa0ab13f73cf79",
+        "VN-4713ce5c82c15bb6d0a1",
+        "VN-4bf31c372fd4f95ab77d",
+        "VN-501887ddb102b15f0bd3",
+        "VN-52f2323cd6c1cdb7b24a",
+        "VN-534225caa7b371e41bb2",
+        "VN-550c9a194e699e59524f",
+        "VN-5b58a1d900894df38d47",
+        "VN-60bf967a60b3854a307c",
+        "VN-6144671d44ee3f989cbe",
+        "VN-650ed2dcd67cf541ed82"
+      ],
+      "caseIds": [
+        "VN-39b16dc4ae56caa6a3d4-GS6-M000014",
+        "VN-39b16dc4ae56caa6a3d4-GS6-M000084",
+        "VN-42319bc3f63c8fc67c3c-GS6-M000126",
+        "VN-464abcfa0ab13f73cf79-GS6-M000039",
+        "VN-52f2323cd6c1cdb7b24a-GS6-M000003",
+        "VN-60bf967a60b3854a307c-GS6-M000007"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "VN-S1-P2",
+      "kind": "chapter_part",
+      "shop": "VN",
+      "stage": "开场",
+      "requestFile": "requests/VN-S1-P2.json",
+      "requestHash": "41f617d8446741fb31681713bf9978a6b08b3c6ead7676d1075c52a091a1b820",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "VN-69cbcea453794bf2929a",
+        "VN-6f6d5cb47d34d75fee76",
+        "VN-759315f17d0182b26cad",
+        "VN-7ac6e9504741239dad48",
+        "VN-7d67dc6cbda1cc0e6d02",
+        "VN-7f72a98f9ea0d2166d63",
+        "VN-80b231bf52dc0d5b4d0a",
+        "VN-82ac3059b9ce93e53225",
+        "VN-8752766a17421157faa9",
+        "VN-8e404be06c770e5b4f15",
+        "VN-8f39217bca6bf19fef7e",
+        "VN-8f86608fc3aa667227b4",
+        "VN-9ce1687b60fc6f0c8bc8"
+      ],
+      "caseIds": [
+        "VN-759315f17d0182b26cad-GS6-M000281",
+        "VN-8e404be06c770e5b4f15-GS6-M000003"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "VN-S1-P3",
+      "kind": "chapter_part",
+      "shop": "VN",
+      "stage": "开场",
+      "requestFile": "requests/VN-S1-P3.json",
+      "requestHash": "0e7fbd1669635f20a3e60a104ab1d6b9c898c10f5cb55922ab54aa3f0e20a91c",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "VN-a29416e4f1ffb14dd138",
+        "VN-a914c511e3d9231671bd",
+        "VN-afd431f8ae9085b00958",
+        "VN-b21a744d949ecea7175b",
+        "VN-b3f72df72d75257264ec",
+        "VN-b4e4fbf0f95d8b2b0aee",
+        "VN-c3abe877ec602361f163",
+        "VN-c3b8814db86ee955d805",
+        "VN-c558a461b1f857086268",
+        "VN-c969f182aeed0b1bc719",
+        "VN-caf655412ad5bd3b0620",
+        "VN-ce8830ffa628e203e662",
+        "VN-d01a8e0a0e345ad34ebd",
+        "VN-d84ce65b65d105d66611",
+        "VN-da799a1f965deae18f57",
+        "VN-e3bd3c45f5bf8a701213",
+        "VN-e3c16b9d0390ba398ed3",
+        "VN-e5c09fe5c3b6f328aefb",
+        "VN-e7c1255dbd0fc69088d9",
+        "VN-e836f8516311924cdac2"
+      ],
+      "caseIds": [
+        "VN-d84ce65b65d105d66611-GS6-M000007",
+        "VN-d84ce65b65d105d66611-GS6-M000023",
+        "VN-d84ce65b65d105d66611-GS6-M000036"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "VN-S1-P4",
+      "kind": "chapter_part",
+      "shop": "VN",
+      "stage": "开场",
+      "requestFile": "requests/VN-S1-P4.json",
+      "requestHash": "70ad9247424ca48704d355fb8abc07ddddc79d23f51826409d85bec54a5c2160",
+      "maxOutputTokens": 6144,
+      "timeoutMs": 184320,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "VN-e93f993a0a6e84f556bb",
+        "VN-ead01bb8a196c2af3f3b",
+        "VN-eb4b76fcaf84bb0eb0d9",
+        "VN-ec2f131e8148e5d78b6b",
+        "VN-f6a866b33ba3126f82fc",
+        "VN-f6ea13742d9ef5422309",
+        "VN-f967d9e2c74d0b1a12a4",
+        "VN-fec4508674acbc37d2d7"
+      ],
+      "caseIds": [
+        "VN-ead01bb8a196c2af3f3b-GS6-M000021"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "VN-S1-MERGE",
+      "kind": "merge",
+      "shop": "VN",
+      "stage": "开场",
+      "dependencies": [
+        "VN-S1-P1",
+        "VN-S1-P2",
+        "VN-S1-P3",
+        "VN-S1-P4"
+      ],
+      "maxOutputTokens": 8192,
+      "timeoutMs": 240000,
+      "status": "waiting_dependencies"
+    },
+    {
+      "id": "VN-S2-P1",
+      "kind": "chapter_part",
+      "shop": "VN",
+      "stage": "介绍合作",
+      "requestFile": "requests/VN-S2-P1.json",
+      "requestHash": "1579e6ff5b70ecb4810e5f714cbe340d914f8191b2ee284aac6f671b42d5e76b",
+      "maxOutputTokens": 7168,
+      "timeoutMs": 215040,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "VN-39b16dc4ae56caa6a3d4",
+        "VN-3eb5303f9f4e1325cfae",
+        "VN-41b3614cbd524dd3d37c",
+        "VN-42319bc3f63c8fc67c3c",
+        "VN-438791e179792aacf870",
+        "VN-464abcfa0ab13f73cf79",
+        "VN-4713ce5c82c15bb6d0a1",
+        "VN-4bf31c372fd4f95ab77d",
+        "VN-501887ddb102b15f0bd3",
+        "VN-52f2323cd6c1cdb7b24a",
+        "VN-534225caa7b371e41bb2",
+        "VN-538795426195b2d0c5fe",
+        "VN-550c9a194e699e59524f",
+        "VN-5b58a1d900894df38d47",
+        "VN-60bf967a60b3854a307c",
+        "VN-6144671d44ee3f989cbe",
+        "VN-650ed2dcd67cf541ed82"
+      ],
+      "caseIds": [
+        "VN-39b16dc4ae56caa6a3d4-GS6-M000149",
+        "VN-39b16dc4ae56caa6a3d4-GS6-M000246",
+        "VN-41b3614cbd524dd3d37c-GS6-M000050",
+        "VN-42319bc3f63c8fc67c3c-GS6-M000004",
+        "VN-42319bc3f63c8fc67c3c-GS6-M000009",
+        "VN-42319bc3f63c8fc67c3c-GS6-M000128"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "VN-S2-P2",
+      "kind": "chapter_part",
+      "shop": "VN",
+      "stage": "介绍合作",
+      "requestFile": "requests/VN-S2-P2.json",
+      "requestHash": "f11921d607a5fb10ba919322047ebc0a1462b107de74fc3c74381be2031569c3",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "VN-69cbcea453794bf2929a",
+        "VN-6f6d5cb47d34d75fee76",
+        "VN-759315f17d0182b26cad",
+        "VN-7ac6e9504741239dad48",
+        "VN-7d67dc6cbda1cc0e6d02",
+        "VN-7f72a98f9ea0d2166d63",
+        "VN-80b231bf52dc0d5b4d0a",
+        "VN-82ac3059b9ce93e53225",
+        "VN-8752766a17421157faa9",
+        "VN-8e404be06c770e5b4f15",
+        "VN-8f39217bca6bf19fef7e",
+        "VN-8f86608fc3aa667227b4",
+        "VN-929f6bec17ed8d9362d2",
+        "VN-9ce1687b60fc6f0c8bc8",
+        "VN-a29416e4f1ffb14dd138",
+        "VN-a914c511e3d9231671bd"
+      ],
+      "caseIds": [
+        "VN-69cbcea453794bf2929a-GS7-M000099",
+        "VN-69cbcea453794bf2929a-GS7-M000162",
+        "VN-69cbcea453794bf2929a-GS7-M000224",
+        "VN-69cbcea453794bf2929a-GS7-M000327",
+        "VN-69cbcea453794bf2929a-GS7-M000343",
+        "VN-69cbcea453794bf2929a-GS7-M000397"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "VN-S2-P3",
+      "kind": "chapter_part",
+      "shop": "VN",
+      "stage": "介绍合作",
+      "requestFile": "requests/VN-S2-P3.json",
+      "requestHash": "92a6cc77e677678865f53cf9da27c8c948c3307dad1cc3a054316dbe9da0ee2f",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "VN-afd431f8ae9085b00958",
+        "VN-b21a744d949ecea7175b",
+        "VN-b3f72df72d75257264ec",
+        "VN-b4e4fbf0f95d8b2b0aee",
+        "VN-c3abe877ec602361f163",
+        "VN-c3b8814db86ee955d805",
+        "VN-c558a461b1f857086268",
+        "VN-c969f182aeed0b1bc719",
+        "VN-caf655412ad5bd3b0620",
+        "VN-ce8830ffa628e203e662",
+        "VN-d01a8e0a0e345ad34ebd",
+        "VN-d84ce65b65d105d66611",
+        "VN-da799a1f965deae18f57",
+        "VN-e199d41f6682ebbc9fcb",
+        "VN-e3bd3c45f5bf8a701213",
+        "VN-e3c16b9d0390ba398ed3",
+        "VN-e5c09fe5c3b6f328aefb",
+        "VN-e7c1255dbd0fc69088d9",
+        "VN-e836f8516311924cdac2",
+        "VN-e93f993a0a6e84f556bb",
+        "VN-ead01bb8a196c2af3f3b"
+      ],
+      "caseIds": [
+        "VN-afd431f8ae9085b00958-GS6-M000159",
+        "VN-afd431f8ae9085b00958-GS6-M000215",
+        "VN-b4e4fbf0f95d8b2b0aee-GS6-M000003",
+        "VN-b4e4fbf0f95d8b2b0aee-GS6-M000022",
+        "VN-b4e4fbf0f95d8b2b0aee-GS6-M000052",
+        "VN-b4e4fbf0f95d8b2b0aee-GS6-M000114"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "VN-S2-P4",
+      "kind": "chapter_part",
+      "shop": "VN",
+      "stage": "介绍合作",
+      "requestFile": "requests/VN-S2-P4.json",
+      "requestHash": "17a884d541a0c8a0f5cedad0e5d0daee1f098c24557358351759b9840efd2112",
+      "maxOutputTokens": 5120,
+      "timeoutMs": 153600,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "VN-eb4b76fcaf84bb0eb0d9",
+        "VN-ec2f131e8148e5d78b6b",
+        "VN-f6a866b33ba3126f82fc",
+        "VN-f6ea13742d9ef5422309",
+        "VN-f967d9e2c74d0b1a12a4",
+        "VN-fec4508674acbc37d2d7"
+      ],
+      "caseIds": [
+        "VN-f6a866b33ba3126f82fc-GS6-M000136",
+        "VN-f967d9e2c74d0b1a12a4-GS6-M000015",
+        "VN-f967d9e2c74d0b1a12a4-GS6-M000057"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "VN-S2-MERGE",
+      "kind": "merge",
+      "shop": "VN",
+      "stage": "介绍合作",
+      "dependencies": [
+        "VN-S2-P1",
+        "VN-S2-P2",
+        "VN-S2-P3",
+        "VN-S2-P4"
+      ],
+      "maxOutputTokens": 8192,
+      "timeoutMs": 240000,
+      "status": "waiting_dependencies"
+    },
+    {
+      "id": "VN-S3-P1",
+      "kind": "chapter_part",
+      "shop": "VN",
+      "stage": "寄样",
+      "requestFile": "requests/VN-S3-P1.json",
+      "requestHash": "bb87fe58dd1039c2b704ed650c0ea7e75398c8f67d053c1f0cf98d34a86ab811",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "VN-39b16dc4ae56caa6a3d4",
+        "VN-3eb5303f9f4e1325cfae",
+        "VN-41b3614cbd524dd3d37c",
+        "VN-42319bc3f63c8fc67c3c",
+        "VN-438791e179792aacf870",
+        "VN-464abcfa0ab13f73cf79",
+        "VN-4713ce5c82c15bb6d0a1",
+        "VN-4bf31c372fd4f95ab77d",
+        "VN-501887ddb102b15f0bd3",
+        "VN-52f2323cd6c1cdb7b24a",
+        "VN-534225caa7b371e41bb2",
+        "VN-538795426195b2d0c5fe",
+        "VN-550c9a194e699e59524f",
+        "VN-5b58a1d900894df38d47",
+        "VN-60bf967a60b3854a307c",
+        "VN-6144671d44ee3f989cbe",
+        "VN-650ed2dcd67cf541ed82"
+      ],
+      "caseIds": [
+        "VN-39b16dc4ae56caa6a3d4-GS6-M000084",
+        "VN-39b16dc4ae56caa6a3d4-GS6-M000099",
+        "VN-39b16dc4ae56caa6a3d4-GS6-M000118",
+        "VN-39b16dc4ae56caa6a3d4-GS6-M000149",
+        "VN-39b16dc4ae56caa6a3d4-GS6-M000164",
+        "VN-3eb5303f9f4e1325cfae-GS6-M000037"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "VN-S3-P2",
+      "kind": "chapter_part",
+      "shop": "VN",
+      "stage": "寄样",
+      "requestFile": "requests/VN-S3-P2.json",
+      "requestHash": "836338cb734a56ae2afeab7c37c9d6ebc22745e39c0de371db54de40331225f2",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "VN-69cbcea453794bf2929a",
+        "VN-6f6d5cb47d34d75fee76",
+        "VN-759315f17d0182b26cad",
+        "VN-7ac6e9504741239dad48",
+        "VN-7d67dc6cbda1cc0e6d02",
+        "VN-7f72a98f9ea0d2166d63",
+        "VN-80b231bf52dc0d5b4d0a",
+        "VN-82ac3059b9ce93e53225",
+        "VN-8752766a17421157faa9",
+        "VN-8e404be06c770e5b4f15",
+        "VN-8f39217bca6bf19fef7e",
+        "VN-8f86608fc3aa667227b4"
+      ],
+      "caseIds": [
+        "VN-69cbcea453794bf2929a-GS7-M000003",
+        "VN-69cbcea453794bf2929a-GS7-M000005",
+        "VN-69cbcea453794bf2929a-GS7-M000013",
+        "VN-69cbcea453794bf2929a-GS7-M000023",
+        "VN-69cbcea453794bf2929a-GS7-M000099",
+        "VN-69cbcea453794bf2929a-GS7-M000222"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "VN-S3-P3",
+      "kind": "chapter_part",
+      "shop": "VN",
+      "stage": "寄样",
+      "requestFile": "requests/VN-S3-P3.json",
+      "requestHash": "1a7a56fa50ae315423a134f650344fb38e4723f282d7cb8319285849cb004b4e",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "VN-929f6bec17ed8d9362d2",
+        "VN-9ce1687b60fc6f0c8bc8",
+        "VN-a29416e4f1ffb14dd138",
+        "VN-a914c511e3d9231671bd",
+        "VN-afd431f8ae9085b00958",
+        "VN-b21a744d949ecea7175b",
+        "VN-b3f72df72d75257264ec",
+        "VN-b4e4fbf0f95d8b2b0aee",
+        "VN-c3abe877ec602361f163",
+        "VN-c3b8814db86ee955d805",
+        "VN-c558a461b1f857086268",
+        "VN-c969f182aeed0b1bc719",
+        "VN-caf655412ad5bd3b0620",
+        "VN-ce8830ffa628e203e662",
+        "VN-d01a8e0a0e345ad34ebd",
+        "VN-d84ce65b65d105d66611",
+        "VN-da799a1f965deae18f57",
+        "VN-e199d41f6682ebbc9fcb",
+        "VN-e3bd3c45f5bf8a701213",
+        "VN-e3c16b9d0390ba398ed3"
+      ],
+      "caseIds": [
+        "VN-929f6bec17ed8d9362d2-GS6-M000028",
+        "VN-9ce1687b60fc6f0c8bc8-GS6-M000004",
+        "VN-9ce1687b60fc6f0c8bc8-GS6-M000024",
+        "VN-9ce1687b60fc6f0c8bc8-GS6-M000032",
+        "VN-9ce1687b60fc6f0c8bc8-GS6-M000035",
+        "VN-9ce1687b60fc6f0c8bc8-GS6-M000069"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "VN-S3-P4",
+      "kind": "chapter_part",
+      "shop": "VN",
+      "stage": "寄样",
+      "requestFile": "requests/VN-S3-P4.json",
+      "requestHash": "e303ed11a0b9907854a0909a7ea3fe56b774239184a97c843addbfb2146de065",
+      "maxOutputTokens": 7168,
+      "timeoutMs": 215040,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "VN-e5c09fe5c3b6f328aefb",
+        "VN-e7c1255dbd0fc69088d9",
+        "VN-e836f8516311924cdac2",
+        "VN-e93f993a0a6e84f556bb",
+        "VN-ead01bb8a196c2af3f3b",
+        "VN-eb4b76fcaf84bb0eb0d9",
+        "VN-ec2f131e8148e5d78b6b",
+        "VN-f6a866b33ba3126f82fc",
+        "VN-f6ea13742d9ef5422309",
+        "VN-f967d9e2c74d0b1a12a4",
+        "VN-fec4508674acbc37d2d7"
+      ],
+      "caseIds": [
+        "VN-e5c09fe5c3b6f328aefb-GS6-M000029",
+        "VN-e5c09fe5c3b6f328aefb-GS6-M000033",
+        "VN-e5c09fe5c3b6f328aefb-GS6-M000037",
+        "VN-e5c09fe5c3b6f328aefb-GS6-M000046",
+        "VN-e5c09fe5c3b6f328aefb-GS6-M000049",
+        "VN-e5c09fe5c3b6f328aefb-GS6-M000053"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "VN-S3-MERGE",
+      "kind": "merge",
+      "shop": "VN",
+      "stage": "寄样",
+      "dependencies": [
+        "VN-S3-P1",
+        "VN-S3-P2",
+        "VN-S3-P3",
+        "VN-S3-P4"
+      ],
+      "maxOutputTokens": 8192,
+      "timeoutMs": 240000,
+      "status": "waiting_dependencies"
+    },
+    {
+      "id": "VN-S4-P1",
+      "kind": "chapter_part",
+      "shop": "VN",
+      "stage": "收集地址",
+      "requestFile": "requests/VN-S4-P1.json",
+      "requestHash": "7ec597dc17e6345538fbcf1217055f88c7bd10717f2ef109261f5937ef793347",
+      "maxOutputTokens": 5120,
+      "timeoutMs": 153600,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "VN-69cbcea453794bf2929a"
+      ],
+      "caseIds": [],
+      "status": "queued"
+    },
+    {
+      "id": "VN-S5-P1",
+      "kind": "chapter_part",
+      "shop": "VN",
+      "stage": "发货跟进",
+      "requestFile": "requests/VN-S5-P1.json",
+      "requestHash": "faee4e2b576debaefe7aec2ab0009e1ba6b3f73f534ebc8d8d899c13d95eb7e5",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "VN-39b16dc4ae56caa6a3d4",
+        "VN-3eb5303f9f4e1325cfae",
+        "VN-41b3614cbd524dd3d37c",
+        "VN-42319bc3f63c8fc67c3c",
+        "VN-438791e179792aacf870",
+        "VN-464abcfa0ab13f73cf79",
+        "VN-4713ce5c82c15bb6d0a1",
+        "VN-501887ddb102b15f0bd3",
+        "VN-534225caa7b371e41bb2",
+        "VN-5b58a1d900894df38d47",
+        "VN-60bf967a60b3854a307c",
+        "VN-69cbcea453794bf2929a",
+        "VN-6f6d5cb47d34d75fee76"
+      ],
+      "caseIds": [
+        "VN-39b16dc4ae56caa6a3d4-GS6-M000246",
+        "VN-39b16dc4ae56caa6a3d4-GS6-M000254",
+        "VN-39b16dc4ae56caa6a3d4-GS6-M000256",
+        "VN-41b3614cbd524dd3d37c-GS6-M000097",
+        "VN-42319bc3f63c8fc67c3c-GS6-M000149",
+        "VN-42319bc3f63c8fc67c3c-GS6-M000155"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "VN-S5-P2",
+      "kind": "chapter_part",
+      "shop": "VN",
+      "stage": "发货跟进",
+      "requestFile": "requests/VN-S5-P2.json",
+      "requestHash": "d1d060f5a8e712144ebfdca4acb5a65829ad1e48019c56c66f58dd72d51e4739",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "VN-759315f17d0182b26cad",
+        "VN-7ac6e9504741239dad48",
+        "VN-8752766a17421157faa9",
+        "VN-8f39217bca6bf19fef7e",
+        "VN-929f6bec17ed8d9362d2",
+        "VN-9ce1687b60fc6f0c8bc8",
+        "VN-a914c511e3d9231671bd",
+        "VN-afd431f8ae9085b00958",
+        "VN-b4e4fbf0f95d8b2b0aee",
+        "VN-c3abe877ec602361f163",
+        "VN-c3b8814db86ee955d805",
+        "VN-c558a461b1f857086268",
+        "VN-caf655412ad5bd3b0620",
+        "VN-d01a8e0a0e345ad34ebd",
+        "VN-d84ce65b65d105d66611",
+        "VN-da799a1f965deae18f57",
+        "VN-e199d41f6682ebbc9fcb",
+        "VN-e3bd3c45f5bf8a701213"
+      ],
+      "caseIds": [
+        "VN-7ac6e9504741239dad48-GS6-M000077",
+        "VN-8752766a17421157faa9-GS6-M000043",
+        "VN-8f39217bca6bf19fef7e-GS6-M000018",
+        "VN-929f6bec17ed8d9362d2-GS6-M000033",
+        "VN-a914c511e3d9231671bd-GS6-M000053",
+        "VN-afd431f8ae9085b00958-GS6-M000178"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "VN-S5-P3",
+      "kind": "chapter_part",
+      "shop": "VN",
+      "stage": "发货跟进",
+      "requestFile": "requests/VN-S5-P3.json",
+      "requestHash": "c5993b372122196e9760b2b8b2d8c55073b77232804ca896b9fc5d44dfe40640",
+      "maxOutputTokens": 6144,
+      "timeoutMs": 184320,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "VN-e3c16b9d0390ba398ed3",
+        "VN-e5c09fe5c3b6f328aefb",
+        "VN-e7c1255dbd0fc69088d9",
+        "VN-eb4b76fcaf84bb0eb0d9",
+        "VN-ec2f131e8148e5d78b6b",
+        "VN-f6a866b33ba3126f82fc",
+        "VN-f6ea13742d9ef5422309",
+        "VN-f967d9e2c74d0b1a12a4"
+      ],
+      "caseIds": [
+        "VN-e3c16b9d0390ba398ed3-GS6-M000066",
+        "VN-e5c09fe5c3b6f328aefb-GS6-M000049",
+        "VN-e7c1255dbd0fc69088d9-GS6-M000103",
+        "VN-f967d9e2c74d0b1a12a4-GS6-M000015"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "VN-S5-MERGE",
+      "kind": "merge",
+      "shop": "VN",
+      "stage": "发货跟进",
+      "dependencies": [
+        "VN-S5-P1",
+        "VN-S5-P2",
+        "VN-S5-P3"
+      ],
+      "maxOutputTokens": 8192,
+      "timeoutMs": 240000,
+      "status": "waiting_dependencies"
+    },
+    {
+      "id": "VN-S6-P1",
+      "kind": "chapter_part",
+      "shop": "VN",
+      "stage": "催发视频",
+      "requestFile": "requests/VN-S6-P1.json",
+      "requestHash": "e196d5601cb6c6fd21150e34eb7e67992b4ffbcb93cb0bf37b897f910d6266a6",
+      "maxOutputTokens": 7168,
+      "timeoutMs": 215040,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "VN-39b16dc4ae56caa6a3d4",
+        "VN-3eb5303f9f4e1325cfae",
+        "VN-41b3614cbd524dd3d37c",
+        "VN-42319bc3f63c8fc67c3c",
+        "VN-438791e179792aacf870",
+        "VN-464abcfa0ab13f73cf79",
+        "VN-4713ce5c82c15bb6d0a1",
+        "VN-4bf31c372fd4f95ab77d",
+        "VN-501887ddb102b15f0bd3",
+        "VN-52f2323cd6c1cdb7b24a",
+        "VN-534225caa7b371e41bb2",
+        "VN-538795426195b2d0c5fe",
+        "VN-550c9a194e699e59524f",
+        "VN-5b58a1d900894df38d47",
+        "VN-60bf967a60b3854a307c",
+        "VN-6144671d44ee3f989cbe",
+        "VN-650ed2dcd67cf541ed82"
+      ],
+      "caseIds": [
+        "VN-39b16dc4ae56caa6a3d4-GS6-M000076",
+        "VN-39b16dc4ae56caa6a3d4-GS6-M000084",
+        "VN-39b16dc4ae56caa6a3d4-GS6-M000118",
+        "VN-39b16dc4ae56caa6a3d4-GS6-M000140",
+        "VN-39b16dc4ae56caa6a3d4-GS6-M000164",
+        "VN-3eb5303f9f4e1325cfae-GS6-M000037"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "VN-S6-P2",
+      "kind": "chapter_part",
+      "shop": "VN",
+      "stage": "催发视频",
+      "requestFile": "requests/VN-S6-P2.json",
+      "requestHash": "29b0b91947f6e50a865d377d6014a16e6c261ada6caa5aff780724eff6a8bbc7",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "VN-69cbcea453794bf2929a",
+        "VN-6f6d5cb47d34d75fee76",
+        "VN-759315f17d0182b26cad",
+        "VN-7ac6e9504741239dad48",
+        "VN-7d67dc6cbda1cc0e6d02",
+        "VN-7f72a98f9ea0d2166d63",
+        "VN-80b231bf52dc0d5b4d0a",
+        "VN-82ac3059b9ce93e53225",
+        "VN-8752766a17421157faa9",
+        "VN-8e404be06c770e5b4f15",
+        "VN-8f39217bca6bf19fef7e",
+        "VN-8f86608fc3aa667227b4",
+        "VN-929f6bec17ed8d9362d2",
+        "VN-9ce1687b60fc6f0c8bc8"
+      ],
+      "caseIds": [
+        "VN-69cbcea453794bf2929a-GS7-M000005",
+        "VN-69cbcea453794bf2929a-GS7-M000008",
+        "VN-69cbcea453794bf2929a-GS7-M000013",
+        "VN-69cbcea453794bf2929a-GS7-M000034",
+        "VN-69cbcea453794bf2929a-GS7-M000169",
+        "VN-69cbcea453794bf2929a-GS7-M000222"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "VN-S6-P3",
+      "kind": "chapter_part",
+      "shop": "VN",
+      "stage": "催发视频",
+      "requestFile": "requests/VN-S6-P3.json",
+      "requestHash": "04dbdb43c47b6831a91adf520c40e7f07209fcd26e959768627f94321ab387b3",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "VN-a29416e4f1ffb14dd138",
+        "VN-a914c511e3d9231671bd",
+        "VN-afd431f8ae9085b00958",
+        "VN-b21a744d949ecea7175b",
+        "VN-b3f72df72d75257264ec",
+        "VN-b4e4fbf0f95d8b2b0aee",
+        "VN-c3abe877ec602361f163",
+        "VN-c3b8814db86ee955d805",
+        "VN-c558a461b1f857086268",
+        "VN-c969f182aeed0b1bc719",
+        "VN-caf655412ad5bd3b0620",
+        "VN-ce8830ffa628e203e662",
+        "VN-d01a8e0a0e345ad34ebd",
+        "VN-d84ce65b65d105d66611",
+        "VN-da799a1f965deae18f57",
+        "VN-e199d41f6682ebbc9fcb",
+        "VN-e3bd3c45f5bf8a701213",
+        "VN-e3c16b9d0390ba398ed3",
+        "VN-e5c09fe5c3b6f328aefb",
+        "VN-e7c1255dbd0fc69088d9",
+        "VN-e836f8516311924cdac2"
+      ],
+      "caseIds": [
+        "VN-a914c511e3d9231671bd-GS6-M000002",
+        "VN-afd431f8ae9085b00958-GS6-M000090",
+        "VN-afd431f8ae9085b00958-GS6-M000155",
+        "VN-afd431f8ae9085b00958-GS6-M000168",
+        "VN-afd431f8ae9085b00958-GS6-M000183",
+        "VN-afd431f8ae9085b00958-GS6-M000193"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "VN-S6-P4",
+      "kind": "chapter_part",
+      "shop": "VN",
+      "stage": "催发视频",
+      "requestFile": "requests/VN-S6-P4.json",
+      "requestHash": "bc1082594fd4684780051543807ac494ce4e617fec839b9913c667449a606c23",
+      "maxOutputTokens": 6144,
+      "timeoutMs": 184320,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "VN-e93f993a0a6e84f556bb",
+        "VN-ead01bb8a196c2af3f3b",
+        "VN-eb4b76fcaf84bb0eb0d9",
+        "VN-ec2f131e8148e5d78b6b",
+        "VN-f6a866b33ba3126f82fc",
+        "VN-f6ea13742d9ef5422309",
+        "VN-f967d9e2c74d0b1a12a4",
+        "VN-fec4508674acbc37d2d7"
+      ],
+      "caseIds": [
+        "VN-e93f993a0a6e84f556bb-GS6-M000062",
+        "VN-e93f993a0a6e84f556bb-GS6-M000066",
+        "VN-e93f993a0a6e84f556bb-GS6-M000079",
+        "VN-e93f993a0a6e84f556bb-GS6-M000086",
+        "VN-ead01bb8a196c2af3f3b-GS6-M000021",
+        "VN-ead01bb8a196c2af3f3b-GS6-M000055"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "VN-S6-MERGE",
+      "kind": "merge",
+      "shop": "VN",
+      "stage": "催发视频",
+      "dependencies": [
+        "VN-S6-P1",
+        "VN-S6-P2",
+        "VN-S6-P3",
+        "VN-S6-P4"
+      ],
+      "maxOutputTokens": 8192,
+      "timeoutMs": 240000,
+      "status": "waiting_dependencies"
+    },
+    {
+      "id": "VN-S7-P1",
+      "kind": "chapter_part",
+      "shop": "VN",
+      "stage": "复购 / 长期合作",
+      "requestFile": "requests/VN-S7-P1.json",
+      "requestHash": "10cb522d2df5de60ce4358b8099c47a56bde07a1d07a714123e05f61578f7a98",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "VN-39b16dc4ae56caa6a3d4",
+        "VN-464abcfa0ab13f73cf79",
+        "VN-4713ce5c82c15bb6d0a1",
+        "VN-501887ddb102b15f0bd3",
+        "VN-52f2323cd6c1cdb7b24a",
+        "VN-550c9a194e699e59524f",
+        "VN-5b58a1d900894df38d47",
+        "VN-60bf967a60b3854a307c",
+        "VN-6144671d44ee3f989cbe",
+        "VN-69cbcea453794bf2929a",
+        "VN-6f6d5cb47d34d75fee76",
+        "VN-759315f17d0182b26cad",
+        "VN-7f72a98f9ea0d2166d63",
+        "VN-8752766a17421157faa9",
+        "VN-8e404be06c770e5b4f15"
+      ],
+      "caseIds": [
+        "VN-6f6d5cb47d34d75fee76-GS6-M000007"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "VN-S7-P2",
+      "kind": "chapter_part",
+      "shop": "VN",
+      "stage": "复购 / 长期合作",
+      "requestFile": "requests/VN-S7-P2.json",
+      "requestHash": "90658c42c1e4ed9cae4c401853d88591af8b15f82d0be18525a17613f1108f9b",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "VN-8f39217bca6bf19fef7e",
+        "VN-a29416e4f1ffb14dd138",
+        "VN-afd431f8ae9085b00958",
+        "VN-b4e4fbf0f95d8b2b0aee",
+        "VN-c3abe877ec602361f163",
+        "VN-c969f182aeed0b1bc719",
+        "VN-caf655412ad5bd3b0620",
+        "VN-d01a8e0a0e345ad34ebd",
+        "VN-da799a1f965deae18f57",
+        "VN-e3bd3c45f5bf8a701213",
+        "VN-e3c16b9d0390ba398ed3",
+        "VN-e5c09fe5c3b6f328aefb",
+        "VN-ead01bb8a196c2af3f3b",
+        "VN-eb4b76fcaf84bb0eb0d9",
+        "VN-f6a866b33ba3126f82fc",
+        "VN-f6ea13742d9ef5422309",
+        "VN-f967d9e2c74d0b1a12a4"
+      ],
+      "caseIds": [],
+      "status": "queued"
+    },
+    {
+      "id": "VN-S7-MERGE",
+      "kind": "merge",
+      "shop": "VN",
+      "stage": "复购 / 长期合作",
+      "dependencies": [
+        "VN-S7-P1",
+        "VN-S7-P2"
+      ],
+      "maxOutputTokens": 8192,
+      "timeoutMs": 240000,
+      "status": "waiting_dependencies"
+    },
+    {
+      "id": "TH_SWIM-S1-P1",
+      "kind": "chapter_part",
+      "shop": "TH_SWIM",
+      "stage": "开场",
+      "requestFile": "requests/TH_SWIM-S1-P1.json",
+      "requestHash": "85fbbf5102b104798ba7b8db95eace331e33ad2e521a4efdf68dcdb05fc19a53",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "TH_SWIM-33b12bf2ffb633285e95",
+        "TH_SWIM-3a4a3d2fb7991c0517b5",
+        "TH_SWIM-3db9fd5b22aaf990e260",
+        "TH_SWIM-473cedf47a96a8b74b93",
+        "TH_SWIM-47bd24afa53c532657c4",
+        "TH_SWIM-4e5fc072b3b1d5f2fe3a",
+        "TH_SWIM-506beb52b0fb4d2a4f4d"
+      ],
+      "caseIds": [],
+      "status": "queued"
+    },
+    {
+      "id": "TH_SWIM-S1-P2",
+      "kind": "chapter_part",
+      "shop": "TH_SWIM",
+      "stage": "开场",
+      "requestFile": "requests/TH_SWIM-S1-P2.json",
+      "requestHash": "865c3d49fd69df90d6d71ec2263703043b654e4f3e7e127d7dd64442f77e5c48",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "TH_SWIM-50a2ae09e6a71fcc30c0",
+        "TH_SWIM-5c8fb97cf1f65649d7ee",
+        "TH_SWIM-5e0522168bc92c4fd693",
+        "TH_SWIM-5f498bf5d6fa638c5242",
+        "TH_SWIM-65b8993291ee86d61cd4",
+        "TH_SWIM-685c06553bfeb6183945",
+        "TH_SWIM-6b6e0c303fd0e842bcc9",
+        "TH_SWIM-6ca04416795eb61f3dc0",
+        "TH_SWIM-6d6fbed48c1d6989514e"
+      ],
+      "caseIds": [
+        "TH_SWIM-5c8fb97cf1f65649d7ee-GS4-M000005",
+        "TH_SWIM-6ca04416795eb61f3dc0-GS4-M000045"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "TH_SWIM-S1-P3",
+      "kind": "chapter_part",
+      "shop": "TH_SWIM",
+      "stage": "开场",
+      "requestFile": "requests/TH_SWIM-S1-P3.json",
+      "requestHash": "c00724f2ef53af54111e9e480ea687231937664939e37a7a881d4128c6089ea9",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "TH_SWIM-7c1208aca7fa65b4045c",
+        "TH_SWIM-8403072f2352f78748b7",
+        "TH_SWIM-890e1f00f21f19e5751e",
+        "TH_SWIM-894609b871e98a47bc0f",
+        "TH_SWIM-8d5c6b882fb67e649e08",
+        "TH_SWIM-965118a93d00ba398747",
+        "TH_SWIM-97181258390f47e01615",
+        "TH_SWIM-97aa67f49c814235a5b6",
+        "TH_SWIM-99b7f20b6c669d5fae58",
+        "TH_SWIM-a14f59de0b9085c60f97",
+        "TH_SWIM-a1fbae04cc3f4718d9b4",
+        "TH_SWIM-a29ec58b75a15c70a490",
+        "TH_SWIM-a57c55abcd27cff26c1e",
+        "TH_SWIM-a8cc7fe2ede58c0662c5",
+        "TH_SWIM-ab47b53494c11068a020",
+        "TH_SWIM-ac7039935db5747cdde5"
+      ],
+      "caseIds": [
+        "TH_SWIM-8403072f2352f78748b7-GS4-M000003",
+        "TH_SWIM-894609b871e98a47bc0f-GS4-M000004",
+        "TH_SWIM-894609b871e98a47bc0f-GS4-M000077",
+        "TH_SWIM-8d5c6b882fb67e649e08-GS4-M000056",
+        "TH_SWIM-a29ec58b75a15c70a490-GS4-M000013",
+        "TH_SWIM-ab47b53494c11068a020-GS4-M000005"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "TH_SWIM-S1-P4",
+      "kind": "chapter_part",
+      "shop": "TH_SWIM",
+      "stage": "开场",
+      "requestFile": "requests/TH_SWIM-S1-P4.json",
+      "requestHash": "f75e91ed3cb66f8e8ebf3608a61879a6c46775ecaf2622c52833f675719611db",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "TH_SWIM-b0f87392fdeb11627b5c",
+        "TH_SWIM-c0f04ae6c35764c14be6",
+        "TH_SWIM-c8c7989a5b0e4f1950c8",
+        "TH_SWIM-d11b53e21ac6eebe3dec",
+        "TH_SWIM-d6f8f1dfeac20ef8f58e",
+        "TH_SWIM-db2daf27e25465d3e524",
+        "TH_SWIM-de50b1c8d71a2ce7d04d",
+        "TH_SWIM-df88db5fcf99e56f73a4",
+        "TH_SWIM-dfddc784a2878c58ddd2",
+        "TH_SWIM-e544c5e5845fc462abbf",
+        "TH_SWIM-e62cebc97a15a0116903",
+        "TH_SWIM-efc7f5a8ac4840a083cd",
+        "TH_SWIM-f40a7686283d71bc5235",
+        "TH_SWIM-f69c3993c0eb2e353fdd"
+      ],
+      "caseIds": [
+        "TH_SWIM-b0f87392fdeb11627b5c-GS4-M000178",
+        "TH_SWIM-b0f87392fdeb11627b5c-GS4-M000295",
+        "TH_SWIM-dfddc784a2878c58ddd2-GS4-M000005",
+        "TH_SWIM-dfddc784a2878c58ddd2-GS4-M000026",
+        "TH_SWIM-e544c5e5845fc462abbf-GS4-M000008",
+        "TH_SWIM-e62cebc97a15a0116903-GS4-M000003"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "TH_SWIM-S1-P5",
+      "kind": "chapter_part",
+      "shop": "TH_SWIM",
+      "stage": "开场",
+      "requestFile": "requests/TH_SWIM-S1-P5.json",
+      "requestHash": "2c28e15ef124424f9df0d0fbe231b95a1234852a810e068af8e75dfd8d874029",
+      "maxOutputTokens": 5120,
+      "timeoutMs": 153600,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "TH_SWIM-f88ccf83ce295c8df9cb",
+        "TH_SWIM-f9a7b9025b0eb6d81d50"
+      ],
+      "caseIds": [],
+      "status": "queued"
+    },
+    {
+      "id": "TH_SWIM-S1-MERGE",
+      "kind": "merge",
+      "shop": "TH_SWIM",
+      "stage": "开场",
+      "dependencies": [
+        "TH_SWIM-S1-P1",
+        "TH_SWIM-S1-P2",
+        "TH_SWIM-S1-P3",
+        "TH_SWIM-S1-P4",
+        "TH_SWIM-S1-P5"
+      ],
+      "maxOutputTokens": 8192,
+      "timeoutMs": 240000,
+      "status": "waiting_dependencies"
+    },
+    {
+      "id": "TH_SWIM-S2-P1",
+      "kind": "chapter_part",
+      "shop": "TH_SWIM",
+      "stage": "介绍合作",
+      "requestFile": "requests/TH_SWIM-S2-P1.json",
+      "requestHash": "09914945521fa193e78b3810a759ec6da5c77ed68c6ec190dcdb581bee8bf47e",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "TH_SWIM-33b12bf2ffb633285e95",
+        "TH_SWIM-3a4a3d2fb7991c0517b5",
+        "TH_SWIM-3db9fd5b22aaf990e260",
+        "TH_SWIM-473cedf47a96a8b74b93",
+        "TH_SWIM-47bd24afa53c532657c4",
+        "TH_SWIM-4e5fc072b3b1d5f2fe3a",
+        "TH_SWIM-506beb52b0fb4d2a4f4d"
+      ],
+      "caseIds": [
+        "TH_SWIM-33b12bf2ffb633285e95-GS4-M000063",
+        "TH_SWIM-3db9fd5b22aaf990e260-GS4-M000030",
+        "TH_SWIM-3db9fd5b22aaf990e260-GS4-M000053",
+        "TH_SWIM-3db9fd5b22aaf990e260-GS4-M000073",
+        "TH_SWIM-473cedf47a96a8b74b93-GS4-M000042",
+        "TH_SWIM-473cedf47a96a8b74b93-GS4-M000062"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "TH_SWIM-S2-P2",
+      "kind": "chapter_part",
+      "shop": "TH_SWIM",
+      "stage": "介绍合作",
+      "requestFile": "requests/TH_SWIM-S2-P2.json",
+      "requestHash": "8e2d66392619286b12411810aba0a8d8566c8a11878736d565aa684dbe25b861",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "TH_SWIM-50a2ae09e6a71fcc30c0",
+        "TH_SWIM-5c8fb97cf1f65649d7ee",
+        "TH_SWIM-5e0522168bc92c4fd693",
+        "TH_SWIM-5f498bf5d6fa638c5242",
+        "TH_SWIM-65b8993291ee86d61cd4",
+        "TH_SWIM-685c06553bfeb6183945",
+        "TH_SWIM-6b6e0c303fd0e842bcc9",
+        "TH_SWIM-6ca04416795eb61f3dc0",
+        "TH_SWIM-6d6fbed48c1d6989514e"
+      ],
+      "caseIds": [
+        "TH_SWIM-50a2ae09e6a71fcc30c0-GS4-M000042",
+        "TH_SWIM-50a2ae09e6a71fcc30c0-GS4-M000133",
+        "TH_SWIM-50a2ae09e6a71fcc30c0-GS4-M000137",
+        "TH_SWIM-50a2ae09e6a71fcc30c0-GS4-M000199",
+        "TH_SWIM-5c8fb97cf1f65649d7ee-GS4-M000007",
+        "TH_SWIM-5c8fb97cf1f65649d7ee-GS4-M000026"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "TH_SWIM-S2-P3",
+      "kind": "chapter_part",
+      "shop": "TH_SWIM",
+      "stage": "介绍合作",
+      "requestFile": "requests/TH_SWIM-S2-P3.json",
+      "requestHash": "6a0f49b504f1e4302376f10146f5a7d079febd31696b68bdd97bed210fad1f77",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "TH_SWIM-7c1208aca7fa65b4045c",
+        "TH_SWIM-80f02fab9488c1d2e943",
+        "TH_SWIM-8403072f2352f78748b7",
+        "TH_SWIM-890e1f00f21f19e5751e",
+        "TH_SWIM-894609b871e98a47bc0f",
+        "TH_SWIM-8d5c6b882fb67e649e08",
+        "TH_SWIM-965118a93d00ba398747",
+        "TH_SWIM-97181258390f47e01615",
+        "TH_SWIM-97aa67f49c814235a5b6",
+        "TH_SWIM-99b7f20b6c669d5fae58",
+        "TH_SWIM-a14f59de0b9085c60f97",
+        "TH_SWIM-a1fbae04cc3f4718d9b4",
+        "TH_SWIM-a29ec58b75a15c70a490",
+        "TH_SWIM-a57c55abcd27cff26c1e",
+        "TH_SWIM-a8cc7fe2ede58c0662c5",
+        "TH_SWIM-ab47b53494c11068a020",
+        "TH_SWIM-ac7039935db5747cdde5"
+      ],
+      "caseIds": [
+        "TH_SWIM-7c1208aca7fa65b4045c-GS4-M000069",
+        "TH_SWIM-80f02fab9488c1d2e943-GS4-M000003",
+        "TH_SWIM-80f02fab9488c1d2e943-GS4-M000030",
+        "TH_SWIM-80f02fab9488c1d2e943-GS4-M000036",
+        "TH_SWIM-8403072f2352f78748b7-GS4-M000061",
+        "TH_SWIM-890e1f00f21f19e5751e-GS4-M000027"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "TH_SWIM-S2-P4",
+      "kind": "chapter_part",
+      "shop": "TH_SWIM",
+      "stage": "介绍合作",
+      "requestFile": "requests/TH_SWIM-S2-P4.json",
+      "requestHash": "a02e5ecb30aed56d99e38607353cd04f3d651d372d6eef226ee5dc8d1d4051b9",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "TH_SWIM-b0f87392fdeb11627b5c",
+        "TH_SWIM-c0f04ae6c35764c14be6",
+        "TH_SWIM-c8c7989a5b0e4f1950c8",
+        "TH_SWIM-d11b53e21ac6eebe3dec",
+        "TH_SWIM-d6f8f1dfeac20ef8f58e",
+        "TH_SWIM-db2daf27e25465d3e524",
+        "TH_SWIM-de50b1c8d71a2ce7d04d",
+        "TH_SWIM-df88db5fcf99e56f73a4",
+        "TH_SWIM-dfddc784a2878c58ddd2",
+        "TH_SWIM-e544c5e5845fc462abbf",
+        "TH_SWIM-e62cebc97a15a0116903",
+        "TH_SWIM-efc7f5a8ac4840a083cd",
+        "TH_SWIM-f40a7686283d71bc5235",
+        "TH_SWIM-f69c3993c0eb2e353fdd",
+        "TH_SWIM-f88ccf83ce295c8df9cb"
+      ],
+      "caseIds": [
+        "TH_SWIM-b0f87392fdeb11627b5c-GS4-M000114",
+        "TH_SWIM-b0f87392fdeb11627b5c-GS4-M000178",
+        "TH_SWIM-b0f87392fdeb11627b5c-GS4-M000183",
+        "TH_SWIM-b0f87392fdeb11627b5c-GS4-M000189",
+        "TH_SWIM-b0f87392fdeb11627b5c-GS4-M000193",
+        "TH_SWIM-b0f87392fdeb11627b5c-GS4-M000209"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "TH_SWIM-S2-P5",
+      "kind": "chapter_part",
+      "shop": "TH_SWIM",
+      "stage": "介绍合作",
+      "requestFile": "requests/TH_SWIM-S2-P5.json",
+      "requestHash": "ec7c10bbcd503adb0b9389f2780fc1a728f239e8e770c3042f8dcc58d588defb",
+      "maxOutputTokens": 5120,
+      "timeoutMs": 153600,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "TH_SWIM-f9a7b9025b0eb6d81d50"
+      ],
+      "caseIds": [
+        "TH_SWIM-f9a7b9025b0eb6d81d50-GS4-M000004",
+        "TH_SWIM-f9a7b9025b0eb6d81d50-GS4-M000016",
+        "TH_SWIM-f9a7b9025b0eb6d81d50-GS4-M000021",
+        "TH_SWIM-f9a7b9025b0eb6d81d50-GS4-M000029",
+        "TH_SWIM-f9a7b9025b0eb6d81d50-GS4-M000077",
+        "TH_SWIM-f9a7b9025b0eb6d81d50-GS4-M000178"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "TH_SWIM-S2-MERGE",
+      "kind": "merge",
+      "shop": "TH_SWIM",
+      "stage": "介绍合作",
+      "dependencies": [
+        "TH_SWIM-S2-P1",
+        "TH_SWIM-S2-P2",
+        "TH_SWIM-S2-P3",
+        "TH_SWIM-S2-P4",
+        "TH_SWIM-S2-P5"
+      ],
+      "maxOutputTokens": 8192,
+      "timeoutMs": 240000,
+      "status": "waiting_dependencies"
+    },
+    {
+      "id": "TH_SWIM-S3-P1",
+      "kind": "chapter_part",
+      "shop": "TH_SWIM",
+      "stage": "寄样",
+      "requestFile": "requests/TH_SWIM-S3-P1.json",
+      "requestHash": "07c82081e773cc2d7bc4145275dc0b1f443ffcfb39b903939df56e1717190a61",
+      "maxOutputTokens": 7168,
+      "timeoutMs": 215040,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "TH_SWIM-33b12bf2ffb633285e95",
+        "TH_SWIM-3a4a3d2fb7991c0517b5",
+        "TH_SWIM-3db9fd5b22aaf990e260",
+        "TH_SWIM-473cedf47a96a8b74b93",
+        "TH_SWIM-47bd24afa53c532657c4",
+        "TH_SWIM-4e5fc072b3b1d5f2fe3a"
+      ],
+      "caseIds": [
+        "TH_SWIM-33b12bf2ffb633285e95-GS4-M000016",
+        "TH_SWIM-33b12bf2ffb633285e95-GS4-M000063",
+        "TH_SWIM-3db9fd5b22aaf990e260-GS4-M000073",
+        "TH_SWIM-3db9fd5b22aaf990e260-GS4-M000092",
+        "TH_SWIM-473cedf47a96a8b74b93-GS4-M000076",
+        "TH_SWIM-473cedf47a96a8b74b93-GS4-M000116"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "TH_SWIM-S3-P2",
+      "kind": "chapter_part",
+      "shop": "TH_SWIM",
+      "stage": "寄样",
+      "requestFile": "requests/TH_SWIM-S3-P2.json",
+      "requestHash": "d96f56bcee33f0506cf69e1e6fd0811c3ff2e0f91a7de4cac6adbc19f34df2d5",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "TH_SWIM-506beb52b0fb4d2a4f4d",
+        "TH_SWIM-50a2ae09e6a71fcc30c0",
+        "TH_SWIM-5c8fb97cf1f65649d7ee",
+        "TH_SWIM-5e0522168bc92c4fd693",
+        "TH_SWIM-5f498bf5d6fa638c5242"
+      ],
+      "caseIds": [
+        "TH_SWIM-506beb52b0fb4d2a4f4d-GS4-M000044",
+        "TH_SWIM-506beb52b0fb4d2a4f4d-GS4-M000131",
+        "TH_SWIM-506beb52b0fb4d2a4f4d-GS4-M000138",
+        "TH_SWIM-506beb52b0fb4d2a4f4d-GS4-M000302",
+        "TH_SWIM-506beb52b0fb4d2a4f4d-GS4-M000338",
+        "TH_SWIM-506beb52b0fb4d2a4f4d-GS4-M000352"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "TH_SWIM-S3-P3",
+      "kind": "chapter_part",
+      "shop": "TH_SWIM",
+      "stage": "寄样",
+      "requestFile": "requests/TH_SWIM-S3-P3.json",
+      "requestHash": "3b22776a9b08dc5aa3e58088cc14abc1747c822125a3d1c77811f7fac0b5219e",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "TH_SWIM-65b8993291ee86d61cd4",
+        "TH_SWIM-685c06553bfeb6183945",
+        "TH_SWIM-6b6e0c303fd0e842bcc9",
+        "TH_SWIM-6ca04416795eb61f3dc0",
+        "TH_SWIM-6d6fbed48c1d6989514e",
+        "TH_SWIM-7c1208aca7fa65b4045c",
+        "TH_SWIM-80f02fab9488c1d2e943",
+        "TH_SWIM-8403072f2352f78748b7",
+        "TH_SWIM-890e1f00f21f19e5751e"
+      ],
+      "caseIds": [
+        "TH_SWIM-65b8993291ee86d61cd4-GS4-M000002",
+        "TH_SWIM-65b8993291ee86d61cd4-GS4-M000032",
+        "TH_SWIM-65b8993291ee86d61cd4-GS4-M000055",
+        "TH_SWIM-65b8993291ee86d61cd4-GS4-M000141",
+        "TH_SWIM-685c06553bfeb6183945-GS4-M000055",
+        "TH_SWIM-6ca04416795eb61f3dc0-GS4-M000004"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "TH_SWIM-S3-P4",
+      "kind": "chapter_part",
+      "shop": "TH_SWIM",
+      "stage": "寄样",
+      "requestFile": "requests/TH_SWIM-S3-P4.json",
+      "requestHash": "730fb550ac8e46528e21559fe3de454795cf3b1a60850ce0e279b52e7247e3d9",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "TH_SWIM-894609b871e98a47bc0f",
+        "TH_SWIM-8d5c6b882fb67e649e08",
+        "TH_SWIM-965118a93d00ba398747",
+        "TH_SWIM-97181258390f47e01615",
+        "TH_SWIM-97aa67f49c814235a5b6",
+        "TH_SWIM-99b7f20b6c669d5fae58",
+        "TH_SWIM-a14f59de0b9085c60f97",
+        "TH_SWIM-a1fbae04cc3f4718d9b4",
+        "TH_SWIM-a29ec58b75a15c70a490",
+        "TH_SWIM-a57c55abcd27cff26c1e",
+        "TH_SWIM-a8cc7fe2ede58c0662c5",
+        "TH_SWIM-ab47b53494c11068a020",
+        "TH_SWIM-ac7039935db5747cdde5"
+      ],
+      "caseIds": [
+        "TH_SWIM-894609b871e98a47bc0f-GS4-M000007",
+        "TH_SWIM-894609b871e98a47bc0f-GS4-M000088",
+        "TH_SWIM-894609b871e98a47bc0f-GS4-M000182",
+        "TH_SWIM-894609b871e98a47bc0f-GS4-M000196",
+        "TH_SWIM-894609b871e98a47bc0f-GS4-M000214",
+        "TH_SWIM-894609b871e98a47bc0f-GS4-M000216"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "TH_SWIM-S3-P5",
+      "kind": "chapter_part",
+      "shop": "TH_SWIM",
+      "stage": "寄样",
+      "requestFile": "requests/TH_SWIM-S3-P5.json",
+      "requestHash": "ce431802006936539f596c7bbf7378503a59051ab907291c00ba656a9c5345a6",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "TH_SWIM-b0f87392fdeb11627b5c",
+        "TH_SWIM-c0f04ae6c35764c14be6",
+        "TH_SWIM-c8c7989a5b0e4f1950c8",
+        "TH_SWIM-d11b53e21ac6eebe3dec",
+        "TH_SWIM-d6f8f1dfeac20ef8f58e",
+        "TH_SWIM-db2daf27e25465d3e524",
+        "TH_SWIM-de50b1c8d71a2ce7d04d",
+        "TH_SWIM-df88db5fcf99e56f73a4",
+        "TH_SWIM-dfddc784a2878c58ddd2",
+        "TH_SWIM-e544c5e5845fc462abbf",
+        "TH_SWIM-e62cebc97a15a0116903",
+        "TH_SWIM-efc7f5a8ac4840a083cd"
+      ],
+      "caseIds": [
+        "TH_SWIM-b0f87392fdeb11627b5c-GS4-M000158",
+        "TH_SWIM-b0f87392fdeb11627b5c-GS4-M000189",
+        "TH_SWIM-b0f87392fdeb11627b5c-GS4-M000191",
+        "TH_SWIM-b0f87392fdeb11627b5c-GS4-M000197",
+        "TH_SWIM-b0f87392fdeb11627b5c-GS4-M000209",
+        "TH_SWIM-b0f87392fdeb11627b5c-GS4-M000252"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "TH_SWIM-S3-P6",
+      "kind": "chapter_part",
+      "shop": "TH_SWIM",
+      "stage": "寄样",
+      "requestFile": "requests/TH_SWIM-S3-P6.json",
+      "requestHash": "a784f6b53f4b673aafc86bb7a3a294ac25f370758fa586e6c9529e12da383acf",
+      "maxOutputTokens": 6144,
+      "timeoutMs": 184320,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "TH_SWIM-f40a7686283d71bc5235",
+        "TH_SWIM-f69c3993c0eb2e353fdd",
+        "TH_SWIM-f88ccf83ce295c8df9cb",
+        "TH_SWIM-f9a7b9025b0eb6d81d50"
+      ],
+      "caseIds": [
+        "TH_SWIM-f40a7686283d71bc5235-GS4-M000015",
+        "TH_SWIM-f9a7b9025b0eb6d81d50-GS4-M000004",
+        "TH_SWIM-f9a7b9025b0eb6d81d50-GS4-M000010",
+        "TH_SWIM-f9a7b9025b0eb6d81d50-GS4-M000178",
+        "TH_SWIM-f9a7b9025b0eb6d81d50-GS4-M000182"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "TH_SWIM-S3-MERGE",
+      "kind": "merge",
+      "shop": "TH_SWIM",
+      "stage": "寄样",
+      "dependencies": [
+        "TH_SWIM-S3-P1",
+        "TH_SWIM-S3-P2",
+        "TH_SWIM-S3-P3",
+        "TH_SWIM-S3-P4",
+        "TH_SWIM-S3-P5",
+        "TH_SWIM-S3-P6"
+      ],
+      "maxOutputTokens": 8192,
+      "timeoutMs": 240000,
+      "status": "waiting_dependencies"
+    },
+    {
+      "id": "TH_SWIM-S4-P1",
+      "kind": "chapter_part",
+      "shop": "TH_SWIM",
+      "stage": "收集地址",
+      "requestFile": "requests/TH_SWIM-S4-P1.json",
+      "requestHash": "5f9f2a92aafbd4624829ee52f8d83806f14db4c0d44c6d834f15e64c616fe614",
+      "maxOutputTokens": 5120,
+      "timeoutMs": 153600,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "TH_SWIM-50a2ae09e6a71fcc30c0",
+        "TH_SWIM-65b8993291ee86d61cd4"
+      ],
+      "caseIds": [],
+      "status": "queued"
+    },
+    {
+      "id": "TH_SWIM-S5-P1",
+      "kind": "chapter_part",
+      "shop": "TH_SWIM",
+      "stage": "发货跟进",
+      "requestFile": "requests/TH_SWIM-S5-P1.json",
+      "requestHash": "66040545e8c8629d831c19938fbf2a347fcd4485b0c9b707b9634b6e1bd16437",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "TH_SWIM-33b12bf2ffb633285e95",
+        "TH_SWIM-3db9fd5b22aaf990e260",
+        "TH_SWIM-473cedf47a96a8b74b93",
+        "TH_SWIM-47bd24afa53c532657c4",
+        "TH_SWIM-506beb52b0fb4d2a4f4d",
+        "TH_SWIM-50a2ae09e6a71fcc30c0"
+      ],
+      "caseIds": [
+        "TH_SWIM-3db9fd5b22aaf990e260-GS4-M000039",
+        "TH_SWIM-506beb52b0fb4d2a4f4d-GS4-M000561",
+        "TH_SWIM-50a2ae09e6a71fcc30c0-GS4-M000042",
+        "TH_SWIM-50a2ae09e6a71fcc30c0-GS4-M000133"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "TH_SWIM-S5-P2",
+      "kind": "chapter_part",
+      "shop": "TH_SWIM",
+      "stage": "发货跟进",
+      "requestFile": "requests/TH_SWIM-S5-P2.json",
+      "requestHash": "a02978e68b7f1abfaeb84086116699bad3ab0bfe464ee275abed5aa6f2af25c3",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "TH_SWIM-5c8fb97cf1f65649d7ee",
+        "TH_SWIM-65b8993291ee86d61cd4",
+        "TH_SWIM-685c06553bfeb6183945",
+        "TH_SWIM-6b6e0c303fd0e842bcc9",
+        "TH_SWIM-6ca04416795eb61f3dc0",
+        "TH_SWIM-7c1208aca7fa65b4045c",
+        "TH_SWIM-80f02fab9488c1d2e943"
+      ],
+      "caseIds": [
+        "TH_SWIM-6ca04416795eb61f3dc0-GS4-M000004",
+        "TH_SWIM-6ca04416795eb61f3dc0-GS4-M000048"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "TH_SWIM-S5-P3",
+      "kind": "chapter_part",
+      "shop": "TH_SWIM",
+      "stage": "发货跟进",
+      "requestFile": "requests/TH_SWIM-S5-P3.json",
+      "requestHash": "212d0390deede5d9375acb2d772cddd54f5fceb48e39e39a97a74598a4d8d7c6",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "TH_SWIM-894609b871e98a47bc0f",
+        "TH_SWIM-8d5c6b882fb67e649e08",
+        "TH_SWIM-97181258390f47e01615",
+        "TH_SWIM-97aa67f49c814235a5b6",
+        "TH_SWIM-ac7039935db5747cdde5",
+        "TH_SWIM-b0f87392fdeb11627b5c",
+        "TH_SWIM-d11b53e21ac6eebe3dec",
+        "TH_SWIM-dfddc784a2878c58ddd2",
+        "TH_SWIM-e544c5e5845fc462abbf"
+      ],
+      "caseIds": [
+        "TH_SWIM-894609b871e98a47bc0f-GS4-M000216",
+        "TH_SWIM-8d5c6b882fb67e649e08-GS4-M000010",
+        "TH_SWIM-8d5c6b882fb67e649e08-GS4-M000023",
+        "TH_SWIM-b0f87392fdeb11627b5c-GS4-M000197",
+        "TH_SWIM-b0f87392fdeb11627b5c-GS4-M000295",
+        "TH_SWIM-d11b53e21ac6eebe3dec-GS4-M000056"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "TH_SWIM-S5-P4",
+      "kind": "chapter_part",
+      "shop": "TH_SWIM",
+      "stage": "发货跟进",
+      "requestFile": "requests/TH_SWIM-S5-P4.json",
+      "requestHash": "1af382f2dce3340cd999322dc6f11e694c3645241c44dc890c134c16d8f3aa08",
+      "maxOutputTokens": 6144,
+      "timeoutMs": 184320,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "TH_SWIM-e62cebc97a15a0116903",
+        "TH_SWIM-f69c3993c0eb2e353fdd",
+        "TH_SWIM-f88ccf83ce295c8df9cb",
+        "TH_SWIM-f9a7b9025b0eb6d81d50"
+      ],
+      "caseIds": [],
+      "status": "queued"
+    },
+    {
+      "id": "TH_SWIM-S5-MERGE",
+      "kind": "merge",
+      "shop": "TH_SWIM",
+      "stage": "发货跟进",
+      "dependencies": [
+        "TH_SWIM-S5-P1",
+        "TH_SWIM-S5-P2",
+        "TH_SWIM-S5-P3",
+        "TH_SWIM-S5-P4"
+      ],
+      "maxOutputTokens": 8192,
+      "timeoutMs": 240000,
+      "status": "waiting_dependencies"
+    },
+    {
+      "id": "TH_SWIM-S6-P1",
+      "kind": "chapter_part",
+      "shop": "TH_SWIM",
+      "stage": "催发视频",
+      "requestFile": "requests/TH_SWIM-S6-P1.json",
+      "requestHash": "bafef32be8094ecceb84718a932de00215dd2fa4fbf5caefd17fde495e6f4f67",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "TH_SWIM-33b12bf2ffb633285e95",
+        "TH_SWIM-3db9fd5b22aaf990e260",
+        "TH_SWIM-473cedf47a96a8b74b93",
+        "TH_SWIM-47bd24afa53c532657c4",
+        "TH_SWIM-4e5fc072b3b1d5f2fe3a",
+        "TH_SWIM-506beb52b0fb4d2a4f4d"
+      ],
+      "caseIds": [
+        "TH_SWIM-33b12bf2ffb633285e95-GS4-M000063",
+        "TH_SWIM-3db9fd5b22aaf990e260-GS4-M000030",
+        "TH_SWIM-3db9fd5b22aaf990e260-GS4-M000034",
+        "TH_SWIM-3db9fd5b22aaf990e260-GS4-M000053",
+        "TH_SWIM-3db9fd5b22aaf990e260-GS4-M000073",
+        "TH_SWIM-3db9fd5b22aaf990e260-GS4-M000092"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "TH_SWIM-S6-P2",
+      "kind": "chapter_part",
+      "shop": "TH_SWIM",
+      "stage": "催发视频",
+      "requestFile": "requests/TH_SWIM-S6-P2.json",
+      "requestHash": "40ed982fce5a37ad6d2c5dafec71d7f645b2c737fff999fe08088636c6d347fa",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "TH_SWIM-50a2ae09e6a71fcc30c0",
+        "TH_SWIM-5c8fb97cf1f65649d7ee",
+        "TH_SWIM-5e0522168bc92c4fd693",
+        "TH_SWIM-5f498bf5d6fa638c5242",
+        "TH_SWIM-65b8993291ee86d61cd4",
+        "TH_SWIM-685c06553bfeb6183945",
+        "TH_SWIM-6b6e0c303fd0e842bcc9",
+        "TH_SWIM-6ca04416795eb61f3dc0",
+        "TH_SWIM-6d6fbed48c1d6989514e"
+      ],
+      "caseIds": [
+        "TH_SWIM-50a2ae09e6a71fcc30c0-GS4-M000199",
+        "TH_SWIM-5c8fb97cf1f65649d7ee-GS4-M000007",
+        "TH_SWIM-5c8fb97cf1f65649d7ee-GS4-M000034",
+        "TH_SWIM-5c8fb97cf1f65649d7ee-GS4-M000038",
+        "TH_SWIM-5c8fb97cf1f65649d7ee-GS4-M000049",
+        "TH_SWIM-5c8fb97cf1f65649d7ee-GS4-M000127"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "TH_SWIM-S6-P3",
+      "kind": "chapter_part",
+      "shop": "TH_SWIM",
+      "stage": "催发视频",
+      "requestFile": "requests/TH_SWIM-S6-P3.json",
+      "requestHash": "297afff726cdc164f8fcdad62f341d0020946215093b3fb40548e4c2260bce85",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "TH_SWIM-7c1208aca7fa65b4045c",
+        "TH_SWIM-80f02fab9488c1d2e943",
+        "TH_SWIM-8403072f2352f78748b7",
+        "TH_SWIM-890e1f00f21f19e5751e",
+        "TH_SWIM-894609b871e98a47bc0f",
+        "TH_SWIM-8d5c6b882fb67e649e08",
+        "TH_SWIM-965118a93d00ba398747",
+        "TH_SWIM-97181258390f47e01615",
+        "TH_SWIM-97aa67f49c814235a5b6",
+        "TH_SWIM-99b7f20b6c669d5fae58",
+        "TH_SWIM-a14f59de0b9085c60f97",
+        "TH_SWIM-a1fbae04cc3f4718d9b4",
+        "TH_SWIM-a57c55abcd27cff26c1e",
+        "TH_SWIM-a8cc7fe2ede58c0662c5",
+        "TH_SWIM-ab47b53494c11068a020",
+        "TH_SWIM-ac7039935db5747cdde5"
+      ],
+      "caseIds": [
+        "TH_SWIM-7c1208aca7fa65b4045c-GS4-M000069",
+        "TH_SWIM-80f02fab9488c1d2e943-GS4-M000003",
+        "TH_SWIM-80f02fab9488c1d2e943-GS4-M000030",
+        "TH_SWIM-80f02fab9488c1d2e943-GS4-M000036",
+        "TH_SWIM-894609b871e98a47bc0f-GS4-M000007",
+        "TH_SWIM-894609b871e98a47bc0f-GS4-M000032"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "TH_SWIM-S6-P4",
+      "kind": "chapter_part",
+      "shop": "TH_SWIM",
+      "stage": "催发视频",
+      "requestFile": "requests/TH_SWIM-S6-P4.json",
+      "requestHash": "0da2a366dc2f1e975978f8a5d72298d452325a345f8577095d5f5bb994607b6e",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "TH_SWIM-b0f87392fdeb11627b5c",
+        "TH_SWIM-c0f04ae6c35764c14be6",
+        "TH_SWIM-c8c7989a5b0e4f1950c8",
+        "TH_SWIM-d11b53e21ac6eebe3dec",
+        "TH_SWIM-d6f8f1dfeac20ef8f58e",
+        "TH_SWIM-db2daf27e25465d3e524",
+        "TH_SWIM-de50b1c8d71a2ce7d04d",
+        "TH_SWIM-df88db5fcf99e56f73a4",
+        "TH_SWIM-dfddc784a2878c58ddd2",
+        "TH_SWIM-e544c5e5845fc462abbf",
+        "TH_SWIM-e62cebc97a15a0116903",
+        "TH_SWIM-efc7f5a8ac4840a083cd",
+        "TH_SWIM-f40a7686283d71bc5235",
+        "TH_SWIM-f69c3993c0eb2e353fdd",
+        "TH_SWIM-f88ccf83ce295c8df9cb"
+      ],
+      "caseIds": [
+        "TH_SWIM-b0f87392fdeb11627b5c-GS4-M000023",
+        "TH_SWIM-b0f87392fdeb11627b5c-GS4-M000136",
+        "TH_SWIM-b0f87392fdeb11627b5c-GS4-M000158",
+        "TH_SWIM-b0f87392fdeb11627b5c-GS4-M000163",
+        "TH_SWIM-b0f87392fdeb11627b5c-GS4-M000209",
+        "TH_SWIM-b0f87392fdeb11627b5c-GS4-M000237"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "TH_SWIM-S6-P5",
+      "kind": "chapter_part",
+      "shop": "TH_SWIM",
+      "stage": "催发视频",
+      "requestFile": "requests/TH_SWIM-S6-P5.json",
+      "requestHash": "c5be732ae9a72b6eee011b0dea97520e6832f75cf78d6b3e2e594b97b9167f87",
+      "maxOutputTokens": 5120,
+      "timeoutMs": 153600,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "TH_SWIM-f9a7b9025b0eb6d81d50"
+      ],
+      "caseIds": [
+        "TH_SWIM-f9a7b9025b0eb6d81d50-GS4-M000004",
+        "TH_SWIM-f9a7b9025b0eb6d81d50-GS4-M000016",
+        "TH_SWIM-f9a7b9025b0eb6d81d50-GS4-M000018",
+        "TH_SWIM-f9a7b9025b0eb6d81d50-GS4-M000021",
+        "TH_SWIM-f9a7b9025b0eb6d81d50-GS4-M000029",
+        "TH_SWIM-f9a7b9025b0eb6d81d50-GS4-M000077"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "TH_SWIM-S6-MERGE",
+      "kind": "merge",
+      "shop": "TH_SWIM",
+      "stage": "催发视频",
+      "dependencies": [
+        "TH_SWIM-S6-P1",
+        "TH_SWIM-S6-P2",
+        "TH_SWIM-S6-P3",
+        "TH_SWIM-S6-P4",
+        "TH_SWIM-S6-P5"
+      ],
+      "maxOutputTokens": 8192,
+      "timeoutMs": 240000,
+      "status": "waiting_dependencies"
+    },
+    {
+      "id": "TH_SWIM-S7-P1",
+      "kind": "chapter_part",
+      "shop": "TH_SWIM",
+      "stage": "复购 / 长期合作",
+      "requestFile": "requests/TH_SWIM-S7-P1.json",
+      "requestHash": "91c2253f0cb4a90c5afe85f76067eb9ff1c520827e712d2323995ec0919263c2",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "TH_SWIM-3a4a3d2fb7991c0517b5",
+        "TH_SWIM-3db9fd5b22aaf990e260",
+        "TH_SWIM-473cedf47a96a8b74b93",
+        "TH_SWIM-47bd24afa53c532657c4",
+        "TH_SWIM-4e5fc072b3b1d5f2fe3a",
+        "TH_SWIM-506beb52b0fb4d2a4f4d",
+        "TH_SWIM-50a2ae09e6a71fcc30c0"
+      ],
+      "caseIds": [],
+      "status": "queued"
+    },
+    {
+      "id": "TH_SWIM-S7-P2",
+      "kind": "chapter_part",
+      "shop": "TH_SWIM",
+      "stage": "复购 / 长期合作",
+      "requestFile": "requests/TH_SWIM-S7-P2.json",
+      "requestHash": "479e395b975167314302b807ec74fcfe59545d06740ad5be567a6b1c2a1a0504",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "TH_SWIM-5c8fb97cf1f65649d7ee",
+        "TH_SWIM-5e0522168bc92c4fd693",
+        "TH_SWIM-5f498bf5d6fa638c5242",
+        "TH_SWIM-65b8993291ee86d61cd4",
+        "TH_SWIM-6b6e0c303fd0e842bcc9",
+        "TH_SWIM-6ca04416795eb61f3dc0",
+        "TH_SWIM-6d6fbed48c1d6989514e",
+        "TH_SWIM-890e1f00f21f19e5751e",
+        "TH_SWIM-894609b871e98a47bc0f"
+      ],
+      "caseIds": [
+        "TH_SWIM-6ca04416795eb61f3dc0-GS4-M000006"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "TH_SWIM-S7-P3",
+      "kind": "chapter_part",
+      "shop": "TH_SWIM",
+      "stage": "复购 / 长期合作",
+      "requestFile": "requests/TH_SWIM-S7-P3.json",
+      "requestHash": "93b7d71a92299065e9394d33b52283c2c49aacf3744fa20ca0859818de393336",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "TH_SWIM-8d5c6b882fb67e649e08",
+        "TH_SWIM-965118a93d00ba398747",
+        "TH_SWIM-97aa67f49c814235a5b6",
+        "TH_SWIM-a14f59de0b9085c60f97",
+        "TH_SWIM-a1fbae04cc3f4718d9b4",
+        "TH_SWIM-a29ec58b75a15c70a490",
+        "TH_SWIM-a57c55abcd27cff26c1e",
+        "TH_SWIM-a8cc7fe2ede58c0662c5",
+        "TH_SWIM-ab47b53494c11068a020",
+        "TH_SWIM-b0f87392fdeb11627b5c",
+        "TH_SWIM-c0f04ae6c35764c14be6",
+        "TH_SWIM-d11b53e21ac6eebe3dec",
+        "TH_SWIM-db2daf27e25465d3e524",
+        "TH_SWIM-de50b1c8d71a2ce7d04d",
+        "TH_SWIM-df88db5fcf99e56f73a4",
+        "TH_SWIM-e62cebc97a15a0116903"
+      ],
+      "caseIds": [],
+      "status": "queued"
+    },
+    {
+      "id": "TH_SWIM-S7-P4",
+      "kind": "chapter_part",
+      "shop": "TH_SWIM",
+      "stage": "复购 / 长期合作",
+      "requestFile": "requests/TH_SWIM-S7-P4.json",
+      "requestHash": "2ddba0d1d95f18a8c6f7549a5a1a5bb6027ce42e5c95cf011a9509f757929027",
+      "maxOutputTokens": 5120,
+      "timeoutMs": 153600,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "TH_SWIM-f88ccf83ce295c8df9cb",
+        "TH_SWIM-f9a7b9025b0eb6d81d50"
+      ],
+      "caseIds": [
+        "TH_SWIM-f9a7b9025b0eb6d81d50-GS4-M000077"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "TH_SWIM-S7-MERGE",
+      "kind": "merge",
+      "shop": "TH_SWIM",
+      "stage": "复购 / 长期合作",
+      "dependencies": [
+        "TH_SWIM-S7-P1",
+        "TH_SWIM-S7-P2",
+        "TH_SWIM-S7-P3",
+        "TH_SWIM-S7-P4"
+      ],
+      "maxOutputTokens": 8192,
+      "timeoutMs": 240000,
+      "status": "waiting_dependencies"
+    },
+    {
+      "id": "PH_SWIM-S1-P1",
+      "kind": "chapter_part",
+      "shop": "PH_SWIM",
+      "stage": "开场",
+      "requestFile": "requests/PH_SWIM-S1-P1.json",
+      "requestHash": "a273dbb169d67816339dc9845f97cb9e00c462694ae9b5a64c635dce6d45363e",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "PH_SWIM-3924f6f08afc13428a06",
+        "PH_SWIM-39c573307d1bf14e2d44",
+        "PH_SWIM-3b49ab7e991c061e0339",
+        "PH_SWIM-3fccaee4fd73f5e51e93",
+        "PH_SWIM-46f1af202a397eaf0ff7",
+        "PH_SWIM-499467addfe4f38b05d1",
+        "PH_SWIM-4b58a10085fe9e37b01b",
+        "PH_SWIM-4dbdb28cb2d52b790d42",
+        "PH_SWIM-510602062cdd8948518c",
+        "PH_SWIM-575124194ad191d98d06",
+        "PH_SWIM-57e8d97f7a98ab45ccec",
+        "PH_SWIM-5ad39a19c4ffea3dc698",
+        "PH_SWIM-5c31b2787132e4425911",
+        "PH_SWIM-5c66f9de871b34746bc0",
+        "PH_SWIM-5cc401ddb8ed09664bda",
+        "PH_SWIM-5e4b53669ff536e0d50c",
+        "PH_SWIM-61f31c98035765a91c8e",
+        "PH_SWIM-66e01d7d26f709d4d3f2",
+        "PH_SWIM-66e09bf023dc225baef7",
+        "PH_SWIM-670d046b96d37e8ac770",
+        "PH_SWIM-6d69dc8444a5c40ed9e5",
+        "PH_SWIM-6e1e2c56926dc7e550b2",
+        "PH_SWIM-6e9cd2a33bca1c4bc0fe",
+        "PH_SWIM-728438408085b88dc611",
+        "PH_SWIM-7ade52f57c6f27c9b4a8",
+        "PH_SWIM-7dbc94c288c11959cf12",
+        "PH_SWIM-7de896704eb5e19959cf",
+        "PH_SWIM-7f86797555e3037bb2da",
+        "PH_SWIM-7fe059254e45ba8102c8",
+        "PH_SWIM-83b799ddc27cb951c51d",
+        "PH_SWIM-843666c9c05f7dcdc949",
+        "PH_SWIM-8470a6f4fd19d7f4dc8e",
+        "PH_SWIM-84c7d6f66dadc70dcf68"
+      ],
+      "caseIds": [
+        "PH_SWIM-3fccaee4fd73f5e51e93-GS5-M000011",
+        "PH_SWIM-46f1af202a397eaf0ff7-GS5-M000047",
+        "PH_SWIM-46f1af202a397eaf0ff7-GS5-M000049",
+        "PH_SWIM-46f1af202a397eaf0ff7-GS5-M000064",
+        "PH_SWIM-46f1af202a397eaf0ff7-GS5-M000078",
+        "PH_SWIM-499467addfe4f38b05d1-GS5-M000062"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "PH_SWIM-S1-P2",
+      "kind": "chapter_part",
+      "shop": "PH_SWIM",
+      "stage": "开场",
+      "requestFile": "requests/PH_SWIM-S1-P2.json",
+      "requestHash": "79cf5753f3df5dcd76949c24843dd19431876f27718fb21fa07d111ee638b0b9",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "PH_SWIM-870054c428de9aa8feed",
+        "PH_SWIM-8836b7f1299ff04a774c",
+        "PH_SWIM-89e24f8a1197ac43460d",
+        "PH_SWIM-8cb1673dc1036a4f471e",
+        "PH_SWIM-8d4a24e501cdff9f9a12",
+        "PH_SWIM-8e5a49f15245adc222dd",
+        "PH_SWIM-8fae24f668592835f9d4",
+        "PH_SWIM-9cc577ff37699c61eefa",
+        "PH_SWIM-a0002d7ce7119904e0d2",
+        "PH_SWIM-a005cbf30496a67470c6",
+        "PH_SWIM-a21b2853a67dd03e2390",
+        "PH_SWIM-a6837c71480b065a52d1",
+        "PH_SWIM-abfd4c7418c84b1f7169",
+        "PH_SWIM-b0f1da23cce9a9498880",
+        "PH_SWIM-b5a6240a439f8deaca01",
+        "PH_SWIM-b6643ca309d8332ce71a",
+        "PH_SWIM-ba547505ca19c92d2413",
+        "PH_SWIM-bb51f94ae62f374cbae2",
+        "PH_SWIM-bb65183b0f7f1513de55",
+        "PH_SWIM-be7037ef653357e54264",
+        "PH_SWIM-bfee7148eb8ac4a99ed2",
+        "PH_SWIM-c0591ec5bcdf56c84fe3",
+        "PH_SWIM-c109c3bb8a05c36d7aab",
+        "PH_SWIM-c2c7f38ae6aacfd3cef0",
+        "PH_SWIM-c70f06ec9b152e146161",
+        "PH_SWIM-c7d54760435214783000",
+        "PH_SWIM-c82ca52eb17ff293de33",
+        "PH_SWIM-cf7001a54395dec92109",
+        "PH_SWIM-d39560979cffe7d16fce",
+        "PH_SWIM-d4e34e849db5c71705d0",
+        "PH_SWIM-d60ae16d1c54d2a15655",
+        "PH_SWIM-d837362d8ea2ee042293",
+        "PH_SWIM-d9334f0f542166690fbf",
+        "PH_SWIM-da1602efa56bd5c93ac2",
+        "PH_SWIM-dc29b83a5ffac8420553",
+        "PH_SWIM-dc48ecd7e73115be96bc",
+        "PH_SWIM-e54030d4703becc34037",
+        "PH_SWIM-e913399a32d23b822c10"
+      ],
+      "caseIds": [
+        "PH_SWIM-870054c428de9aa8feed-GS5-M000044",
+        "PH_SWIM-89e24f8a1197ac43460d-GS5-M000160",
+        "PH_SWIM-8cb1673dc1036a4f471e-GS5-M000056",
+        "PH_SWIM-8cb1673dc1036a4f471e-GS5-M000081",
+        "PH_SWIM-8e5a49f15245adc222dd-GS5-M000017",
+        "PH_SWIM-8e5a49f15245adc222dd-GS5-M000042"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "PH_SWIM-S1-P3",
+      "kind": "chapter_part",
+      "shop": "PH_SWIM",
+      "stage": "开场",
+      "requestFile": "requests/PH_SWIM-S1-P3.json",
+      "requestHash": "e99a5ef1432c94120d85150f6e85dad04cfd52b990bd89ac13d547269fbfdf7b",
+      "maxOutputTokens": 5120,
+      "timeoutMs": 153600,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "PH_SWIM-efd149ced64212fe5472",
+        "PH_SWIM-f2b38ab21d587f27cd9c",
+        "PH_SWIM-f45c469d2a0ce7650183",
+        "PH_SWIM-f9567fadd125f04f053a"
+      ],
+      "caseIds": [
+        "PH_SWIM-efd149ced64212fe5472-GS5-M000077",
+        "PH_SWIM-efd149ced64212fe5472-GS5-M000149",
+        "PH_SWIM-f2b38ab21d587f27cd9c-GS5-M000033",
+        "PH_SWIM-f45c469d2a0ce7650183-GS5-M000048",
+        "PH_SWIM-f45c469d2a0ce7650183-GS5-M000068",
+        "PH_SWIM-f9567fadd125f04f053a-GS5-M000026"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "PH_SWIM-S1-MERGE",
+      "kind": "merge",
+      "shop": "PH_SWIM",
+      "stage": "开场",
+      "dependencies": [
+        "PH_SWIM-S1-P1",
+        "PH_SWIM-S1-P2",
+        "PH_SWIM-S1-P3"
+      ],
+      "maxOutputTokens": 8192,
+      "timeoutMs": 240000,
+      "status": "waiting_dependencies"
+    },
+    {
+      "id": "PH_SWIM-S2-P1",
+      "kind": "chapter_part",
+      "shop": "PH_SWIM",
+      "stage": "介绍合作",
+      "requestFile": "requests/PH_SWIM-S2-P1.json",
+      "requestHash": "6137798661bfde5583f44d8ba15e31f2c507db29a5f4ca156043d102f098208f",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "PH_SWIM-3924f6f08afc13428a06",
+        "PH_SWIM-39c573307d1bf14e2d44",
+        "PH_SWIM-3b49ab7e991c061e0339",
+        "PH_SWIM-3fccaee4fd73f5e51e93",
+        "PH_SWIM-46f1af202a397eaf0ff7",
+        "PH_SWIM-499467addfe4f38b05d1",
+        "PH_SWIM-4b58a10085fe9e37b01b",
+        "PH_SWIM-4dbdb28cb2d52b790d42",
+        "PH_SWIM-510602062cdd8948518c",
+        "PH_SWIM-575124194ad191d98d06",
+        "PH_SWIM-57e8d97f7a98ab45ccec",
+        "PH_SWIM-5ad39a19c4ffea3dc698",
+        "PH_SWIM-5c31b2787132e4425911",
+        "PH_SWIM-5c66f9de871b34746bc0",
+        "PH_SWIM-5cc401ddb8ed09664bda",
+        "PH_SWIM-5e4b53669ff536e0d50c",
+        "PH_SWIM-61f31c98035765a91c8e",
+        "PH_SWIM-66e01d7d26f709d4d3f2",
+        "PH_SWIM-66e09bf023dc225baef7",
+        "PH_SWIM-670d046b96d37e8ac770",
+        "PH_SWIM-6d69dc8444a5c40ed9e5",
+        "PH_SWIM-6e1e2c56926dc7e550b2",
+        "PH_SWIM-6e9cd2a33bca1c4bc0fe",
+        "PH_SWIM-728438408085b88dc611",
+        "PH_SWIM-7ade52f57c6f27c9b4a8",
+        "PH_SWIM-7dbc94c288c11959cf12",
+        "PH_SWIM-7de896704eb5e19959cf",
+        "PH_SWIM-7f86797555e3037bb2da",
+        "PH_SWIM-7fe059254e45ba8102c8",
+        "PH_SWIM-83b799ddc27cb951c51d",
+        "PH_SWIM-843666c9c05f7dcdc949",
+        "PH_SWIM-8470a6f4fd19d7f4dc8e",
+        "PH_SWIM-84c7d6f66dadc70dcf68",
+        "PH_SWIM-870054c428de9aa8feed",
+        "PH_SWIM-8836b7f1299ff04a774c",
+        "PH_SWIM-89e24f8a1197ac43460d",
+        "PH_SWIM-8cb1673dc1036a4f471e"
+      ],
+      "caseIds": [
+        "PH_SWIM-3924f6f08afc13428a06-GS5-M000061",
+        "PH_SWIM-39c573307d1bf14e2d44-GS5-M000046",
+        "PH_SWIM-39c573307d1bf14e2d44-GS5-M000051",
+        "PH_SWIM-3b49ab7e991c061e0339-GS5-M000003",
+        "PH_SWIM-3fccaee4fd73f5e51e93-GS5-M000011",
+        "PH_SWIM-3fccaee4fd73f5e51e93-GS5-M000090"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "PH_SWIM-S2-P2",
+      "kind": "chapter_part",
+      "shop": "PH_SWIM",
+      "stage": "介绍合作",
+      "requestFile": "requests/PH_SWIM-S2-P2.json",
+      "requestHash": "84ef34abc6ee1effbea48aae792e6f0ddb29557ae0988925ca291296fcee6af0",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "PH_SWIM-8d4a24e501cdff9f9a12",
+        "PH_SWIM-8d4c023cc64c3e4561f0",
+        "PH_SWIM-8e5a49f15245adc222dd",
+        "PH_SWIM-8fae24f668592835f9d4",
+        "PH_SWIM-9cc577ff37699c61eefa",
+        "PH_SWIM-a0002d7ce7119904e0d2",
+        "PH_SWIM-a005cbf30496a67470c6",
+        "PH_SWIM-a21b2853a67dd03e2390",
+        "PH_SWIM-a6837c71480b065a52d1",
+        "PH_SWIM-abfd4c7418c84b1f7169",
+        "PH_SWIM-b0f1da23cce9a9498880",
+        "PH_SWIM-b5a6240a439f8deaca01",
+        "PH_SWIM-b6643ca309d8332ce71a",
+        "PH_SWIM-ba547505ca19c92d2413",
+        "PH_SWIM-bb51f94ae62f374cbae2",
+        "PH_SWIM-bb65183b0f7f1513de55",
+        "PH_SWIM-be7037ef653357e54264",
+        "PH_SWIM-bfee7148eb8ac4a99ed2",
+        "PH_SWIM-c0591ec5bcdf56c84fe3",
+        "PH_SWIM-c109c3bb8a05c36d7aab",
+        "PH_SWIM-c2c7f38ae6aacfd3cef0",
+        "PH_SWIM-c70f06ec9b152e146161",
+        "PH_SWIM-c7d54760435214783000",
+        "PH_SWIM-c82ca52eb17ff293de33",
+        "PH_SWIM-cf7001a54395dec92109",
+        "PH_SWIM-d39560979cffe7d16fce",
+        "PH_SWIM-d4e34e849db5c71705d0",
+        "PH_SWIM-d60ae16d1c54d2a15655",
+        "PH_SWIM-d837362d8ea2ee042293",
+        "PH_SWIM-d9334f0f542166690fbf",
+        "PH_SWIM-da1602efa56bd5c93ac2",
+        "PH_SWIM-dc29b83a5ffac8420553",
+        "PH_SWIM-dc48ecd7e73115be96bc",
+        "PH_SWIM-e54030d4703becc34037",
+        "PH_SWIM-e913399a32d23b822c10",
+        "PH_SWIM-efd149ced64212fe5472",
+        "PH_SWIM-f2b38ab21d587f27cd9c",
+        "PH_SWIM-f45c469d2a0ce7650183",
+        "PH_SWIM-f9567fadd125f04f053a"
+      ],
+      "caseIds": [
+        "PH_SWIM-8d4c023cc64c3e4561f0-GS5-M000002",
+        "PH_SWIM-8d4c023cc64c3e4561f0-GS5-M000026",
+        "PH_SWIM-8d4c023cc64c3e4561f0-GS5-M000047",
+        "PH_SWIM-8e5a49f15245adc222dd-GS5-M000017",
+        "PH_SWIM-8fae24f668592835f9d4-GS5-M000005",
+        "PH_SWIM-8fae24f668592835f9d4-GS5-M000014"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "PH_SWIM-S2-MERGE",
+      "kind": "merge",
+      "shop": "PH_SWIM",
+      "stage": "介绍合作",
+      "dependencies": [
+        "PH_SWIM-S2-P1",
+        "PH_SWIM-S2-P2"
+      ],
+      "maxOutputTokens": 8192,
+      "timeoutMs": 240000,
+      "status": "waiting_dependencies"
+    },
+    {
+      "id": "PH_SWIM-S3-P1",
+      "kind": "chapter_part",
+      "shop": "PH_SWIM",
+      "stage": "寄样",
+      "requestFile": "requests/PH_SWIM-S3-P1.json",
+      "requestHash": "8b2ec40120dbbc0d867372fcac6dc0347e92b4bc4e855a762c4c6dc323ae5829",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "PH_SWIM-3924f6f08afc13428a06",
+        "PH_SWIM-39c573307d1bf14e2d44",
+        "PH_SWIM-3b49ab7e991c061e0339",
+        "PH_SWIM-3fccaee4fd73f5e51e93",
+        "PH_SWIM-46f1af202a397eaf0ff7",
+        "PH_SWIM-499467addfe4f38b05d1",
+        "PH_SWIM-4b58a10085fe9e37b01b",
+        "PH_SWIM-4dbdb28cb2d52b790d42",
+        "PH_SWIM-510602062cdd8948518c",
+        "PH_SWIM-575124194ad191d98d06",
+        "PH_SWIM-57e8d97f7a98ab45ccec",
+        "PH_SWIM-5ad39a19c4ffea3dc698",
+        "PH_SWIM-5c31b2787132e4425911",
+        "PH_SWIM-5c66f9de871b34746bc0",
+        "PH_SWIM-5cc401ddb8ed09664bda",
+        "PH_SWIM-5e4b53669ff536e0d50c",
+        "PH_SWIM-61f31c98035765a91c8e",
+        "PH_SWIM-66e01d7d26f709d4d3f2",
+        "PH_SWIM-66e09bf023dc225baef7",
+        "PH_SWIM-670d046b96d37e8ac770",
+        "PH_SWIM-6d69dc8444a5c40ed9e5",
+        "PH_SWIM-6e1e2c56926dc7e550b2",
+        "PH_SWIM-6e9cd2a33bca1c4bc0fe",
+        "PH_SWIM-728438408085b88dc611",
+        "PH_SWIM-7ade52f57c6f27c9b4a8",
+        "PH_SWIM-7dbc94c288c11959cf12",
+        "PH_SWIM-7de896704eb5e19959cf",
+        "PH_SWIM-7f86797555e3037bb2da",
+        "PH_SWIM-7fe059254e45ba8102c8",
+        "PH_SWIM-83b799ddc27cb951c51d"
+      ],
+      "caseIds": [
+        "PH_SWIM-3924f6f08afc13428a06-GS5-M000038",
+        "PH_SWIM-3924f6f08afc13428a06-GS5-M000050",
+        "PH_SWIM-3924f6f08afc13428a06-GS5-M000077",
+        "PH_SWIM-3924f6f08afc13428a06-GS5-M000080",
+        "PH_SWIM-39c573307d1bf14e2d44-GS5-M000020",
+        "PH_SWIM-39c573307d1bf14e2d44-GS5-M000022"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "PH_SWIM-S3-P2",
+      "kind": "chapter_part",
+      "shop": "PH_SWIM",
+      "stage": "寄样",
+      "requestFile": "requests/PH_SWIM-S3-P2.json",
+      "requestHash": "b0c5181c5f95c4a9e999290f69a2849608cfc6fb95de74f24994ff9f8b3e73a9",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "PH_SWIM-843666c9c05f7dcdc949",
+        "PH_SWIM-8470a6f4fd19d7f4dc8e",
+        "PH_SWIM-84c7d6f66dadc70dcf68",
+        "PH_SWIM-870054c428de9aa8feed",
+        "PH_SWIM-8836b7f1299ff04a774c",
+        "PH_SWIM-89e24f8a1197ac43460d",
+        "PH_SWIM-8cb1673dc1036a4f471e",
+        "PH_SWIM-8d4a24e501cdff9f9a12",
+        "PH_SWIM-8d4c023cc64c3e4561f0",
+        "PH_SWIM-8e5a49f15245adc222dd",
+        "PH_SWIM-8fae24f668592835f9d4",
+        "PH_SWIM-9cc577ff37699c61eefa",
+        "PH_SWIM-a0002d7ce7119904e0d2",
+        "PH_SWIM-a005cbf30496a67470c6",
+        "PH_SWIM-a21b2853a67dd03e2390",
+        "PH_SWIM-a6837c71480b065a52d1",
+        "PH_SWIM-abfd4c7418c84b1f7169",
+        "PH_SWIM-b0f1da23cce9a9498880",
+        "PH_SWIM-b5a6240a439f8deaca01",
+        "PH_SWIM-b6643ca309d8332ce71a",
+        "PH_SWIM-ba547505ca19c92d2413",
+        "PH_SWIM-bb51f94ae62f374cbae2",
+        "PH_SWIM-bb65183b0f7f1513de55",
+        "PH_SWIM-be7037ef653357e54264",
+        "PH_SWIM-bfee7148eb8ac4a99ed2",
+        "PH_SWIM-c0591ec5bcdf56c84fe3",
+        "PH_SWIM-c109c3bb8a05c36d7aab",
+        "PH_SWIM-c2c7f38ae6aacfd3cef0",
+        "PH_SWIM-c70f06ec9b152e146161",
+        "PH_SWIM-c7d54760435214783000",
+        "PH_SWIM-c82ca52eb17ff293de33",
+        "PH_SWIM-cf7001a54395dec92109",
+        "PH_SWIM-d39560979cffe7d16fce",
+        "PH_SWIM-d4e34e849db5c71705d0",
+        "PH_SWIM-d60ae16d1c54d2a15655",
+        "PH_SWIM-d837362d8ea2ee042293",
+        "PH_SWIM-d9334f0f542166690fbf"
+      ],
+      "caseIds": [
+        "PH_SWIM-843666c9c05f7dcdc949-GS5-M000017",
+        "PH_SWIM-843666c9c05f7dcdc949-GS5-M000054",
+        "PH_SWIM-843666c9c05f7dcdc949-GS5-M000058",
+        "PH_SWIM-843666c9c05f7dcdc949-GS5-M000061",
+        "PH_SWIM-843666c9c05f7dcdc949-GS5-M000100",
+        "PH_SWIM-8470a6f4fd19d7f4dc8e-GS5-M000011"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "PH_SWIM-S3-P3",
+      "kind": "chapter_part",
+      "shop": "PH_SWIM",
+      "stage": "寄样",
+      "requestFile": "requests/PH_SWIM-S3-P3.json",
+      "requestHash": "a7c2a64863ade4fb7b60fc5360c0eafb0145d0f6b0fce3b9c20f3fbda524bd50",
+      "maxOutputTokens": 6144,
+      "timeoutMs": 184320,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "PH_SWIM-da1602efa56bd5c93ac2",
+        "PH_SWIM-dc29b83a5ffac8420553",
+        "PH_SWIM-dc48ecd7e73115be96bc",
+        "PH_SWIM-e54030d4703becc34037",
+        "PH_SWIM-e913399a32d23b822c10",
+        "PH_SWIM-efd149ced64212fe5472",
+        "PH_SWIM-f2b38ab21d587f27cd9c",
+        "PH_SWIM-f45c469d2a0ce7650183",
+        "PH_SWIM-f9567fadd125f04f053a"
+      ],
+      "caseIds": [
+        "PH_SWIM-da1602efa56bd5c93ac2-GS5-M000019",
+        "PH_SWIM-da1602efa56bd5c93ac2-GS5-M000022",
+        "PH_SWIM-da1602efa56bd5c93ac2-GS5-M000039",
+        "PH_SWIM-da1602efa56bd5c93ac2-GS5-M000047",
+        "PH_SWIM-da1602efa56bd5c93ac2-GS5-M000082",
+        "PH_SWIM-da1602efa56bd5c93ac2-GS5-M000084"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "PH_SWIM-S3-MERGE",
+      "kind": "merge",
+      "shop": "PH_SWIM",
+      "stage": "寄样",
+      "dependencies": [
+        "PH_SWIM-S3-P1",
+        "PH_SWIM-S3-P2",
+        "PH_SWIM-S3-P3"
+      ],
+      "maxOutputTokens": 8192,
+      "timeoutMs": 240000,
+      "status": "waiting_dependencies"
+    },
+    {
+      "id": "PH_SWIM-S4-P1",
+      "kind": "chapter_part",
+      "shop": "PH_SWIM",
+      "stage": "收集地址",
+      "requestFile": "requests/PH_SWIM-S4-P1.json",
+      "requestHash": "d5dee90ae3caea030fc9e729f760470bd5a0bbf314d70dcfdaca87f691df4abd",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "PH_SWIM-39c573307d1bf14e2d44",
+        "PH_SWIM-3fccaee4fd73f5e51e93",
+        "PH_SWIM-46f1af202a397eaf0ff7",
+        "PH_SWIM-499467addfe4f38b05d1",
+        "PH_SWIM-4b58a10085fe9e37b01b",
+        "PH_SWIM-4dbdb28cb2d52b790d42",
+        "PH_SWIM-510602062cdd8948518c",
+        "PH_SWIM-575124194ad191d98d06",
+        "PH_SWIM-57e8d97f7a98ab45ccec",
+        "PH_SWIM-5ad39a19c4ffea3dc698",
+        "PH_SWIM-5c31b2787132e4425911",
+        "PH_SWIM-5c66f9de871b34746bc0",
+        "PH_SWIM-5cc401ddb8ed09664bda",
+        "PH_SWIM-5e4b53669ff536e0d50c",
+        "PH_SWIM-61f31c98035765a91c8e",
+        "PH_SWIM-66e09bf023dc225baef7",
+        "PH_SWIM-670d046b96d37e8ac770",
+        "PH_SWIM-6d69dc8444a5c40ed9e5",
+        "PH_SWIM-6e1e2c56926dc7e550b2",
+        "PH_SWIM-6e9cd2a33bca1c4bc0fe",
+        "PH_SWIM-728438408085b88dc611",
+        "PH_SWIM-7ade52f57c6f27c9b4a8",
+        "PH_SWIM-7dbc94c288c11959cf12",
+        "PH_SWIM-7de896704eb5e19959cf",
+        "PH_SWIM-7f86797555e3037bb2da",
+        "PH_SWIM-7fe059254e45ba8102c8",
+        "PH_SWIM-83b799ddc27cb951c51d",
+        "PH_SWIM-843666c9c05f7dcdc949",
+        "PH_SWIM-84c7d6f66dadc70dcf68",
+        "PH_SWIM-870054c428de9aa8feed",
+        "PH_SWIM-8cb1673dc1036a4f471e",
+        "PH_SWIM-8d4a24e501cdff9f9a12",
+        "PH_SWIM-8d4c023cc64c3e4561f0",
+        "PH_SWIM-8e5a49f15245adc222dd",
+        "PH_SWIM-8fae24f668592835f9d4",
+        "PH_SWIM-9cc577ff37699c61eefa",
+        "PH_SWIM-a0002d7ce7119904e0d2",
+        "PH_SWIM-a005cbf30496a67470c6"
+      ],
+      "caseIds": [
+        "PH_SWIM-499467addfe4f38b05d1-GS5-M000227",
+        "PH_SWIM-4b58a10085fe9e37b01b-GS5-M000041",
+        "PH_SWIM-5e4b53669ff536e0d50c-GS5-M000045",
+        "PH_SWIM-a005cbf30496a67470c6-GS5-M000003"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "PH_SWIM-S4-P2",
+      "kind": "chapter_part",
+      "shop": "PH_SWIM",
+      "stage": "收集地址",
+      "requestFile": "requests/PH_SWIM-S4-P2.json",
+      "requestHash": "84b8e306c1db152d821e9e7948319f5e979e2765c4f6a0c7de9e93365a121a4a",
+      "maxOutputTokens": 7168,
+      "timeoutMs": 215040,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "PH_SWIM-a6837c71480b065a52d1",
+        "PH_SWIM-abfd4c7418c84b1f7169",
+        "PH_SWIM-b0f1da23cce9a9498880",
+        "PH_SWIM-b5a6240a439f8deaca01",
+        "PH_SWIM-b6643ca309d8332ce71a",
+        "PH_SWIM-ba547505ca19c92d2413",
+        "PH_SWIM-bb65183b0f7f1513de55",
+        "PH_SWIM-bfee7148eb8ac4a99ed2",
+        "PH_SWIM-c0591ec5bcdf56c84fe3",
+        "PH_SWIM-c109c3bb8a05c36d7aab",
+        "PH_SWIM-c2c7f38ae6aacfd3cef0",
+        "PH_SWIM-c70f06ec9b152e146161",
+        "PH_SWIM-c7d54760435214783000",
+        "PH_SWIM-c82ca52eb17ff293de33",
+        "PH_SWIM-cf7001a54395dec92109",
+        "PH_SWIM-d60ae16d1c54d2a15655",
+        "PH_SWIM-d837362d8ea2ee042293",
+        "PH_SWIM-da1602efa56bd5c93ac2",
+        "PH_SWIM-dc29b83a5ffac8420553",
+        "PH_SWIM-dc48ecd7e73115be96bc",
+        "PH_SWIM-e913399a32d23b822c10",
+        "PH_SWIM-efd149ced64212fe5472",
+        "PH_SWIM-f2b38ab21d587f27cd9c"
+      ],
+      "caseIds": [
+        "PH_SWIM-abfd4c7418c84b1f7169-GS5-M000180"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "PH_SWIM-S4-MERGE",
+      "kind": "merge",
+      "shop": "PH_SWIM",
+      "stage": "收集地址",
+      "dependencies": [
+        "PH_SWIM-S4-P1",
+        "PH_SWIM-S4-P2"
+      ],
+      "maxOutputTokens": 8192,
+      "timeoutMs": 240000,
+      "status": "waiting_dependencies"
+    },
+    {
+      "id": "PH_SWIM-S5-P1",
+      "kind": "chapter_part",
+      "shop": "PH_SWIM",
+      "stage": "发货跟进",
+      "requestFile": "requests/PH_SWIM-S5-P1.json",
+      "requestHash": "9961b63e5db402a4d449e0845a7f3a8ef1e75d0b02894d63999557323494a3e3",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "PH_SWIM-3924f6f08afc13428a06",
+        "PH_SWIM-39c573307d1bf14e2d44",
+        "PH_SWIM-3fccaee4fd73f5e51e93",
+        "PH_SWIM-499467addfe4f38b05d1",
+        "PH_SWIM-4b58a10085fe9e37b01b",
+        "PH_SWIM-4dbdb28cb2d52b790d42",
+        "PH_SWIM-575124194ad191d98d06",
+        "PH_SWIM-57e8d97f7a98ab45ccec",
+        "PH_SWIM-5c31b2787132e4425911",
+        "PH_SWIM-5c66f9de871b34746bc0",
+        "PH_SWIM-5cc401ddb8ed09664bda",
+        "PH_SWIM-66e01d7d26f709d4d3f2",
+        "PH_SWIM-66e09bf023dc225baef7",
+        "PH_SWIM-670d046b96d37e8ac770",
+        "PH_SWIM-6e1e2c56926dc7e550b2",
+        "PH_SWIM-6e9cd2a33bca1c4bc0fe",
+        "PH_SWIM-7ade52f57c6f27c9b4a8",
+        "PH_SWIM-7de896704eb5e19959cf",
+        "PH_SWIM-7f86797555e3037bb2da",
+        "PH_SWIM-83b799ddc27cb951c51d",
+        "PH_SWIM-8470a6f4fd19d7f4dc8e",
+        "PH_SWIM-84c7d6f66dadc70dcf68",
+        "PH_SWIM-89e24f8a1197ac43460d",
+        "PH_SWIM-8d4a24e501cdff9f9a12",
+        "PH_SWIM-8e5a49f15245adc222dd",
+        "PH_SWIM-8fae24f668592835f9d4",
+        "PH_SWIM-9cc577ff37699c61eefa",
+        "PH_SWIM-a005cbf30496a67470c6",
+        "PH_SWIM-a21b2853a67dd03e2390",
+        "PH_SWIM-a6837c71480b065a52d1",
+        "PH_SWIM-abfd4c7418c84b1f7169",
+        "PH_SWIM-b0f1da23cce9a9498880"
+      ],
+      "caseIds": [
+        "PH_SWIM-39c573307d1bf14e2d44-GS5-M000073",
+        "PH_SWIM-499467addfe4f38b05d1-GS5-M000073",
+        "PH_SWIM-499467addfe4f38b05d1-GS5-M000077",
+        "PH_SWIM-499467addfe4f38b05d1-GS5-M000099",
+        "PH_SWIM-4b58a10085fe9e37b01b-GS5-M000055",
+        "PH_SWIM-4b58a10085fe9e37b01b-GS5-M000118"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "PH_SWIM-S5-P2",
+      "kind": "chapter_part",
+      "shop": "PH_SWIM",
+      "stage": "发货跟进",
+      "requestFile": "requests/PH_SWIM-S5-P2.json",
+      "requestHash": "8c762dd4a60d3ad949ff360c3807494f77a7f818c46752843d3cc96eeebf6da7",
+      "maxOutputTokens": 7168,
+      "timeoutMs": 215040,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "PH_SWIM-b5a6240a439f8deaca01",
+        "PH_SWIM-b6643ca309d8332ce71a",
+        "PH_SWIM-ba547505ca19c92d2413",
+        "PH_SWIM-bb65183b0f7f1513de55",
+        "PH_SWIM-be7037ef653357e54264",
+        "PH_SWIM-bfee7148eb8ac4a99ed2",
+        "PH_SWIM-c0591ec5bcdf56c84fe3",
+        "PH_SWIM-c2c7f38ae6aacfd3cef0",
+        "PH_SWIM-c70f06ec9b152e146161",
+        "PH_SWIM-c7d54760435214783000",
+        "PH_SWIM-c82ca52eb17ff293de33",
+        "PH_SWIM-d4e34e849db5c71705d0",
+        "PH_SWIM-d60ae16d1c54d2a15655",
+        "PH_SWIM-d837362d8ea2ee042293",
+        "PH_SWIM-d9334f0f542166690fbf",
+        "PH_SWIM-da1602efa56bd5c93ac2",
+        "PH_SWIM-dc29b83a5ffac8420553",
+        "PH_SWIM-dc48ecd7e73115be96bc",
+        "PH_SWIM-e54030d4703becc34037",
+        "PH_SWIM-e913399a32d23b822c10",
+        "PH_SWIM-f2b38ab21d587f27cd9c",
+        "PH_SWIM-f9567fadd125f04f053a"
+      ],
+      "caseIds": [
+        "PH_SWIM-b5a6240a439f8deaca01-GS5-M000123",
+        "PH_SWIM-bb65183b0f7f1513de55-GS5-M000049",
+        "PH_SWIM-bb65183b0f7f1513de55-GS5-M000093",
+        "PH_SWIM-c2c7f38ae6aacfd3cef0-GS5-M000103",
+        "PH_SWIM-c7d54760435214783000-GS5-M000024",
+        "PH_SWIM-c82ca52eb17ff293de33-GS5-M000081"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "PH_SWIM-S5-MERGE",
+      "kind": "merge",
+      "shop": "PH_SWIM",
+      "stage": "发货跟进",
+      "dependencies": [
+        "PH_SWIM-S5-P1",
+        "PH_SWIM-S5-P2"
+      ],
+      "maxOutputTokens": 8192,
+      "timeoutMs": 240000,
+      "status": "waiting_dependencies"
+    },
+    {
+      "id": "PH_SWIM-S6-P1",
+      "kind": "chapter_part",
+      "shop": "PH_SWIM",
+      "stage": "催发视频",
+      "requestFile": "requests/PH_SWIM-S6-P1.json",
+      "requestHash": "c67e6e1cf051a1a1c9cda963b19947dea0e85b39ceaf8dfaf5dabb96c6cf375a",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "PH_SWIM-3924f6f08afc13428a06",
+        "PH_SWIM-39c573307d1bf14e2d44",
+        "PH_SWIM-3b49ab7e991c061e0339",
+        "PH_SWIM-3fccaee4fd73f5e51e93",
+        "PH_SWIM-46f1af202a397eaf0ff7",
+        "PH_SWIM-499467addfe4f38b05d1",
+        "PH_SWIM-4b58a10085fe9e37b01b",
+        "PH_SWIM-4dbdb28cb2d52b790d42",
+        "PH_SWIM-510602062cdd8948518c",
+        "PH_SWIM-575124194ad191d98d06",
+        "PH_SWIM-57e8d97f7a98ab45ccec",
+        "PH_SWIM-5ad39a19c4ffea3dc698",
+        "PH_SWIM-5c31b2787132e4425911",
+        "PH_SWIM-5c66f9de871b34746bc0",
+        "PH_SWIM-5cc401ddb8ed09664bda",
+        "PH_SWIM-5e4b53669ff536e0d50c",
+        "PH_SWIM-61f31c98035765a91c8e",
+        "PH_SWIM-66e01d7d26f709d4d3f2",
+        "PH_SWIM-66e09bf023dc225baef7",
+        "PH_SWIM-670d046b96d37e8ac770",
+        "PH_SWIM-6d69dc8444a5c40ed9e5",
+        "PH_SWIM-6e1e2c56926dc7e550b2",
+        "PH_SWIM-6e9cd2a33bca1c4bc0fe",
+        "PH_SWIM-728438408085b88dc611",
+        "PH_SWIM-7ade52f57c6f27c9b4a8",
+        "PH_SWIM-7dbc94c288c11959cf12",
+        "PH_SWIM-7de896704eb5e19959cf",
+        "PH_SWIM-7f86797555e3037bb2da",
+        "PH_SWIM-7fe059254e45ba8102c8",
+        "PH_SWIM-83b799ddc27cb951c51d",
+        "PH_SWIM-843666c9c05f7dcdc949",
+        "PH_SWIM-8470a6f4fd19d7f4dc8e",
+        "PH_SWIM-84c7d6f66dadc70dcf68",
+        "PH_SWIM-870054c428de9aa8feed",
+        "PH_SWIM-89e24f8a1197ac43460d"
+      ],
+      "caseIds": [
+        "PH_SWIM-3924f6f08afc13428a06-GS5-M000048",
+        "PH_SWIM-39c573307d1bf14e2d44-GS5-M000020",
+        "PH_SWIM-39c573307d1bf14e2d44-GS5-M000022",
+        "PH_SWIM-39c573307d1bf14e2d44-GS5-M000025",
+        "PH_SWIM-39c573307d1bf14e2d44-GS5-M000033",
+        "PH_SWIM-39c573307d1bf14e2d44-GS5-M000046"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "PH_SWIM-S6-P2",
+      "kind": "chapter_part",
+      "shop": "PH_SWIM",
+      "stage": "催发视频",
+      "requestFile": "requests/PH_SWIM-S6-P2.json",
+      "requestHash": "545ccdd7fff710a4a99e2ade0af52338da93f081475e9103d0c11f4dc5f14495",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "PH_SWIM-8cb1673dc1036a4f471e",
+        "PH_SWIM-8d4a24e501cdff9f9a12",
+        "PH_SWIM-8d4c023cc64c3e4561f0",
+        "PH_SWIM-8e5a49f15245adc222dd",
+        "PH_SWIM-8fae24f668592835f9d4",
+        "PH_SWIM-9cc577ff37699c61eefa",
+        "PH_SWIM-a0002d7ce7119904e0d2",
+        "PH_SWIM-a005cbf30496a67470c6",
+        "PH_SWIM-a6837c71480b065a52d1",
+        "PH_SWIM-abfd4c7418c84b1f7169",
+        "PH_SWIM-b0f1da23cce9a9498880",
+        "PH_SWIM-b5a6240a439f8deaca01",
+        "PH_SWIM-b6643ca309d8332ce71a",
+        "PH_SWIM-ba547505ca19c92d2413",
+        "PH_SWIM-bb51f94ae62f374cbae2",
+        "PH_SWIM-bb65183b0f7f1513de55",
+        "PH_SWIM-be7037ef653357e54264",
+        "PH_SWIM-bfee7148eb8ac4a99ed2",
+        "PH_SWIM-c0591ec5bcdf56c84fe3",
+        "PH_SWIM-c109c3bb8a05c36d7aab",
+        "PH_SWIM-c2c7f38ae6aacfd3cef0",
+        "PH_SWIM-c70f06ec9b152e146161",
+        "PH_SWIM-c7d54760435214783000",
+        "PH_SWIM-c82ca52eb17ff293de33",
+        "PH_SWIM-cf7001a54395dec92109",
+        "PH_SWIM-d4e34e849db5c71705d0",
+        "PH_SWIM-d60ae16d1c54d2a15655",
+        "PH_SWIM-d837362d8ea2ee042293",
+        "PH_SWIM-d9334f0f542166690fbf",
+        "PH_SWIM-da1602efa56bd5c93ac2",
+        "PH_SWIM-dc29b83a5ffac8420553",
+        "PH_SWIM-dc48ecd7e73115be96bc",
+        "PH_SWIM-e54030d4703becc34037",
+        "PH_SWIM-e913399a32d23b822c10",
+        "PH_SWIM-efd149ced64212fe5472",
+        "PH_SWIM-f2b38ab21d587f27cd9c",
+        "PH_SWIM-f45c469d2a0ce7650183"
+      ],
+      "caseIds": [
+        "PH_SWIM-8cb1673dc1036a4f471e-GS5-M000018",
+        "PH_SWIM-8cb1673dc1036a4f471e-GS5-M000085",
+        "PH_SWIM-8cb1673dc1036a4f471e-GS5-M000087",
+        "PH_SWIM-8cb1673dc1036a4f471e-GS5-M000112",
+        "PH_SWIM-8cb1673dc1036a4f471e-GS5-M000128",
+        "PH_SWIM-8cb1673dc1036a4f471e-GS5-M000131"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "PH_SWIM-S6-P3",
+      "kind": "chapter_part",
+      "shop": "PH_SWIM",
+      "stage": "催发视频",
+      "requestFile": "requests/PH_SWIM-S6-P3.json",
+      "requestHash": "cfa445f8be919381aaa7944d3a8edc8f862d5cfc27bec45de8068b51f16d5791",
+      "maxOutputTokens": 4096,
+      "timeoutMs": 122880,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "PH_SWIM-f9567fadd125f04f053a"
+      ],
+      "caseIds": [],
+      "status": "queued"
+    },
+    {
+      "id": "PH_SWIM-S6-MERGE",
+      "kind": "merge",
+      "shop": "PH_SWIM",
+      "stage": "催发视频",
+      "dependencies": [
+        "PH_SWIM-S6-P1",
+        "PH_SWIM-S6-P2",
+        "PH_SWIM-S6-P3"
+      ],
+      "maxOutputTokens": 8192,
+      "timeoutMs": 240000,
+      "status": "waiting_dependencies"
+    },
+    {
+      "id": "PH_SWIM-S7-P1",
+      "kind": "chapter_part",
+      "shop": "PH_SWIM",
+      "stage": "复购 / 长期合作",
+      "requestFile": "requests/PH_SWIM-S7-P1.json",
+      "requestHash": "2071334ba12928476b0ace074b0cab087ae2d11aec612d5a7be6f17e5257dfe2",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "PH_SWIM-3924f6f08afc13428a06",
+        "PH_SWIM-39c573307d1bf14e2d44",
+        "PH_SWIM-3fccaee4fd73f5e51e93",
+        "PH_SWIM-46f1af202a397eaf0ff7",
+        "PH_SWIM-499467addfe4f38b05d1",
+        "PH_SWIM-4b58a10085fe9e37b01b",
+        "PH_SWIM-4dbdb28cb2d52b790d42",
+        "PH_SWIM-510602062cdd8948518c",
+        "PH_SWIM-575124194ad191d98d06",
+        "PH_SWIM-57e8d97f7a98ab45ccec",
+        "PH_SWIM-5ad39a19c4ffea3dc698",
+        "PH_SWIM-5c31b2787132e4425911",
+        "PH_SWIM-5c66f9de871b34746bc0",
+        "PH_SWIM-5cc401ddb8ed09664bda",
+        "PH_SWIM-5e4b53669ff536e0d50c",
+        "PH_SWIM-61f31c98035765a91c8e",
+        "PH_SWIM-66e01d7d26f709d4d3f2",
+        "PH_SWIM-66e09bf023dc225baef7",
+        "PH_SWIM-670d046b96d37e8ac770",
+        "PH_SWIM-6d69dc8444a5c40ed9e5",
+        "PH_SWIM-6e9cd2a33bca1c4bc0fe",
+        "PH_SWIM-728438408085b88dc611",
+        "PH_SWIM-7ade52f57c6f27c9b4a8",
+        "PH_SWIM-7dbc94c288c11959cf12",
+        "PH_SWIM-7de896704eb5e19959cf",
+        "PH_SWIM-7f86797555e3037bb2da",
+        "PH_SWIM-7fe059254e45ba8102c8",
+        "PH_SWIM-83b799ddc27cb951c51d",
+        "PH_SWIM-843666c9c05f7dcdc949",
+        "PH_SWIM-84c7d6f66dadc70dcf68",
+        "PH_SWIM-870054c428de9aa8feed",
+        "PH_SWIM-89e24f8a1197ac43460d",
+        "PH_SWIM-8cb1673dc1036a4f471e",
+        "PH_SWIM-8d4a24e501cdff9f9a12",
+        "PH_SWIM-8d4c023cc64c3e4561f0",
+        "PH_SWIM-8e5a49f15245adc222dd",
+        "PH_SWIM-8fae24f668592835f9d4",
+        "PH_SWIM-9cc577ff37699c61eefa"
+      ],
+      "caseIds": [
+        "PH_SWIM-39c573307d1bf14e2d44-GS5-M000051",
+        "PH_SWIM-39c573307d1bf14e2d44-GS5-M000086",
+        "PH_SWIM-3fccaee4fd73f5e51e93-GS5-M000090",
+        "PH_SWIM-46f1af202a397eaf0ff7-GS5-M000085",
+        "PH_SWIM-499467addfe4f38b05d1-GS5-M000010",
+        "PH_SWIM-4b58a10085fe9e37b01b-GS5-M000031"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "PH_SWIM-S7-P2",
+      "kind": "chapter_part",
+      "shop": "PH_SWIM",
+      "stage": "复购 / 长期合作",
+      "requestFile": "requests/PH_SWIM-S7-P2.json",
+      "requestHash": "7a865aefe9999c90a360f7798bf786c2e32f3dd9a09cf08cfba8bc368c018fbb",
+      "maxOutputTokens": 8192,
+      "timeoutMs": 245760,
+      "dependencies": [
+        "FIRST-PH-SAMPLE"
+      ],
+      "conversationIds": [
+        "PH_SWIM-a0002d7ce7119904e0d2",
+        "PH_SWIM-a005cbf30496a67470c6",
+        "PH_SWIM-a6837c71480b065a52d1",
+        "PH_SWIM-abfd4c7418c84b1f7169",
+        "PH_SWIM-b0f1da23cce9a9498880",
+        "PH_SWIM-b5a6240a439f8deaca01",
+        "PH_SWIM-b6643ca309d8332ce71a",
+        "PH_SWIM-ba547505ca19c92d2413",
+        "PH_SWIM-bb65183b0f7f1513de55",
+        "PH_SWIM-be7037ef653357e54264",
+        "PH_SWIM-bfee7148eb8ac4a99ed2",
+        "PH_SWIM-c0591ec5bcdf56c84fe3",
+        "PH_SWIM-c109c3bb8a05c36d7aab",
+        "PH_SWIM-c2c7f38ae6aacfd3cef0",
+        "PH_SWIM-c70f06ec9b152e146161",
+        "PH_SWIM-c7d54760435214783000",
+        "PH_SWIM-c82ca52eb17ff293de33",
+        "PH_SWIM-cf7001a54395dec92109",
+        "PH_SWIM-d4e34e849db5c71705d0",
+        "PH_SWIM-d60ae16d1c54d2a15655",
+        "PH_SWIM-d837362d8ea2ee042293",
+        "PH_SWIM-d9334f0f542166690fbf",
+        "PH_SWIM-da1602efa56bd5c93ac2",
+        "PH_SWIM-dc29b83a5ffac8420553",
+        "PH_SWIM-dc48ecd7e73115be96bc",
+        "PH_SWIM-e54030d4703becc34037",
+        "PH_SWIM-e913399a32d23b822c10",
+        "PH_SWIM-efd149ced64212fe5472",
+        "PH_SWIM-f2b38ab21d587f27cd9c",
+        "PH_SWIM-f45c469d2a0ce7650183",
+        "PH_SWIM-f9567fadd125f04f053a"
+      ],
+      "caseIds": [
+        "PH_SWIM-a005cbf30496a67470c6-GS5-M000008",
+        "PH_SWIM-a6837c71480b065a52d1-GS5-M000124",
+        "PH_SWIM-a6837c71480b065a52d1-GS5-M000145",
+        "PH_SWIM-a6837c71480b065a52d1-GS5-M000156",
+        "PH_SWIM-a6837c71480b065a52d1-GS5-M000159",
+        "PH_SWIM-abfd4c7418c84b1f7169-GS5-M000008"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "PH_SWIM-S7-MERGE",
+      "kind": "merge",
+      "shop": "PH_SWIM",
+      "stage": "复购 / 长期合作",
+      "dependencies": [
+        "PH_SWIM-S7-P1",
+        "PH_SWIM-S7-P2"
+      ],
+      "maxOutputTokens": 8192,
+      "timeoutMs": 240000,
+      "status": "waiting_dependencies"
+    },
+    {
+      "id": "COMMON-S1",
+      "kind": "common",
+      "shop": "COMMON",
+      "stage": "开场",
+      "dependencies": [
+        "PH-S1-MERGE",
+        "MY-S1-MERGE",
+        "VN-S1-MERGE",
+        "TH_SWIM-S1-MERGE",
+        "PH_SWIM-S1-MERGE"
+      ],
+      "maxOutputTokens": 8192,
+      "timeoutMs": 240000,
+      "status": "waiting_dependencies"
+    },
+    {
+      "id": "COMMON-S2",
+      "kind": "common",
+      "shop": "COMMON",
+      "stage": "介绍合作",
+      "dependencies": [
+        "PH-S2-MERGE",
+        "MY-S2-MERGE",
+        "VN-S2-MERGE",
+        "TH_SWIM-S2-MERGE",
+        "PH_SWIM-S2-MERGE"
+      ],
+      "maxOutputTokens": 8192,
+      "timeoutMs": 240000,
+      "status": "waiting_dependencies"
+    },
+    {
+      "id": "COMMON-S3",
+      "kind": "common",
+      "shop": "COMMON",
+      "stage": "寄样",
+      "dependencies": [
+        "PH-S3-MERGE",
+        "MY-S3-MERGE",
+        "VN-S3-MERGE",
+        "TH_SWIM-S3-MERGE",
+        "PH_SWIM-S3-MERGE"
+      ],
+      "maxOutputTokens": 8192,
+      "timeoutMs": 240000,
+      "status": "waiting_dependencies"
+    },
+    {
+      "id": "COMMON-S4",
+      "kind": "common",
+      "shop": "COMMON",
+      "stage": "收集地址",
+      "dependencies": [
+        "PH-S4-MERGE",
+        "MY-S4-MERGE",
+        "VN-S4-P1",
+        "TH_SWIM-S4-P1",
+        "PH_SWIM-S4-MERGE"
+      ],
+      "maxOutputTokens": 8192,
+      "timeoutMs": 240000,
+      "status": "waiting_dependencies"
+    },
+    {
+      "id": "COMMON-S5",
+      "kind": "common",
+      "shop": "COMMON",
+      "stage": "发货跟进",
+      "dependencies": [
+        "PH-S5-MERGE",
+        "MY-S5-MERGE",
+        "VN-S5-MERGE",
+        "TH_SWIM-S5-MERGE",
+        "PH_SWIM-S5-MERGE"
+      ],
+      "maxOutputTokens": 8192,
+      "timeoutMs": 240000,
+      "status": "waiting_dependencies"
+    },
+    {
+      "id": "COMMON-S6",
+      "kind": "common",
+      "shop": "COMMON",
+      "stage": "催发视频",
+      "dependencies": [
+        "PH-S6-MERGE",
+        "MY-S6-MERGE",
+        "VN-S6-MERGE",
+        "TH_SWIM-S6-MERGE",
+        "PH_SWIM-S6-MERGE"
+      ],
+      "maxOutputTokens": 8192,
+      "timeoutMs": 240000,
+      "status": "waiting_dependencies"
+    },
+    {
+      "id": "COMMON-S7",
+      "kind": "common",
+      "shop": "COMMON",
+      "stage": "复购 / 长期合作",
+      "dependencies": [
+        "PH-S7-MERGE",
+        "MY-S7-MERGE",
+        "VN-S7-MERGE",
+        "TH_SWIM-S7-MERGE",
+        "PH_SWIM-S7-MERGE"
+      ],
+      "maxOutputTokens": 8192,
+      "timeoutMs": 240000,
+      "status": "waiting_dependencies"
+    }
+  ],
+  "chapters": [
+    {
+      "shop": "TH",
+      "stage": "开场",
+      "status": "pending_evidence",
+      "reason": "旧TH回测保持隔离，缺独立总结来源",
+      "taskIds": []
+    },
+    {
+      "shop": "TH",
+      "stage": "介绍合作",
+      "status": "pending_evidence",
+      "reason": "旧TH回测保持隔离，缺独立总结来源",
+      "taskIds": []
+    },
+    {
+      "shop": "TH",
+      "stage": "寄样",
+      "status": "pending_evidence",
+      "reason": "旧TH回测保持隔离，缺独立总结来源",
+      "taskIds": []
+    },
+    {
+      "shop": "TH",
+      "stage": "收集地址",
+      "status": "pending_evidence",
+      "reason": "旧TH回测保持隔离，缺独立总结来源",
+      "taskIds": []
+    },
+    {
+      "shop": "TH",
+      "stage": "发货跟进",
+      "status": "pending_evidence",
+      "reason": "旧TH回测保持隔离，缺独立总结来源",
+      "taskIds": []
+    },
+    {
+      "shop": "TH",
+      "stage": "催发视频",
+      "status": "pending_evidence",
+      "reason": "旧TH回测保持隔离，缺独立总结来源",
+      "taskIds": []
+    },
+    {
+      "shop": "TH",
+      "stage": "复购 / 长期合作",
+      "status": "pending_evidence",
+      "reason": "旧TH回测保持隔离，缺独立总结来源",
+      "taskIds": []
+    },
+    {
+      "shop": "PH",
+      "stage": "开场",
+      "status": "queued",
+      "taskIds": [
+        "PH-S1-P1",
+        "PH-S1-P2",
+        "PH-S1-P3"
+      ],
+      "finalTaskId": "PH-S1-MERGE",
+      "mergeRequired": true
+    },
+    {
+      "shop": "PH",
+      "stage": "介绍合作",
+      "status": "queued",
+      "taskIds": [
+        "PH-S2-P1",
+        "PH-S2-P2",
+        "PH-S2-P3"
+      ],
+      "finalTaskId": "PH-S2-MERGE",
+      "mergeRequired": true
+    },
+    {
+      "shop": "PH",
+      "stage": "寄样",
+      "status": "queued",
+      "taskIds": [
+        "PH-S3-P1",
+        "PH-S3-P2",
+        "PH-S3-P3",
+        "PH-S3-P4"
+      ],
+      "finalTaskId": "PH-S3-MERGE",
+      "mergeRequired": true
+    },
+    {
+      "shop": "PH",
+      "stage": "收集地址",
+      "status": "queued",
+      "taskIds": [
+        "PH-S4-P1",
+        "PH-S4-P2",
+        "PH-S4-P3"
+      ],
+      "finalTaskId": "PH-S4-MERGE",
+      "mergeRequired": true
+    },
+    {
+      "shop": "PH",
+      "stage": "发货跟进",
+      "status": "queued",
+      "taskIds": [
+        "PH-S5-P1",
+        "PH-S5-P2",
+        "PH-S5-P3"
+      ],
+      "finalTaskId": "PH-S5-MERGE",
+      "mergeRequired": true
+    },
+    {
+      "shop": "PH",
+      "stage": "催发视频",
+      "status": "queued",
+      "taskIds": [
+        "PH-S6-P1",
+        "PH-S6-P2",
+        "PH-S6-P3"
+      ],
+      "finalTaskId": "PH-S6-MERGE",
+      "mergeRequired": true
+    },
+    {
+      "shop": "PH",
+      "stage": "复购 / 长期合作",
+      "status": "queued",
+      "taskIds": [
+        "PH-S7-P1",
+        "PH-S7-P2",
+        "PH-S7-P3"
+      ],
+      "finalTaskId": "PH-S7-MERGE",
+      "mergeRequired": true
+    },
+    {
+      "shop": "MY",
+      "stage": "开场",
+      "status": "queued",
+      "taskIds": [
+        "MY-S1-P1",
+        "MY-S1-P2",
+        "MY-S1-P3",
+        "MY-S1-P4"
+      ],
+      "finalTaskId": "MY-S1-MERGE",
+      "mergeRequired": true
+    },
+    {
+      "shop": "MY",
+      "stage": "介绍合作",
+      "status": "queued",
+      "taskIds": [
+        "MY-S2-P1",
+        "MY-S2-P2",
+        "MY-S2-P3",
+        "MY-S2-P4"
+      ],
+      "finalTaskId": "MY-S2-MERGE",
+      "mergeRequired": true
+    },
+    {
+      "shop": "MY",
+      "stage": "寄样",
+      "status": "queued",
+      "taskIds": [
+        "MY-S3-P1",
+        "MY-S3-P2",
+        "MY-S3-P3",
+        "MY-S3-P4",
+        "MY-S3-P5"
+      ],
+      "finalTaskId": "MY-S3-MERGE",
+      "mergeRequired": true
+    },
+    {
+      "shop": "MY",
+      "stage": "收集地址",
+      "status": "queued",
+      "taskIds": [
+        "MY-S4-P1",
+        "MY-S4-P2"
+      ],
+      "finalTaskId": "MY-S4-MERGE",
+      "mergeRequired": true
+    },
+    {
+      "shop": "MY",
+      "stage": "发货跟进",
+      "status": "queued",
+      "taskIds": [
+        "MY-S5-P1",
+        "MY-S5-P2"
+      ],
+      "finalTaskId": "MY-S5-MERGE",
+      "mergeRequired": true
+    },
+    {
+      "shop": "MY",
+      "stage": "催发视频",
+      "status": "queued",
+      "taskIds": [
+        "MY-S6-P1",
+        "MY-S6-P2",
+        "MY-S6-P3",
+        "MY-S6-P4",
+        "MY-S6-P5"
+      ],
+      "finalTaskId": "MY-S6-MERGE",
+      "mergeRequired": true
+    },
+    {
+      "shop": "MY",
+      "stage": "复购 / 长期合作",
+      "status": "queued",
+      "taskIds": [
+        "MY-S7-P1",
+        "MY-S7-P2",
+        "MY-S7-P3",
+        "MY-S7-P4"
+      ],
+      "finalTaskId": "MY-S7-MERGE",
+      "mergeRequired": true
+    },
+    {
+      "shop": "VN",
+      "stage": "开场",
+      "status": "queued",
+      "taskIds": [
+        "VN-S1-P1",
+        "VN-S1-P2",
+        "VN-S1-P3",
+        "VN-S1-P4"
+      ],
+      "finalTaskId": "VN-S1-MERGE",
+      "mergeRequired": true
+    },
+    {
+      "shop": "VN",
+      "stage": "介绍合作",
+      "status": "queued",
+      "taskIds": [
+        "VN-S2-P1",
+        "VN-S2-P2",
+        "VN-S2-P3",
+        "VN-S2-P4"
+      ],
+      "finalTaskId": "VN-S2-MERGE",
+      "mergeRequired": true
+    },
+    {
+      "shop": "VN",
+      "stage": "寄样",
+      "status": "queued",
+      "taskIds": [
+        "VN-S3-P1",
+        "VN-S3-P2",
+        "VN-S3-P3",
+        "VN-S3-P4"
+      ],
+      "finalTaskId": "VN-S3-MERGE",
+      "mergeRequired": true
+    },
+    {
+      "shop": "VN",
+      "stage": "收集地址",
+      "status": "queued",
+      "taskIds": [
+        "VN-S4-P1"
+      ],
+      "finalTaskId": "VN-S4-P1",
+      "mergeRequired": false
+    },
+    {
+      "shop": "VN",
+      "stage": "发货跟进",
+      "status": "queued",
+      "taskIds": [
+        "VN-S5-P1",
+        "VN-S5-P2",
+        "VN-S5-P3"
+      ],
+      "finalTaskId": "VN-S5-MERGE",
+      "mergeRequired": true
+    },
+    {
+      "shop": "VN",
+      "stage": "催发视频",
+      "status": "queued",
+      "taskIds": [
+        "VN-S6-P1",
+        "VN-S6-P2",
+        "VN-S6-P3",
+        "VN-S6-P4"
+      ],
+      "finalTaskId": "VN-S6-MERGE",
+      "mergeRequired": true
+    },
+    {
+      "shop": "VN",
+      "stage": "复购 / 长期合作",
+      "status": "queued",
+      "taskIds": [
+        "VN-S7-P1",
+        "VN-S7-P2"
+      ],
+      "finalTaskId": "VN-S7-MERGE",
+      "mergeRequired": true
+    },
+    {
+      "shop": "TH_SWIM",
+      "stage": "开场",
+      "status": "queued",
+      "taskIds": [
+        "TH_SWIM-S1-P1",
+        "TH_SWIM-S1-P2",
+        "TH_SWIM-S1-P3",
+        "TH_SWIM-S1-P4",
+        "TH_SWIM-S1-P5"
+      ],
+      "finalTaskId": "TH_SWIM-S1-MERGE",
+      "mergeRequired": true
+    },
+    {
+      "shop": "TH_SWIM",
+      "stage": "介绍合作",
+      "status": "queued",
+      "taskIds": [
+        "TH_SWIM-S2-P1",
+        "TH_SWIM-S2-P2",
+        "TH_SWIM-S2-P3",
+        "TH_SWIM-S2-P4",
+        "TH_SWIM-S2-P5"
+      ],
+      "finalTaskId": "TH_SWIM-S2-MERGE",
+      "mergeRequired": true
+    },
+    {
+      "shop": "TH_SWIM",
+      "stage": "寄样",
+      "status": "queued",
+      "taskIds": [
+        "TH_SWIM-S3-P1",
+        "TH_SWIM-S3-P2",
+        "TH_SWIM-S3-P3",
+        "TH_SWIM-S3-P4",
+        "TH_SWIM-S3-P5",
+        "TH_SWIM-S3-P6"
+      ],
+      "finalTaskId": "TH_SWIM-S3-MERGE",
+      "mergeRequired": true
+    },
+    {
+      "shop": "TH_SWIM",
+      "stage": "收集地址",
+      "status": "queued",
+      "taskIds": [
+        "TH_SWIM-S4-P1"
+      ],
+      "finalTaskId": "TH_SWIM-S4-P1",
+      "mergeRequired": false
+    },
+    {
+      "shop": "TH_SWIM",
+      "stage": "发货跟进",
+      "status": "queued",
+      "taskIds": [
+        "TH_SWIM-S5-P1",
+        "TH_SWIM-S5-P2",
+        "TH_SWIM-S5-P3",
+        "TH_SWIM-S5-P4"
+      ],
+      "finalTaskId": "TH_SWIM-S5-MERGE",
+      "mergeRequired": true
+    },
+    {
+      "shop": "TH_SWIM",
+      "stage": "催发视频",
+      "status": "queued",
+      "taskIds": [
+        "TH_SWIM-S6-P1",
+        "TH_SWIM-S6-P2",
+        "TH_SWIM-S6-P3",
+        "TH_SWIM-S6-P4",
+        "TH_SWIM-S6-P5"
+      ],
+      "finalTaskId": "TH_SWIM-S6-MERGE",
+      "mergeRequired": true
+    },
+    {
+      "shop": "TH_SWIM",
+      "stage": "复购 / 长期合作",
+      "status": "queued",
+      "taskIds": [
+        "TH_SWIM-S7-P1",
+        "TH_SWIM-S7-P2",
+        "TH_SWIM-S7-P3",
+        "TH_SWIM-S7-P4"
+      ],
+      "finalTaskId": "TH_SWIM-S7-MERGE",
+      "mergeRequired": true
+    },
+    {
+      "shop": "PH_SWIM",
+      "stage": "开场",
+      "status": "queued",
+      "taskIds": [
+        "PH_SWIM-S1-P1",
+        "PH_SWIM-S1-P2",
+        "PH_SWIM-S1-P3"
+      ],
+      "finalTaskId": "PH_SWIM-S1-MERGE",
+      "mergeRequired": true
+    },
+    {
+      "shop": "PH_SWIM",
+      "stage": "介绍合作",
+      "status": "queued",
+      "taskIds": [
+        "PH_SWIM-S2-P1",
+        "PH_SWIM-S2-P2"
+      ],
+      "finalTaskId": "PH_SWIM-S2-MERGE",
+      "mergeRequired": true
+    },
+    {
+      "shop": "PH_SWIM",
+      "stage": "寄样",
+      "status": "queued",
+      "taskIds": [
+        "PH_SWIM-S3-P1",
+        "PH_SWIM-S3-P2",
+        "PH_SWIM-S3-P3"
+      ],
+      "finalTaskId": "PH_SWIM-S3-MERGE",
+      "mergeRequired": true
+    },
+    {
+      "shop": "PH_SWIM",
+      "stage": "收集地址",
+      "status": "queued",
+      "taskIds": [
+        "PH_SWIM-S4-P1",
+        "PH_SWIM-S4-P2"
+      ],
+      "finalTaskId": "PH_SWIM-S4-MERGE",
+      "mergeRequired": true
+    },
+    {
+      "shop": "PH_SWIM",
+      "stage": "发货跟进",
+      "status": "queued",
+      "taskIds": [
+        "PH_SWIM-S5-P1",
+        "PH_SWIM-S5-P2"
+      ],
+      "finalTaskId": "PH_SWIM-S5-MERGE",
+      "mergeRequired": true
+    },
+    {
+      "shop": "PH_SWIM",
+      "stage": "催发视频",
+      "status": "queued",
+      "taskIds": [
+        "PH_SWIM-S6-P1",
+        "PH_SWIM-S6-P2",
+        "PH_SWIM-S6-P3"
+      ],
+      "finalTaskId": "PH_SWIM-S6-MERGE",
+      "mergeRequired": true
+    },
+    {
+      "shop": "PH_SWIM",
+      "stage": "复购 / 长期合作",
+      "status": "queued",
+      "taskIds": [
+        "PH_SWIM-S7-P1",
+        "PH_SWIM-S7-P2"
+      ],
+      "finalTaskId": "PH_SWIM-S7-MERGE",
+      "mergeRequired": true
+    }
+  ],
+  "commonOnlyAfterStores": true,
+  "summaryCoverage": {
+    "eligible": 387,
+    "allExistingSummary": 424,
+    "evaluation": 103,
+    "nearDuplicateExcluded": 32,
+    "knownGapPending": 5,
+    "caseCandidates": 2735,
+    "stagesInferredNotHumanVerified": true
+  },
+  "privacyCounts": {
+    "systemRowsExcluded": 6023,
+    "excluded_review_terms": 3439,
+    "account_or_identity": 286,
+    "redacted": 5387,
+    "address_or_location": 88,
+    "credential_or_sensitive": 84,
+    "residual_sensitive": 5,
+    "outboundDeltaIdentityMessages": 1740
+  },
+  "materialInputHashes": "204683976e05d41daa199a43a174b0455fa6e2a0855d4ae5c494d4720de9be2e",
+  "codec": "compact-dialogue-v2",
+  "localCapacityBytes": {
+    "group": 320000,
+    "single": 512000,
+    "meaning": "本地整理容量，不宣称模型上下文上限；不静默截断"
+  },
+  "maxPossibleRequests": 158,
+  "materialArtifactHashes": {
+    "case-library.json": "0a3968b5be2c331e847d19ed2439085f0fbf4599935e4aeb263e2bdffe3bf7ff",
+    "standards-index.json": "66a30c715cc3fdc89ed7b9aaf86bde8fbeb453ca9a5880169b9108638f9b121a",
+    "source-accounting.json": "c9193bbbc9ccb5700961d6b1434923cef67feac1c50362f9bf9dac0068b148d1",
+    "source-ref-index.json": "1cdb7faeb9ae06537bc5227d12e855fa28cff72880ada897c71a9b5c00468789"
+  }
+}

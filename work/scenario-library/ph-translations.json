@@ -1,0 +1,143 @@
+{
+  "_说明": "场景库参考话术的菲律宾店译文。key = 中文原文的 sha1 前 12 位（场景库改了原文会对不上，构建时会提示缺译文）。reuse = 直接用已有原文（话术整理 / PH 话术库，BD 写的当地语）；其余是 AI 译文，待当地 BD 校对。",
+  "e6859f392dc0": {
+    "local": "Mahal, natanggap mo na po ang products! Nagustuhan mo ba? 😊 Kung okay lang, pakibigay po ng review sa lalong madaling panahon at mag-shoot na rin ng video. Huwag kalimutang i-attach ang product link kapag nag-post ka. Kapag na-post na ang video, ipadala mo po sa akin ang link at aayusin ko agad ang refund mo~",
+    "en": "Dear, you've received the products! Do you like them? 😊 If you can, please leave a review soon and shoot a video too. Remember to attach the product link when you post. Once the video is up, send me the link and I'll arrange your refund right away~"
+  },
+  "5a872ee56712": {
+    "local": "Sige po, pakibigyan po ng 5-star review na may picture ang bawat produkto namin. Kailangan po namin ang tapat mong review, pagkatapos ay i-screenshot at ipadala sa akin. Bukod dito, kailangan mo ring mag-record ng 3 shopping video para sa bawat produkto at i-attach ang aming shopping link. Kapag matagumpay nang na-post ang mga video, aayusin ko agad ang iyong refund.",
+    "en": "Okay, please give each of our products a 5-star review with photos. We need your honest review — then screenshot it and send it to me. Also, please record 3 shopping videos for each product with our shopping link attached. Once the videos are posted successfully, I'll arrange your refund right away."
+  },
+  "91fe9d4309d0": {
+    "reuse": "jj1"
+  },
+  "539da40e8d0d": {
+    "local": "Mahal, una sa lahat, maraming salamat sa pagkagusto mo sa aming mga produkto at sa pagpili na makipagtulungan sa amin.\n\nIkinalulungkot namin, pero sa ngayon ay hindi ka pa makakakuha ng libreng sample mula sa kumpanya. Maaari mong idagdag ang mga produktong gusto mo sa iyong showcase at mag-post ng mga kaugnay na video o larawan — kikita ka rin ng komisyon. Kapag umabot sa higit sa 3 piraso ang kabuuang benta mo sa loob ng isang buwan, maaari kang muling humiling ng libreng sample sa akin.\n\nSana ay maintindihan mo ang patakaran ng kumpanya, at sana ay sumali ka sa aming team. Bibili kami ng traffic para sa iyong mga video — magtutulungan tayo, magpo-promote sa isa't isa, at sabay na lalago. Inaasahan namin ang iyong pagsali.",
+    "en": "Dear, first of all, thank you so much for liking our products and choosing to work with us.\n\nUnfortunately, you can't get a free sample from the company at the moment. You can add the products you like to your showcase and post related videos or photos — you'll earn commission too. Once your total sales in a month exceed 3 items, you can ask me for a free sample again.\n\nWe hope you understand the company's rules and hope you'll join our team. We'll buy traffic for your videos — we'll work together, promote each other and grow together. We look forward to having you."
+  },
+  "5421e39c297c": {
+    "local": "Hello po! Kailangan po namin ngayon ng maraming tunay na review ng mga user para sa aming mga produkto. Interesado ka bang sumali sa collaboration na ito?\nMaaari kang mag-order sa aming TikTok shop, at ibabalik ko nang buo ang bayad sa iyong account. Libre ang sample.\nBawat order ay may exclusive coupon mula sa akin, at bawat review na isusulat mo ay may katumbas na cash reward.\nKung payag ka, mag-reply ka lang po sa akin at gagabayan kita kung paano gamitin ang coupon sa pag-order. Huwag po munang mag-order nang mag-isa.",
+    "en": "Hello! We're currently collecting a lot of genuine user reviews for our products. Would you be interested in this collaboration?\nYou can order through our TikTok shop and I'll refund the full amount to your account. The sample is free.\nEach order comes with an exclusive coupon from me, and you'll get a cash reward for every review you write.\nIf you agree, just reply to me and I'll guide you on how to order with the coupon. Please don't place an order on your own."
+  },
+  "d2acb5d6a2a2": {
+    "reuse": "qq1"
+  },
+  "cd6f35e4e04e": {
+    "reuse": "qq4"
+  },
+  "474329960cfc": {
+    "reuse": "qq2"
+  },
+  "7a3714f76170": {
+    "reuse": "qq3"
+  },
+  "a24ec5e96555": {
+    "local": "Pwede po bang mag-order ka muna? Bibigyan ka namin ng malaking coupon para makatipid ka nang malaki, at ibabalik din namin nang buo ang bayad pagkatapos — parang libreng trial na rin.\nBukod pa riyan, kapag gumawa ka ng product review at promotional video, may dagdag kaming subsidy bukod sa full refund.\nSana matulungan mo ako, pakiusap po! 🙏",
+    "en": "Could you place the order first? We'll give you a big coupon so you save a lot, and we'll refund you in full afterwards — it's like a free trial.\nOn top of that, if you make a product review and a promotional video, we'll give you an extra subsidy besides the full refund.\nI hope you can help me, please! 🙏"
+  },
+  "0196649b0a60": {
+    "local": "Mahal~ bibigyan ka namin ng malaking coupon — ang tatlong bag ay mabibili mo nang humigit-kumulang 300 pesos lang pagkatapos gamitin ang coupon. At kapag natapos mo ang mga requirement ng collaboration, ibabalik pa namin nang buo ang bayad mo~",
+    "en": "Dear~ we'll give you a big coupon — with it, the three bags come to only about 300 pesos. And once you complete the collaboration requirements, we'll refund you in full~"
+  },
+  "ac100852531d": {
+    "local": "Mahal, huwag kang mag-alala! Nag-ooperate na kami mula pa noong 2023 at marami na kaming creator na matagumpay na na-refund-an. Hindi namin isasapanganib ang reputasyon ng aming shop na matagal naming binuo. Basta matapos mo ang lahat ng napagkasunduang tasks, siguradong maibibigay namin ang full refund mo sa tamang oras.",
+    "en": "Dear, please rest assured! We've been operating since 2023 and have successfully refunded many creators. We would never risk the shop reputation we've built over the years. As long as you complete all the agreed tasks, we will definitely arrange your full refund on time."
+  },
+  "97225e34ba36": {
+    "reuse": "PH#18"
+  },
+  "95bcfe79a7d0": {
+    "local": "Mahal, naiintindihan ko ang iyong alalahanin. Kung hindi namin matupad ang aming pangako, maaari kang mag-apply ng return at refund ayon sa patakaran ng platform.\n\nPero huwag kang mag-alala. Kapag sinunod mo ang prosesong ibinigay namin, ibabalik namin nang buo ang bayad mo. Wala ka ring kailangang sales requirement. Sana ay bigyan mo kami ng pagkakataong makipagtulungan sa iyo. 🥰🙏",
+    "en": "Dear, I understand your concern. If we fail to keep our promise, you can apply for a return and refund under the platform's policy.\n\nBut don't worry. If you follow the process we provide, we'll refund you in full. There's no sales requirement either. We hope you'll give us a chance to work with you. 🥰🙏"
+  },
+  "e53dcdb98163": {
+    "reuse": "qq4"
+  },
+  "1385376b719d": {
+    "local": "Mahal, wala itong pinagkaiba sa libreng sample. Ibabalik namin nang buo ang bayad mo pagkatanggap mo ng items. Hindi lang refund — may cash reward ka pa kapag nagbigay ka ng product review. Wala kang gagastusin kahit piso. At kapag may benta na ang aming products, kikita ka pa ng komisyon. Bakit hindi, 'di ba?",
+    "en": "Dear, this is no different from a free sample. We'll refund you in full after you receive the items. Not only that — you'll also get a cash reward when you leave a product review. You won't spend a single peso. And once our products start selling, you'll earn commission too. Why not?"
+  },
+  "2ad3c47ad199": {
+    "local": "Mahal, maraming limitasyon ang free sample application. Maaari ka naming bigyan ng tatlong sample sa pamamagitan ng \"buy first, refund later\". Wala itong pinagkaiba sa libreng sample — review lang ang kinokolekta namin, hindi namin hinihiling na bumili ka talaga. Payag ka ba?",
+    "en": "Dear, free sample applications have a lot of restrictions. We can give you three samples through \"buy first, refund later\". It's no different from a free sample — we only collect reviews, we're not asking you to actually buy. Would you be willing?"
+  },
+  "ff6df596a429": {
+    "reuse": "PH#34"
+  },
+  "391eae095000": {
+    "local": "Mahal~ pumili ka muna ng tatlong produkto at idagdag sa cart — piliin ang tatlong bag na may pinakamababang shipping fee. Pagkatapos, sabay mong i-check ang tatlong bag hanggang sa payment page. Paalala: huwag munang magbayad, ipadala mo muna sa akin ang screenshot ng payment page para makumpirma ko ang final na halaga~",
+    "en": "Dear~ please first choose three products and add them to your cart — pick the three bags with the lowest shipping fee. Then select all three together and go to the payment page. Note: don't pay yet — send me a screenshot of the payment page first so I can confirm the final amount~"
+  },
+  "58207ef24026": {
+    "reuse": "PH#35"
+  },
+  "55ebbfc7401a": {
+    "reuse": "PH#39"
+  },
+  "24ab5954c3de": {
+    "reuse": "PH#43"
+  },
+  "cc5065077264": {
+    "local": "Mahal, pagkatapos ng matagumpay na pagbabayad, ipadala mo sa akin ang order number, at pagkatapos ay ang iyong GCash account. Kapag natanggap mo na ang items, makipag-ugnayan ka agad sa akin.",
+    "en": "Dear, after the payment goes through, send me the order number, then your GCash account. Once you receive the items, please contact me right away."
+  },
+  "74e1494c0c85": {
+    "local": "Mahal, maraming salamat sa iyong suporta. Pagkatanggap mo ng mga produkto, pakisulat ng review at gumawa ng promotional video para sa bawat produkto. Kapag nag-post ka ng video, siguraduhing i-attach ang aming product link.\nKapag tapos na ang lahat, makipag-ugnayan ka agad sa akin. Pagkatapos magawa ang mga video, ipoproseso namin ang refund mo sa loob ng 24 oras.\nBukod dito, nag-apply na ako ng review cashback reward para sa iyo. Maaari kang magsulat ng review na may picture para sa mga produktong ipo-promote mo — may cash reward ang bawat review.",
+    "en": "Dear, thank you so much for your support. After you receive the products, please write a review and make a promotional video for each product. When you post the videos, be sure to attach our product link.\nOnce everything is done, contact me right away. After the videos are made, we'll process your refund within 24 hours.\nAlso, I've applied for a review cashback reward for you. You can write a review with photos for the products you promote — each review gets a cash reward."
+  },
+  "026c584a47ad": {
+    "local": "Mahal, friendly reminder! Kailangan mong mag-post ng hindi bababa sa isang video para sa bawat produkto nang hiwalay. Hindi puwedeng pagsamahin ang maraming product link sa iisang unboxing video, at hindi rin puwedeng live lang nang walang video! Kung hindi, maaaring maapektuhan ang iyong account score at ang mga susunod na collaboration.\n\nAng pagsasama ng video at live ay nakakapagpataas ng exposure ng produkto, mas maraming pagkakataong makabenta, at mas maraming komisyon para sa iyo. Salamat sa iyong kooperasyon!",
+    "en": "Dear, friendly reminder! You must post at least one separate video for each product. You can't put multiple product links in one unboxing video, and you can't rely only on live streams without posting videos! Otherwise it may affect your account score and future collaborations.\n\nCombining videos with live streams boosts product exposure, creates more sales opportunities and helps you earn more commission. Thank you for your cooperation!"
+  },
+  "0b3ed5fe1435": {
+    "local": "Sige po, mahal. Pagkatanggap mo ng mga produkto, siguraduhing makipag-ugnayan ka sa akin.",
+    "en": "Okay, dear. Be sure to contact me once you receive the products."
+  },
+  "1ce0f8b0741b": {
+    "reuse": "PH#24"
+  },
+  "b4548f65e86b": {
+    "local": "Mahal, ang kailangan namin ay tatlong video bawat produkto, pero para makuha ang refund at reward, kailangan mo lang mag-iwan ng review at mag-shoot ng hiwalay na video para sa bawat bag (isang video bawat bag — tatlong bag, tatlong video).",
+    "en": "Dear, we need three videos per product, but to get the refund and reward you only need to leave a review and shoot a separate video for each bag (one video per bag — three bags, three videos)."
+  },
+  "7941a72ced08": {
+    "local": "Ayos! Pakibigyan po ng 5-star review na may picture ang bawat produkto. Napakahalaga sa amin ng iyong tapat na feedback. Pakipadala rin po sa akin ang screenshot ng iyong review.\nBukod dito, pakirecord po ng tatlong shopping video para sa bawat produkto, at siguraduhing may product link namin ang bawat video. Kapag matagumpay nang na-upload ang mga video, ipoproseso ko agad ang refund mo.",
+    "en": "Great! Please leave a 5-star review with photos for each product. Your honest feedback is very important to us. Please also send me a screenshot of your review.\nIn addition, please record three shopping videos for each product and make sure each video includes our product link. Once the videos are uploaded successfully, I'll process your refund right away."
+  },
+  "73d7986fdd35": {
+    "local": "Opo, puwedeng-puwede. Kailangan mo lang matanggap ang mga produkto, mag-iwan ng review, at mag-record ng video para sa bawat produkto. Pagkatapos noon, ibabalik namin nang buo ang bayad mo at may dagdag ka pang reward. 😊",
+    "en": "Of course. You just need to receive the products, leave a review and record a video for each product. After that, we'll refund you in full and give you an extra reward. 😊"
+  },
+  "cd0d29ff00fa": {
+    "local": "Walang anuman, mahal! Masaya kaming makatrabaho ka 😊 Kapag naproseso na ang refund, ipapadala ko agad sa iyo ang screenshot — konting hintay lang po~",
+    "en": "You're welcome, dear! We're happy to work with you 😊 Once the refund is processed, I'll send you the screenshot right away — please wait a little~"
+  },
+  "8a6e914fc214": {
+    "local": "Ayos, pumasok na ang bayad~ Salamat ulit sa video mo! Kulang pa ng 2 video ang item na ito — kung okay lang, puwede mo pa bang ituloy? Mas maraming order, mas malaking komisyon para sa iyo 😊",
+    "en": "Great, the payment has arrived~ Thanks again for your video! This item still needs 2 more videos — if it's convenient, could you continue? More orders means more commission for you 😊"
+  },
+  "f371b5ea74c0": {
+    "local": "Mahal, natanggap mo na ang sample — nagustuhan mo ba? 😊 Kung okay lang, paki-schedule po ng shooting ngayong linggo, at huwag kalimutang i-attach ang tamang product link kapag nag-post. Message mo lang ako kung may tanong ka!",
+    "en": "Dear, you've received the sample — do you like it? 😊 If it's convenient, please schedule the shoot this week, and remember to attach the matching product link when you post. Message me anytime if you have questions!"
+  },
+  "8528e037eab3": {
+    "local": "Salamat, mahal — ang ganda ng video mo! 🎉 May ilang produkto pa kami na bagay na bagay sa style mo. Mas maraming order, mas malaking komisyon — gusto mo bang padalhan kita ng ilang pagpipilian?",
+    "en": "Thank you, dear — your video is great! 🎉 We have a few more products that really suit your style. More orders, more commission — would you like me to send you a few to choose from?"
+  },
+  "ffee535c48e6": {
+    "local": "Walang anuman, mahal! Sana maging maayos ang lahat para sa iyo! 🙏",
+    "en": "You're welcome, dear! Wishing you all the best too! 🙏"
+  },
+  "b518b9acf062": {
+    "local": "Dear, the refund isn't immediate after purchase. After receiving your items, please complete the agreed review requirements and send us a screenshot, then post one video with the product link for each item. Once you've completed the requirements and submitted your refund request, we'll refund you within 24 hours.",
+    "en": "Dear, the refund isn't immediate after purchase. After receiving your items, please complete the agreed review requirements and send us a screenshot, then post one video with the product link for each item. Once you've completed the requirements and submitted your refund request, we'll refund you within 24 hours."
+  },
+  "9ef51f06ac33": {
+    "local": "Keep it up, dear! We have commission reward promotions every month, so please keep posting videos.",
+    "en": "Keep it up, dear! We have commission reward promotions every month, so please keep posting videos."
+  },
+  "495c5aa58261": {
+    "local": "Okay, dear, we've received the video code you sent, and we'll help promote this video.",
+    "en": "Okay, dear, we've received the video code you sent, and we'll help promote this video."
+  }
+}

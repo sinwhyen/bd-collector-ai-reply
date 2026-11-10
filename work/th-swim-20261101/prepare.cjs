@@ -1,0 +1,1 @@
+const fs=require('fs'),path=require('path');const j=JSON.parse(fs.readFileSync('/Users/yunfankuajing/Downloads/吴芳_泰国泳衣_2026-11-01.json'));for(const r of j.records)for(const m of r.messages||[])for(const im of m.images||[]){delete im.thumb;delete im.dataUrl;}fs.writeFileSync('work/th-swim-20261101/local-no-thumbs.json',JSON.stringify(j));

@@ -1,0 +1,16 @@
+{
+  "version": "D10-owner-confirmed-20261110",
+  "source": "负责人本次聊天确认：每款商品一条视频，退款是提交申请24小时之内",
+  "shops": [
+    "PH"
+  ],
+  "scene": "D10",
+  "videosPerProduct": 1,
+  "refundHours": 24,
+  "clockStartsAt": "refund_application_submitted",
+  "ref": {
+    "n": 1,
+    "zh": "亲爱的，不是购买后立即退款。收到货后，请按合作要求完成评价并把截图发给我们，每款商品发布1条带商品链接的视频。完成要求并提交退款申请后，我们会在24小时内退款。",
+    "hash": "b518b9acf062"
+  }
+}

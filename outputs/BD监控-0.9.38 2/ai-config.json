@@ -1,0 +1,38 @@
+{
+  "model": "claude-sonnet-5-5",
+  "timeoutMs": 8000,
+  "maxOutputTokens": 1800,
+  "pricesPerMillionUSD": {
+    "input": 2,
+    "output": 10,
+    "cacheWrite5m": 2.5,
+    "cacheRead": 0.1
+  },
+  "priceSource": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
+  "shops": {
+    "TH": {
+      "names": [
+        "Bao Daren TH"
+      ],
+      "country": "泰国",
+      "category": "箱包",
+      "library": "TH"
+    },
+    "PH": {
+      "names": [
+        "Bao Daren PH"
+      ],
+      "country": "菲律宾",
+      "category": "箱包",
+      "library": "PH"
+    },
+    "MY": {
+      "names": [
+        "Bao Daren MY"
+      ],
+      "country": "马来西亚",
+      "category": "箱包",
+      "library": "MY"
+    }
+  }
+}

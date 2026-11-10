@@ -1,0 +1,62 @@
+{
+  "manifest_version": 3,
+  "name": "BD话术采集器 · 单人测试版",
+  "version": "0.9.21",
+  "description": "采集 TikTok Shop 后台的达人聊天记录、图片缩略图、达人资料和结果标注，用于训练 AI 话术助手。数据只保存在本机，需手动导出。",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "BD话术采集器"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.tiktok.com/*",
+        "https://*.tiktokglobalshop.com/*",
+        "https://*.tiktokshop.com/*",
+        "https://*.tiktokshopglobalselling.com/*",
+        "https://*.tiktokglobalselling.com/*"
+      ],
+      "js": [
+        "main-world.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://*.tiktok.com/*",
+        "https://*.tiktokglobalshop.com/*",
+        "https://*.tiktokshop.com/*",
+        "https://*.tiktokshopglobalselling.com/*",
+        "https://*.tiktokglobalselling.com/*"
+      ],
+      "js": [
+        "status-config.js",
+        "msgutil.js",
+        "reply-lib.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "toggle-panel": {
+      "suggested_key": {
+        "default": "Alt+Shift+B"
+      },
+      "description": "显示或隐藏BD插件面板"
+    }
+  }
+}

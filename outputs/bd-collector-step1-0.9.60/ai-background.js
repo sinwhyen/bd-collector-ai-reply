@@ -1,0 +1,23 @@
+'use strict';
+const AI_CONTENT_BUILD='0.9.60-decision-20261105',AI_LOCAL_BASE='http://127.0.0.1:8788';
+chrome.runtime.onMessage.addListener((msg,sender,reply)=>{
+ if(!['BD_AI_PREVIEW','BD_AI_GENERATE','BD_AI_EVENT','BD_AI_REPLY'].includes(msg?.type)||sender.id!==chrome.runtime.id)return;
+ const traceId=crypto.randomUUID();
+ (async()=>{
+  if(msg.type==='BD_AI_REPLY')return{ok:false,code:'AI_ENTRY_RETIRED',reason:'旧批量AI入口已退役。请刷新TikTok页，在推荐回复模块手动点击AI推荐。',diagnostics:{requestId:traceId,apiAttempted:false}};
+  const {config={}}=await chrome.storage.local.get('config');if(config.killSwitch===true||config.aiEnabled===false)return{ok:false,code:'AI_DISABLED',reason:'AI推荐已关闭或killSwitch已启用。',diagnostics:{requestId:traceId,apiAttempted:false}};
+  const value=msg.value||{};if(msg.type!=='BD_AI_EVENT'&&value.contentBuild!==AI_CONTENT_BUILD)return{ok:false,code:'AI_STALE_CONTENT',reason:'当前TikTok页仍是旧content script，请刷新全部TikTok页面和侧边栏。',diagnostics:{requestId:traceId,apiAttempted:false}};
+  const clientId=await ensureBDClientId();let endpoint,body;
+  if(msg.type==='BD_AI_PREVIEW'){endpoint='/api/stage1-preview';body={clientId,shopCode:value.shopCode,shop:value.shop,shopId:value.shopId,shopRegion:value.shopRegion,category:value.category,manualShopSelection:value.manualShopSelection===true,conversationToken:value.conversationToken,context:BDC_STAGE1_CONTEXT.verify(value.context)};}
+  if(msg.type==='BD_AI_GENERATE'){endpoint='/api/stage1-reply';body={clientId,manual:true,previewId:value.previewId,conversationToken:value.conversationToken};}
+  if(msg.type==='BD_AI_EVENT'){endpoint='/api/stage1-event';body={clientId,requestId:value.requestId,cardId:value.cardId,kind:value.kind};for(const k of ['editDistance','draftEditDistance','filledLength','finalLength'])if(Number.isInteger(value[k]))body[k]=value[k];if(value.within30s===true)body.within30s=true;}
+  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),msg.type==='BD_AI_GENERATE'?95000:10000);
+  try{
+   if(msg.type==='BD_AI_PREVIEW'){const health=await fetch(AI_LOCAL_BASE+'/api/health',{credentials:'omit',signal:ctl.signal});if(!health.ok)return{ok:false,code:'AI_MONITOR_HTTP',reason:'本地服务健康接口返回HTTP '+health.status,diagnostics:{requestId:traceId,apiAttempted:false}};const h=await health.json();if(h.version!=='0.9.60')return{ok:false,code:'AI_SERVER_VERSION',reason:'插件0.9.60需要配套0.9.60服务，本地服务为'+String(h.version||'未知')+'，请运行本版启动脚本；尚未调用模型。',diagnostics:{requestId:traceId,apiAttempted:false}};}
+   console.log('[BD AI]',{阶段:msg.type==='BD_AI_GENERATE'?'向真实推荐路由提交':'本地准备/统计',endpoint,traceId});
+   const response=await fetch(AI_LOCAL_BASE+endpoint,{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json','X-BD-Extension-ID':chrome.runtime.id,...(config.monitorToken?{'X-BD-Token':config.monitorToken}:{})},body:JSON.stringify(body),signal:ctl.signal});
+   if(!response.ok)return{ok:false,code:'AI_LOCAL_HTTP',reason:'本地接口 '+endpoint+' 返回HTTP '+response.status+(response.status===401?'：监控口令不匹配':response.status===403?'：插件ID/来源未登记':'：请查看本地服务技术日志'),diagnostics:{requestId:traceId,apiAttempted:false,httpStatus:response.status}};
+   return await response.json();
+  }finally{clearTimeout(timer);}
+ })().then(reply).catch(error=>reply({ok:false,code:error.name==='AbortError'?'AI_LOCAL_TIMEOUT':'AI_LOCAL_OFFLINE',reason:error.name==='AbortError'?'本地推荐请求等待超时。若已开始模型请求，请按请求ID核对，不要重复点击。':'无法连接本地推荐服务 http://127.0.0.1:8788。请运行0.9.60启动脚本并保持终端开启；资质查询失败不会阻断AI。',diagnostics:{requestId:traceId,apiAttempted:null}}));return true;
+});

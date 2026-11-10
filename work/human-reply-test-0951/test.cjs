@@ -1,0 +1,30 @@
+'use strict';const assert=require('assert/strict'),fs=require('fs'),path=require('path'),os=require('os'),vm=require('vm');
+const base=path.resolve('outputs/BD监控-0.9.51'),plug=path.resolve('outputs/bd-collector-step1-0.9.51');const {createHumanTest}=require(base+'/human-reply-test.js'),C=require(base+'/context-planner.js');
+let checks=0,modelCalls=0;const ok=(name,fn)=>{fn();checks++;console.log('PASS '+name);};
+(async()=>{
+ const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'bd-human-'));fs.copyFileSync(base+'/human-test-config.json',tmp+'/human-test-config.json');fs.symlinkSync(base+'/local-knowledge',tmp+'/local-knowledge','dir');
+ let sent;const fakePolicy=()=>({route:{kind:'http-connect',source:'mock-only'}});
+ const clientFactory=async()=>({messages:{create:async(req,options)=>{modelCalls++;sent=req;assert.equal(options.maxRetries,0);assert.equal(options.timeout,90000);return{id:'msg_mock',stop_reason:'end_turn',usage:{input_tokens:100,output_tokens:200},content:[{type:'text',text:JSON.stringify({replies:[0,1,2].map(()=>({local:'Dear, could you confirm which style you prefer?',en:'Dear, could you confirm which style you prefer?',zh:'亲爱的，请确认你喜欢的款式。',step:'寄样',rationale:'先澄清当前需求，再确认合作条件。',pendingConfirmations:['现行寄样条件待确认'],caseIds:[]})),handoff:false,reason:''})}]};}}});
+ const service=createHumanTest({root:tmp,policyReader:fakePolicy,clientFactory});
+ const input={shopCode:'PH',shop:'Bao Daren PH',shopId:'8647201452420596813',shopRegion:'PH',category:'箱包',humanTest:true,interactive:true,mode:'rethink',purpose:'reply',rethinkContext:C.make([{sender:'creator',text:'Dear, can I apply for a sample?'}],{budget:6000}),messages:[]};
+ const result=await service.reply(input);
+ ok('manual request returns three mock candidates through actual pipeline',()=>{assert(result.ok,JSON.stringify(result));assert.equal(result.replies.length,3);assert.equal(result.preview.inputTokens,100);});
+ ok('missing handbook is null, not skeleton or falsely approved',()=>{assert.equal(result.preview.manualStatus,'none');assert.equal(result.preview.manualVersion,null);assert(JSON.parse(sent.system[1].text).manualSection===null);});
+ ok('exact model, no thinking/cache and no auto sending',()=>{assert.equal(sent.model,'claude-sonnet-5-5');assert(!sent.thinking);assert(!JSON.stringify(sent).includes('cache_control'));assert.equal(service.status().autoSend,false);});
+ const before=modelCalls;
+ const auto=await service.reply({...input,mode:'auto'}),wrong=await service.reply({...input,shopId:'wrong'}),different=await service.reply({...input,shopCode:'PH_SWIM',shop:'F PHILIPPINES'});
+ ok('automatic calls and wrong identity are blocked without SDK',()=>{assert.equal(auto.code,'AI_TEST_ONLY');assert.equal(wrong.code,'AI_SHOP_UNKNOWN');assert.equal(different.code,'AI_SHOP_UNKNOWN');assert.equal(modelCalls,before);});
+ const failed=createHumanTest({root:tmp,clientFactory,policyReader:()=>{throw Object.assign(new Error('EXPECTED_PROXY_NOT_VISIBLE'),{code:'EXPECTED_PROXY_NOT_VISIBLE'});}});
+ const noProxy=await failed.reply(input);ok('proxy unavailable fails closed, no direct fallback',()=>{assert.equal(noProxy.code,'AI_PROXY');assert.equal(modelCalls,before);});
+ const privacyPlan=C.make([{sender:'creator',text:'Email: alice@example.com, phone +63 9123456789'},{sender:'creator',text:'Can I apply for a sample?'}],{budget:6000});await service.reply({...input,rethinkContext:privacyPlan});
+ ok('second server redaction keeps PII out of actual prepared request',()=>{assert(!/alice@example|9123456789/.test(JSON.stringify(sent)));});
+ ok('technical logs never persist prompt, messages, output or chat',()=>{const text=fs.readFileSync(tmp+'/human-test-metrics.jsonl','utf8');assert(!/which style|confirm|sample|亲爱的|messages|replies|reason|secret|@example/.test(text));assert(text.includes('inputTokens'));});
+ let listener,fetches=[];const context={BDC_AI_PRIVACY:require(plug+'/ai-privacy.js'),BDC_CONTEXT:C,ensureBDClientId:async()=> 'anonymous-test',chrome:{runtime:{id:'ext',onMessage:{addListener:f=>listener=f}},storage:{local:{get:async()=>({config:{monitorUrl:'http://127.0.0.1:8787'}})}}},fetch:async(url,req)=>{fetches.push({url,body:JSON.parse(req.body)});return{ok:true,json:async()=>result};},URL,AbortController,setTimeout,clearTimeout};vm.createContext(context);vm.runInContext(fs.readFileSync(plug+'/ai-background.js','utf8'),context);
+ const dispatch=value=>new Promise(resolve=>listener({type:'BD_AI_REPLY',value},{id:'ext'},resolve));
+ const a=await dispatch({...input,mode:'auto',humanTest:false});const b=await dispatch(input);
+ ok('extension forwards manual cards while blocking auto without network',()=>{assert.equal(a.code,'AI_TEST_ONLY');assert.equal(b.ok,true);assert.equal(fetches.length,1);assert.equal(fetches[0].url,'http://127.0.0.1:8788/api/ai-human-test');assert.equal(fetches[0].body.interactive,true);});
+ const markup=fs.readFileSync(plug+'/content.js','utf8');ok('conversation/store stale response guard and fill-only path retained',()=>{assert(markup.includes('epoch!==aiEpoch'));assert(markup.includes("key!==curCardKey+'|'+rp.sig+'|'+rp.shop"));assert(markup.includes("useReply({id:card.cardId"));assert(markup.includes("'fill',language"));});
+ // Ordinary production route remains hard-blocked; do not use fake API injection there.
+ const production=require(base+'/ai-server.js').createAI({root:tmp});const blocked=await production.reply({},'test');ok('production AI remains blocked',()=>{assert.equal(blocked.code,'AI_PHASE2_LOCKED');});
+ fs.rmSync(tmp,{recursive:true});const report={passed:checks,realModelCalls:0,mockModelCalls:modelCalls,realMessagesSent:0};fs.writeFileSync('work/human-reply-test-0951/mock-results.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report));
+})().catch(e=>{console.error(e);process.exitCode=1;});
