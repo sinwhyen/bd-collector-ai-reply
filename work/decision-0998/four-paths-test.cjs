@@ -1,0 +1,15 @@
+const A=require('node:assert/strict'),D=require('../../outputs/BD监控-0.9.98/decision-layer.js');
+const bd=text=>({sender:'bd',text}),cr=text=>({sender:'creator',text});
+const q={unitsSold:900,fulfillmentRate:90,videoMax:2000};
+let n=0;const test=(name,fn)=>{fn();n++;console.log('PASS',name)};
+const run=(messages,qualification=q)=>D.evaluate({shop:'PH',messages,qualification});
+const shipped=bd('Your free sample has been shipped.'),done=cr('I have posted the video.');
+test('new greeting needs qualification',()=>{A.equal(run([cr('Hi')]).code,'buy_sample_refund');A.equal(run([cr('Hi')],{...q,unitsSold:1}).code,'reject_qualification');A.equal(run([cr('Hi')],null).code,'pending');});
+test('new product ID needs qualification',()=>A.equal(run([cr('ID:1730550882086849477')]).code,'buy_sample_refund'));
+test('free shipment follows video not refund',()=>A.equal(run([shipped,cr('I received the sample')]).code,'free_sample_video'));
+test('published free video enters purchase introduction',()=>{const d=run([shipped,done]);A.equal(d.code,'buy_sample_refund');A.equal(d.workflow,'free_video_complete_to_purchase');});
+test('new sample request after completion overrides intro',()=>{const d=run([shipped,done,cr('Can I request another free sample?')]);A.equal(d.code,'manual_repeat_sample');A(d.humanReview.reason.includes('视频销售额'));});
+test('future video is not completion',()=>A.notEqual(run([shipped,cr('I will post the video tomorrow')]).workflow,'free_video_complete_to_purchase'));
+test('refund received advances to seasonal campaign without inventing rate',()=>{const d=run([bd('I submitted your refund to finance.'),cr('I received the refund.')]);A.equal(d.code,'campaign_followup');A.equal(D.ruleOverride(d).items.length,0);A(D.ruleOverride(d).manualRequired);});
+test('two option output detected',()=>A(D.check({en:'We have two options: buy and refund, or send free samples. Which do you prefer?'},{}).includes('COOPERATION_TWO_OPTIONS_FORBIDDEN')));
+console.log(JSON.stringify({passed:n,realCalls:0}));

@@ -1,0 +1,15 @@
+const assert=require('assert/strict'),fs=require('fs'),vm=require('vm'),F=require('../../outputs/bd-collector-step1-0.9.97/followup-qualification.js');const bd=text=>({sender:'bd',text}),cr=text=>({sender:'creator',text});let n=0;function test(name,fn){fn();console.log('PASS',name);n++;}
+test('refund processing bypasses',()=>assert(F.evaluate([cr('Okay')],{refundProgress:{matched:true}}).skip));
+test('account verification bypasses',()=>assert(F.evaluate([bd('Please confirm your GCash payment details.'),cr('Correct')]).skip));
+test('refund question alone does not bypass',()=>assert(!F.evaluate([cr('How do I get a refund?')]).skip));
+test('received plus video followup bypasses',()=>assert(F.evaluate([cr('I received the sample.'),bd('Please send your video links.'),cr('Tomorrow')]).skip));
+test('first invitation mentioning video does not bypass',()=>assert(!F.evaluate([bd('Would you like a sample to make a video?'),cr('Yes')]).skip));
+test('campaign registration bypasses; general commission does not',()=>{assert(F.evaluate([bd('Please register for our commission promotion.'),cr('Yes')]).skip);assert(!F.evaluate([bd('We offer commission and samples.'),cr('Yes')]).skip);});
+test('new samples and manual reapplication never bypass',()=>{assert(!F.evaluate([cr('Can you send another sample?')],{promotion:{matched:true}}).skip);assert(!F.evaluate([cr('Yes')],{humanReview:{required:true},refundProgress:{matched:true}}).skip);});
+test('renewed unfinished invitation never bypasses',()=>assert(!F.evaluate([cr('Yes')],{renewal:{matched:true}}).skip));
+test('negated shipment not fulfilled',()=>assert(!F.evaluate([bd('The sample has not been shipped.'),bd('Please send a video.'),cr('Okay')]).skip));
+const src=fs.readFileSync('outputs/bd-collector-step1-0.9.97/content.js','utf8');
+test('actual tick exits before cache/network even with force=true',()=>{const start=src.indexOf('  async function qualificationTick('),end=src.indexOf("  document.addEventListener('focusout'",start);const ctx={contextAlive:()=>true,isDetailPage:()=>false,recommendationReady:()=>true,readCard:()=>({}),qualificationFollowup:()=>({skip:true}),renderQualification:()=>{ctx.rendered=true;}};vm.createContext(ctx);vm.runInContext(src.slice(start,end)+'\nqualificationTick(true).catch(e=>{throw e})',ctx);assert(ctx.rendered);});
+test('actual auto gate treats followup as ready without qualification',()=>assert(src.includes('qualificationReady:qualificationFollowup().skip||!!qualificationCurrent(true)||qualificationFailed')));
+test('unknown qualification is not relabeled pass',()=>{const start=src.indexOf('  function qualificationView()'),end=src.indexOf('  function renderQualification',start),ctx={qualificationFollowup:()=>({skip:true,stage:'退款跟进',reason:'已提交'})};vm.createContext(ctx);vm.runInContext(src.slice(start,end)+'\nglobalThis.result=qualificationView()',ctx);assert.equal(ctx.result.status,'idle');assert(ctx.result.text.includes('无需查询资质'));});
+console.log(JSON.stringify({passed:n,realCalls:0}));

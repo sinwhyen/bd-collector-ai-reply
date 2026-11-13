@@ -1,0 +1,16 @@
+const assert=require('assert/strict'),path=require('path');const root=path.resolve('outputs/BD监控-0.9.93'),D=require(root+'/decision-layer.js');
+const pass={unitsSold:900,fulfillmentRate:80,videoMax:2000},fail={...pass,unitsSold:1};
+const old={sender:'bd',time:'2026-06-01 12:00',text:'Your free sample has been approved. Please apply.'},invite={sender:'bd',time:'2026-11-12 12:00',text:'We have beautiful bags for you. Are you interested in learning more about our collaboration?'},yes={sender:'creator',time:'2026-11-12 12:05',text:'Yes'};
+let n=0;function test(name,fn){fn();n++;console.log('PASS',name)}const run=(rows,q=pass,extra={})=>D.evaluate({shop:'PH',messages:rows,qualification:q,...extra});
+test('old approval without fulfillment + fresh yes = introduction not consent',()=>{const d=run([old,invite,yes]);assert.equal(d.code,'buy_sample_refund');assert.equal(d.scenario.key,'D09');assert(d.renewal.matched);assert.equal(d.flow.agreed,false);assert(D.ruleOverride(d).items.length);});
+test('screenshot: expired invitation card + Chinese yes',()=>{const d=run([{sender:'bd',text:'免费样品 此邀请已于2026/8/28过期'}, {...invite,text:'我有一些漂亮的包想送给您，您是否有兴趣了解更多合作细节？'},{...yes,text:'是的'}]);assert.equal(d.scenario.key,'D09');});
+test('qualification failure and missing retain gates',()=>{assert.equal(run([old,invite,yes],fail).code,'reject_qualification');assert.equal(run([old,invite,yes],null).code,'pending');});
+test('all six shops get renewal decision; PH scene stays PH only',()=>{for(const shop of ['PH','PH_SWIM','TH','TH_SWIM','MY','VN']){const d=run([old,invite,yes],pass,{shop});assert.equal(d.code,'buy_sample_refund');assert(d.renewal.matched);}});
+test('real fulfillment and order evidence never reset',()=>{for(const text of ['The sample has been packed and shipped.','I received the sample.','I already ordered.','订单号: 123456789','我已经收到样品']){const d=run([old,{sender:'creator',text},invite,yes]);assert.equal(d.renewal.matched,false);}});
+test('no date and no expiry cannot assume four months',()=>assert.equal(run([{...old,time:''},invite,yes]).renewal.matched,false));
+test('recent unfinished approval not timed out',()=>assert.equal(run([{...old,time:'2026-11-01 12:00'},invite,yes]).renewal.matched,false));
+test('refusal not willingness',()=>assert.equal(run([old,invite,{...yes,text:'No thanks, not interested'}]).renewal.matched,false));
+test('yes to explicit purchase refund is not renewal exception',()=>assert.equal(run([old,{...invite,text:'Buy first and get a refund. Do you agree?'},yes]).renewal.matched,false));
+test('manual decision retained',()=>assert.equal(run([old,invite,yes],pass,{override:'normal_free_sample'}).code,'normal_free_sample'));
+test('real request material carries rationale and consent=false',()=>{const C=require(root+'/stage1-context.js'),M=require(root+'/stage1-materials.js').createMaterials({root});const context=C.prepare([old,invite,yes]);context.creatorQualification=pass;const p=M.prepare({clientId:'mock',conversationToken:'mock',shopCode:'PH',shop:'Bao Daren PH',shopId:'8647201452420596813',shopRegion:'PH',category:'箱包',context});assert.equal(p.requestData.decision.code,'buy_sample_refund');assert.equal(p.requestData.decision.purchaseConsent,false);assert(p.requestData.decision.renewal.matched);assert.equal(p.stage,'介绍合作');});
+console.log(JSON.stringify({passed:n,realCalls:0}));

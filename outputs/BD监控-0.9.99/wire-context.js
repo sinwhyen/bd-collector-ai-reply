@@ -1,0 +1,4 @@
+'use strict';
+function pack(material){const wire=structuredClone(material),index=new Map(),dictionary={};for(const c of wire.cases)for(const m of c.context.messages){if(typeof m.text!=='string')throw Error('TEXT_REQUIRED');let id=index.get(m.text);if(!id){id='T'+String(index.size+1).padStart(5,'0');index.set(m.text,id);dictionary[id]=m.text;}m.textRef=id;delete m.text;}wire.wireCodec='context-dictionary-v1';wire.contextTextDictionary=dictionary;return wire;}
+function unpack(wire){if(wire.wireCodec!=='context-dictionary-v1'||!wire.contextTextDictionary)throw Error('CODEC_REQUIRED');const out=structuredClone(wire),d=out.contextTextDictionary;for(const c of out.cases)for(const m of c.context.messages){if(typeof d[m.textRef]!=='string'||Object.hasOwn(m,'text'))throw Error('TEXT_REF_INVALID');const text=d[m.textRef];delete m.textRef;m.text=text;}delete out.wireCodec;delete out.contextTextDictionary;return out;}
+module.exports={pack,unpack};

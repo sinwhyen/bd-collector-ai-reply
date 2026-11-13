@@ -1,0 +1,44 @@
+'use strict';
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),path=require('path'),crypto=require('crypto');
+const P=path.resolve('outputs/bd-collector-step1-0.9.85'),src=fs.readFileSync(P+'/content.js','utf8');let count=0;const ok=async(n,f)=>{await f();count++;console.log('PASS',n);};
+const noop=()=>{},slice=(a,b)=>src.slice(src.indexOf(a),src.indexOf(b,src.indexOf(a)));
+function world(){
+ const rows=[{sender:'bd',text:'We would like to invite you to collaborate.'},{sender:'creator',text:'Can I request a free sample?'}],calls=[],filled=[];
+ const box={},ui={warn:{},chatBox:{style:{}},replyBox:{style:{}},detailBox:{style:{}},creator:{value:''},followers:{value:''},prof:{classList:{toggle:noop}}};
+ const c={console:{log:noop},crypto,Date,JSON,Promise,Set,Error,ui,config:{aiEnabled:true},host:null,runState:{},card:null,curCardKey:'',bufferCreator:'',buffer:[],staleKey:'',manualName:null,cardSince:0,scanning:false,picking:false,
+ live:{name:'right.profile',header:'old.header',avatar:'avatar'},rows,rp:null,rpView:null,rpTracks:[],rpArm:null,rpLog:noop,rpUpdate:noop,aiEpoch:0,aiView:{key:'',cards:[],loading:false},stage1Preview:null,stage1Fence:'',stage1ConversationToken:'',stage1BufferShopKey:'',stage1UntrustedKeys:new Set(),ruleBlocked:false,ruleWarning:'',decisionOverride:null,
+ qualification:{unitsSold:1239,fulfillmentRate:62,videoViews:[1137000]}, creatorsCache:{},CONTENT_BUILD:'0.9.85-schema-20261112',contextAlive:()=>true,isDetailPage:()=>false,translationOn:()=>false,ensureReplyModule:noop,updateShopLine:noop,site:()=>({}),findBy:()=>null,readCard:()=>({...c.live}),nameKey:s=>String(s||'').trim().toLowerCase(),
+ document:{querySelector:()=>box},fillOrig:async()=>{},extract:()=>c.rows.map(x=>({...x})),key:m=>m.sender+'|'+m.text,hashStr:s=>s,merge:(a,b)=>a.length&&b.length&&!a.some(x=>b.some(y=>x.text===y.text))?null:[...a,...b.filter(y=>!a.some(x=>x.text===y.text))],carryShown:a=>a,prefill:async()=>{},cardProfile:x=>({name:x.name}),profileLine:x=>x.name,statOf:()=>'',FOLLOW_RE:/followers/,fillThumbs:noop,trackAISent:noop,qualificationTick:async()=>{},setStatus:noop,roleWarning:()=>'',renderPreview:noop,retryCard:()=>{c.retries++;},retries:0,
+ cleanBuffer:()=>c.buffer,trackReplies:noop,creatorTailNoOrig:()=>false,renderReply:noop,renderDecision:noop,renderAICards:noop,replyShop:()=> 'PH',replyShopChoiceKey:()=> 'PH:shop',readShop:()=>({name:'Bao Daren PH'}),lastReal:a=>a.at(-1),msgSig:m=>m.text,creatorTail:a=>a.filter(x=>x.sender==='creator').at(-1)?.text||'',qualificationCurrent:()=>c.qualification,aiAliases:()=>['right.profile','old.header'],aiShopInfo:()=>({shopCode:'PH',shop:'Bao Daren PH',shopId:'8647201452420596813',shopRegion:'PH'}),aiEvent:async()=>{},aiFailureText:r=>r.message||'mock error',replyLanguage:()=> 'en',replyText:e=>e.en,copyText:async()=>true,toast:msg=>{c.toast=msg;},REPLY_ARM_MS:3000,trackAIPick:noop,
+ mainRequest:async(type,name,time,extra)=>{if(type==='BD_SYNC_IDENTITY')return{updated:0};filled.push({type,...extra});return{ok:true};},
+ chrome:{runtime:{sendMessage:async msg=>{calls.push(msg);if(msg.type==='BD_AI_PREVIEW')return{ok:true,previewId:'mock-preview',inputPreview:msg.value};if(msg.type==='BD_AI_GENERATE'){if(c.waitModel)await c.waitModel;return{ok:true,requestId:'mock-ai',analysis:{stage:'寄样'},best:1,replies:[1,2,3].map(i=>({cardId:'mock-'+i,local:'Local candidate '+i,en:'English candidate '+i,zh:'中文候选',why:'Mock',risk:'low'}))};}throw Error('unexpected runtime message');}}}};
+ vm.createContext(c);for(const f of ['creator-qualification.js','reply-lib.js','buy-sample-flow.js','ph-scenarios.js','decision-policy.js','decision-layer.js','rule-context.js','stage1-privacy.js','stage1-context.js'])vm.runInContext(fs.readFileSync(P+'/'+f,'utf8'),c);
+ vm.runInContext(slice('  const cardKeyOf =','  // 同一个头像'),c);
+ vm.runInContext(slice('  function selectedAIModel()','  function invalidateModelView()'),c);
+ vm.runInContext(slice('  function stage1Key()','  let qualificationFailed'),c);
+ vm.runInContext(slice('  async function scan()','  // ---------------- 推荐回复'),c);
+ vm.runInContext(slice('  function updateReply(','  // Language affects'),c);
+ vm.runInContext(slice('  function currentDecision()','  function ruleConsoleState()'),c);
+ vm.runInContext(slice('  async function prepareStage1Preview()','  function renderAICards('),c);
+ vm.runInContext(slice('  async function generateAI(','  // ===== 0.9.85 自动回复'),c);
+ vm.runInContext(slice('  async function useReply(','  // 打开页面时：接着追踪'),c);
+ return{c,calls,filled};
+}
+module.exports={world};
+if(require.main===module)(async()=>{
+ const w=world(),c=w.c;
+ await ok('actual scan with mismatched header reads messages and produces rules',async()=>{await c.scan();assert.equal(c.bufferCreator,'right.profile');assert.equal(c.ui.creator.value,'right.profile');assert.equal(c.ruleBlocked,false);assert(c.rp.data.items.length);assert.equal(c.currentDecision().scenario.key,'D09');assert.equal(w.calls.length,0);});
+ await ok('empty header does not block rules',async()=>{c.live.header='';await c.scan();assert.equal(c.ruleBlocked,false);assert(c.rp.data.items.length);});
+ await ok('qualification fail selects rejection, not disables recommendations',async()=>{c.qualification={unitsSold:7,fulfillmentRate:60,videoViews:[800]};await c.scan();assert.equal(c.currentDecision().code,'reject_qualification');assert(c.rp.data.items.length);assert(!c.ruleBlocked);});
+ await ok('missing qualification stays pending and recommendations remain available',async()=>{c.qualification=null;await c.scan();assert.equal(c.currentDecision().code,'pending');assert(c.rp);assert(!c.ruleBlocked);});
+ await ok('manual AI full content chain accepts mismatch and receives current qualification',async()=>{c.qualification={unitsSold:1239,fulfillmentRate:62,videoViews:[1137000]};await c.scan();await c.generateAI(true);assert.equal(c.aiView.cards.length,3);assert.deepEqual(w.calls.map(x=>x.type),['BD_AI_PREVIEW','BD_AI_GENERATE']);const input=w.calls[0].value.context;assert(input.creatorQualification);assert(JSON.stringify(input).includes('1239'));assert(!JSON.stringify(input).includes('right.profile'));});
+ await ok('fill uses only BD_FILL_REPLY; no sending',async()=>{const card={...c.aiView.cards[0],id:'mock-1',ai:true,text:'English candidate 1'};assert.equal(await c.useReply(card,'fill','en'),true);assert.deepEqual(w.filled.map(x=>x.type),['BD_FILL_REPLY']);});
+ await ok('changing header alone leaves recommendation identity unchanged',async()=>{const key=c.stage1Key();c.live.header='another.old.header';assert.equal(c.stage1Key(),key);});
+ await ok('new right profile clears old AI/cards and old context',async()=>{c.live={name:'right.next',header:'still.old',avatar:'next'};c.rows=[{sender:'creator',text:'Hello, can we collaborate?'}];await c.scan();assert.equal(c.bufferCreator,'right.next');assert.equal(c.buffer.length,1);assert.equal(c.aiView.cards.length,0);assert(c.rp);});
+ await ok('message window changed under same profile does not trigger header wait',async()=>{c.rows=[{sender:'creator',text:'Do you support GCash?'}];await c.scan();assert.equal(c.buffer.length,1);assert.equal(c.staleKey,'');assert.equal(c.ruleBlocked,false);});
+ await ok('late AI result discarded when right profile changes even before scan',async()=>{let release;c.waitModel=new Promise(r=>release=r);const req=c.generateAI(true);while(w.calls.filter(x=>x.type==='BD_AI_GENERATE').length<2)await new Promise(r=>setImmediate(r));c.live={name:'third',header:'old',avatar:'third'};release();await req;assert.equal(c.aiView.cards.length,0);c.waitModel=null;await c.scan();assert.equal(c.bufferCreator,'third');});
+ await ok('changed identity while preparing original text retries, does not bind old rows',async()=>{const x=world();x.c.fillOrig=async()=>{x.c.live.name='changed';};await x.c.scan();assert.equal(x.c.buffer.length,0);assert.equal(x.c.rp,null);assert(x.c.retries>0);});
+ await ok('right card absent still explains missing input',async()=>{c.live={name:'',header:'someone'};await c.scan();assert(c.ruleBlocked);assert(/右侧资料卡用户名/.test(c.ruleWarning));});
+ await ok('all recommendation entry points use readiness instead of header matching',async()=>{const relevant=[slice('  async function scan()','  // ---------------- 推荐回复'),slice('  let qualificationFailed',"  document.addEventListener('focusout'"),slice('  async function prepareStage1Preview()','  // ===== 0.9.85 自动回复')];for(const s of relevant)assert(!s.includes('sameAsHeader'));assert(src.includes('updateReply(recommendationReady(readCard()),true)'));});
+ fs.writeFileSync('work/decision-0985/right-reply-results.json',JSON.stringify({passed:count,mockModelCalls:2,realModelCalls:0,realSends:0,realBrowser:false},null,2));console.log({passed:count});
+})().catch(e=>{console.error(e);process.exitCode=1;});

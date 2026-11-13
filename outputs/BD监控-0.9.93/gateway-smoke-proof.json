@@ -1,0 +1,41 @@
+{
+  "schema": "one-shot-smoke-v1",
+  "at": "2026-11-05T01:41:25.251Z",
+  "configuredModel": "claude-sonnet-5-5",
+  "gateway": "https://model.hzysofti.cn",
+  "requestContent": "请回复 OK",
+  "maxTokens": 20,
+  "requestAttempts": 1,
+  "fetchCalls": 1,
+  "probes": 0,
+  "retries": 0,
+  "httpStatus": 200,
+  "returnedModel": "claude-sonnet-5-5",
+  "reply": "OK",
+  "inputTokens": 22,
+  "outputTokens": 3,
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 26,
+    "input_tokens": 22,
+    "output_tokens": 3
+  },
+  "requestId": "25ffef48-ea52-43b8-bd34-2c5416bd4863",
+  "providerMessageId": "msg_20494b8a-0d2e-48ee-82",
+  "elapsedMs": 4295,
+  "status": "succeeded",
+  "smokePassed": true,
+  "cost": null,
+  "costStatus": "待账单核对",
+  "authHeadersLogged": false,
+  "proxy": {
+    "kind": "http-connect",
+    "host": "127.0.0.1",
+    "port": 10913
+  },
+  "requestHash": "e2d38d8904aa049b943500203b33de5b61ba5c8181e4e636a307a315df759936",
+  "transportImplementationHash": "370c912e35064150340e6e4041e2038716ebd32653acf7d9292977761ae84e06",
+  "stopReason": "end_turn",
+  "modelMatchesConfigured": true,
+  "authorizationClosed": true
+}

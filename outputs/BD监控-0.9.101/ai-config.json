@@ -1,0 +1,103 @@
+{
+  "model": "claude-haiku-4-5-20251001",
+  "timeoutMs": 90000,
+  "maxOutputTokens": 5000,
+  "priceSource": "按模型分别配置，当前实际价格未知",
+  "shops": {
+    "TH": {
+      "names": [
+        "Bao Daren TH"
+      ],
+      "country": "泰国",
+      "category": "箱包",
+      "library": "TH",
+      "shopIds": [
+        "7495488156553611341"
+      ],
+      "region": "TH"
+    },
+    "PH": {
+      "names": [
+        "Bao Daren PH"
+      ],
+      "country": "菲律宾",
+      "category": "箱包",
+      "library": "PH",
+      "region": "PH",
+      "shopIds": [
+        "8647201452420596813"
+      ]
+    },
+    "MY": {
+      "names": [
+        "Bao Daren MY"
+      ],
+      "country": "马来西亚",
+      "category": "箱包",
+      "library": "MY",
+      "region": "MY",
+      "shopIds": []
+    },
+    "TH_SWIM": {
+      "names": [
+        "F Thailand",
+        "F 泰国"
+      ],
+      "country": "泰国",
+      "region": "TH",
+      "category": "泳衣",
+      "library": "TH_SWIM",
+      "shopIds": [
+        "8647693517663209413"
+      ]
+    },
+    "PH_SWIM": {
+      "names": [
+        "F PHILIPPINES",
+        "F Philippines",
+        "F 菲律宾"
+      ],
+      "country": "菲律宾",
+      "region": "PH",
+      "category": "泳衣",
+      "library": "PH_SWIM",
+      "shopIds": [
+        "8647693494696314821"
+      ]
+    },
+    "VN": {
+      "names": [
+        "Bao Daren VN"
+      ],
+      "region": "VN",
+      "country": "越南",
+      "category": "箱包",
+      "library": "VN",
+      "shopIds": []
+    }
+  },
+  "pricingStatus": "unverified_third_party",
+  "pricingNotice": "旧价格不作为当前网关计费依据；未知单价时预算预检拒绝执行。",
+  "models": {
+    "claude-haiku-4-5-20251001": {
+      "protocol": "anthropic-messages",
+      "baseURL": "https://model.hzysofti.cn",
+      "contextTokens": 200000,
+      "maxOutputTokens": 5000,
+      "pricesPerMillionUSD": null,
+      "priceStatus": "未知（待当前令牌分组与网关账单核对）",
+      "timeoutMs": 90000,
+      "outputFormat": "gateway-json-schema-beta"
+    },
+    "claude-sonnet-5-5": {
+      "protocol": "anthropic-messages",
+      "baseURL": "https://model.hzysofti.cn",
+      "contextTokens": 1000000,
+      "maxOutputTokens": 5000,
+      "pricesPerMillionUSD": null,
+      "priceStatus": "未知（待当前令牌分组与网关账单核对）",
+      "timeoutMs": 90000,
+      "outputFormat": "text-json"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "enabled": true,
+  "aiStage": 1,
+  "autoSendEnabled": false,
+  "autoSendScenes": [],
+  "killSwitch": false,
+  "manualOnly": true,
+  "priceStatus": "按模型分别配置，当前实际价格未知",
+  "reviewFilter": false
+}

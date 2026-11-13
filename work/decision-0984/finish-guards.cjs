@@ -1,0 +1,11 @@
+const fs=require('fs'),P='outputs/bd-collector-step1-0.9.84/',S='outputs/BD监控-0.9.84/';
+let s=fs.readFileSync(S+'decision-layer.js','utf8');
+s=s.replace('not yet|hasn\'t',"not\\s+(?:yet|approv\\w*|pack\\w*|ship\\w*|sent)|hasn't");
+s=s.replace("bar.querySelector('select').value=d.manual?d.code:'auto';", "bar.querySelector('select').disabled=!!d.humanReview?.required;bar.querySelector('small').textContent=d.humanReview?.required?'请人工查看当前销售量和历史履约，再决定新申请；插件不会自动答复。':'手动改决策会重新推荐AI，只填入不发送';bar.querySelector('select').value=d.manual&&!d.humanReview?.required?d.code:'auto';");
+for(const d of [S,P])fs.writeFileSync(d+'decision-layer.js',s);
+s=fs.readFileSync(P+'content.js','utf8').replace('    const cur = rp;\n    if (!cur) return;',"    const review=currentDecision().humanReview;if(review?.required)return toast(review.reason,5000);\n    const cur = rp;\n    if (!cur) return;");
+s=s.replace("handoff:aiView.handoff?aiView.reason:'',diagnostics:","handoff:currentDecision().humanReview?.required?currentDecision().humanReview.reason:aiView.handoff?aiView.reason:'',humanReview:currentDecision().humanReview||null,diagnostics:");
+s=s.replace('...aiView.cards.map((e,index)=>', '...(currentDecision().humanReview?.required?[]:aiView.cards).map((e,index)=>');
+fs.writeFileSync(P+'content.js',s);
+s=fs.readFileSync(P+'reply-console.js','utf8').replace("boundTabId=tab.id;modelSelect.value=", "boundTabId=tab.id;el('replyAI').disabled=!!r.humanReview?.required;previewButton.disabled=!!r.humanReview?.required;modelSelect.value=");
+fs.writeFileSync(P+'reply-console.js',s);

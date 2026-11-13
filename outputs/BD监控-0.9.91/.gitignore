@@ -1,0 +1,7 @@
+.env
+.env.*
+!.env.example
+node_modules/
+ai-log.json
+ai-events.json
+ai-quota.json

@@ -1,0 +1,17 @@
+const fs=require('fs'),P='outputs/bd-collector-step1-0.9.86/',S='outputs/BD监控-0.9.86/',master='work/scenario-library/scen-runtime.js';let s=fs.readFileSync(master,'utf8');
+s=s.replace("  D10: { name:", "  E01: {type:/买样返款/,name:/退款处理中/},\n  D10: { name:");
+s=s.replace('function match(d, messages, BF)',fs.readFileSync('work/decision-0986/refund-helper.txt','utf8')+'\nfunction match(d, messages, BF)');
+// match uses a slightly different signature in some source versions.
+if(!s.includes('function refundProgress(')){const p=s.indexOf('function match(');if(p<0)throw Error('NO_MATCH');s=s.slice(0,p)+fs.readFileSync('work/decision-0986/refund-helper.txt','utf8')+'\n'+s.slice(p);}
+const marker='  const order=orderFollowUp(messages);';if(!s.includes(marker))throw Error('NO_ORDER');s=s.replace(marker,"  const refund=refundProgress(messages);if(refund.matched){const hit=pick('E01','BD已登记收款/提交财务，当前在等待退款处理；简短确认不是重新同意买样');return hit?{...hit,refundProgress:refund}:null;}\n"+marker);
+s=s.replace('promotionState,', 'promotionState,refundProgress,');if(!/refundProgress[,}]/.test(s.slice(-1800)))throw Error('NO_EXPORT');fs.writeFileSync(master,s);
+const built=require('../scenario-library/lib-build.cjs').build(JSON.parse(fs.readFileSync('work/scenario-library/ph-scenarios-raw.json')),require('path').resolve(S));for(const d of [P,S])fs.writeFileSync(d+'ph-scenarios.js',built.content);
+s=fs.readFileSync(S+'decision-layer.js','utf8');
+s=s.replace("normal_free_sample:'免费样品',", "normal_free_sample:'免费样品',refund_processing:'退款处理中 · 等待处理结果',");
+s=s.replace("humanReview=enabled?repeatSampleReview(messages):{required:false};", "humanReview=enabled?repeatSampleReview(messages):{required:false},refundProgress=enabled&&SC?.SHOPS?.includes(shop)?SC.refundProgress(messages):{matched:false};");
+s=s.replace("if(humanReview.required)code='manual_repeat_sample';", "if(refundProgress.matched&&!promotion.matched&&!humanReview.required)code='refund_processing';if(humanReview.required)code='manual_repeat_sample';");
+s=s.replace('return{humanReview,promotion,scenario,', 'return{humanReview,refundProgress,promotion,scenario,');
+s=s.replace("function ruleOverride(d){", "function ruleOverride(d){if(d?.code==='refund_processing'){const items=d.scenario&&SC?SC.cards(d.scenario.key):[];return{rule:'refund_processing',reason:'退款处理中：依据BD已登记收款/提交财务的表述，等待处理结果；未确认到账，不能重新选品下单。'+(!items.length?'场景参考话术未启用或缺译文，请人工回复。':''),items,manualRequired:!items.length};}");
+s=s.replace("if(d.code==='free_sample_video')return'决策：", "if(d.code==='refund_processing')return'决策：退款处理中 · BD已表示登记收款/提交财务，未确认到账，不回到选品下单';if(d.code==='free_sample_video')return'决策：");
+s=s.replace("function check(reply,d){", "function check(reply,d){if(d?.code==='refund_processing'){const all=[reply.local,reply.en,reply.zh].join(' ');const issues=[];if(/choose.{0,30}(?:products?|items?)|add.{0,30}(?:cart|basket)|(?:use|claim).{0,20}(?:voucher|coupon)|place.{0,15}(?:order)|(?:send|provide|share).{0,25}(?:account|gcash|maya|payment details)|选.{0,10}(?:商品|款)|加.{0,10}购物车|领券|下单|(?:发|提供).{0,15}(?:收款|账号|账户)/i.test(all))issues.push('REFUND_STAGE_REGRESSION');if(/refund (?:has been|was|is) (?:completed|sent)|(?:we|i)(?:'ve| have)? (?:already )?(?:refunded|transferred)|已(?:经)?(?:完成退款|退款到账|转账成功)|款项已到账/i.test(all))issues.push('REFUND_RECEIPT_UNPROVEN');if(/(?:make|film|post|create).{0,25}(?:first|new|three|3) (?:videos?|products?)|拍.{0,10}(?:首|新|三个|3个).{0,5}视频/i.test(all))issues.push('REFUND_NEW_TASK');if(issues.length)return issues;}");
+for(const d of [P,S])fs.writeFileSync(d+'decision-layer.js',s);

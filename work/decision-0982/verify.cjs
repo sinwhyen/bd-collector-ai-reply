@@ -1,0 +1,11 @@
+'use strict';const fs=require('fs'),cp=require('child_process'),path=require('path'),crypto=require('crypto');
+const S=path.resolve('outputs/BD监控-0.9.82'),P=path.resolve('outputs/bd-collector-step1-0.9.82');
+const tests=['proxy-route-test','right-reply-test','identity-test','order-test','a01-test','d09-test','e04-test','d10-test','reference-test','new-0968-test','new-0967-test','auto-order-test','new-0964-test','new-0962-test','test','regression-test','context-test','ui-test','prev-0961-test','qualification-test'];
+const result={version:'0.9.82',tests:{},installed:false,realModelCalls:0};
+for(const t of tests){try{cp.execFileSync(process.execPath,['work/decision-0982/'+t+'.cjs'],{timeout:60000,stdio:'pipe'});result.tests[t]=true;console.log('PASS',t);}catch(e){result.tests[t]=false;console.log('FAIL',t,String(e.stderr||e.stdout).slice(-2500));}}
+const smoke=require('../scenario-library/smoke-cases.cjs').run(S,fs.readFileSync(S+'/ph-scenarios.js','utf8'));result.smokeCases=smoke.results.length;result.smokePassed=smoke.results.every(x=>x.ok);if(!result.smokePassed)console.log(smoke.results.filter(x=>!x.ok));
+function js(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?['node_modules','local-knowledge','updates'].includes(e.name)?[]:js(path.join(dir,e.name)):/\.(?:js|cjs)$/.test(e.name)?[path.join(dir,e.name)]:[]);}
+const files=[...js(S),...js(P)];for(const file of files)cp.execFileSync(process.execPath,['--check',file],{stdio:'pipe'});result.syntaxFiles=files.length;
+for(const f of ['decision-layer.js','ph-scenarios.js','buy-sample-flow.js','stage1-context.js','stage1-privacy.js','decision-policy.js','reply-lib.js'])if(!fs.readFileSync(S+'/'+f).equals(fs.readFileSync(P+'/'+f)))throw Error('SHARED_MISMATCH_'+f);
+const hash=f=>crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');result.transportUnchanged=hash(S+'/network/shared-transport.cjs')===hash('outputs/BD监控-0.9.79/network/shared-transport.cjs');
+result.a01=JSON.parse(fs.readFileSync('work/decision-0982/a01-results.json'));fs.writeFileSync('work/decision-0982/verification.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result,null,2));if(!Object.values(result.tests).every(Boolean)||!result.smokePassed||!result.transportUnchanged)process.exitCode=1;

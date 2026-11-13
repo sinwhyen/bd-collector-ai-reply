@@ -1,0 +1,11 @@
+'use strict';
+const CAPTURE_SCRIPT_ID='bd-api-capture-explicit-optin';let captureConfigQueue=Promise.resolve(),captureWriteQueue=Promise.resolve();
+function syncCaptureRegistration(){captureConfigQueue=captureConfigQueue.catch(()=>{}).then(async()=>{const {config={}}=await chrome.storage.local.get('config'),enabled=config.apiCaptureMode===true;const scripts=await chrome.scripting.getRegisteredContentScripts({ids:[CAPTURE_SCRIPT_ID]});if(enabled&&!scripts.length)await chrome.scripting.registerContentScripts([{id:CAPTURE_SCRIPT_ID,matches:['https://*.tiktokshopglobalselling.com/affiliate/creator/detail*'],js:['capture-enable.js'],runAt:'document_start',world:'MAIN',persistAcrossSessions:true}]);if(!enabled&&scripts.length)await chrome.scripting.unregisterContentScripts({ids:[CAPTURE_SCRIPT_ID]});return{ok:true,enabled};});return captureConfigQueue;}
+void syncCaptureRegistration().catch(()=>console.warn('[BD接口抓取] 启动注册失败；请在设置中重新保存开关'));
+chrome.storage.onChanged.addListener((changes,area)=>{if(area==='local'&&changes.config)void syncCaptureRegistration().catch(()=>{});});
+chrome.runtime.onMessage.addListener((msg,sender,reply)=>{
+ if(!['BD_API_CAPTURE_RECORD','BD_API_CAPTURE_SYNC'].includes(msg?.type)||sender.id!==chrome.runtime.id)return;
+ if(msg.type==='BD_API_CAPTURE_SYNC'){syncCaptureRegistration().then(reply).catch(()=>reply({ok:false,reason:'无法注册抓取脚本，请重新加载插件并重试'}));return true;}
+ if(!sender.tab||!/^https:\/\/(?:[a-z0-9-]+\.)*tiktokshopglobalselling\.com\/affiliate\/creator\/detail(?:[?/#]|$)/i.test(sender.url||sender.tab.url||''))return;
+ captureWriteQueue=captureWriteQueue.catch(()=>{}).then(async()=>{const {config={},bdApiCaptureRecords=[]}=await chrome.storage.local.get(['config','bdApiCaptureRecords']);if(config.apiCaptureMode!==true)return{ok:false,disabled:true};const record=BDC_API_CAPTURE.cleanRecord(msg.record);if(!record)return{ok:false};const signature=JSON.stringify(record);if(bdApiCaptureRecords.some(x=>JSON.stringify(x.record)===signature))return{ok:true,duplicate:true};const list=[...bdApiCaptureRecords,{capturedAt:new Date().toISOString(),record}].slice(-300);await chrome.storage.local.set({bdApiCaptureRecords:list});return{ok:true,count:list.length};});captureWriteQueue.then(reply).catch(()=>reply({ok:false,reason:'结构抓取保存失败'}));return true;
+});

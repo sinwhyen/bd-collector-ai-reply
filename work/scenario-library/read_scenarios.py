@@ -76,8 +76,14 @@ def main(src, out):
     seen, scenarios, problems = {}, [], []
     for n, r in enumerate(rows[1:], start=2):
         sid = col(r, '场景编号')
-        if not sid: continue
         name = col(r, '场景名称'); stage = col(r, '所属阶段')
+        if not sid:
+            if name and any(col(r, k) for k in ['识别信号（必须有）', '回复重点', '是否转人工']):
+                sid = 'AUTO-' + hashlib.sha1(name.encode('utf-8')).hexdigest()[:10]
+                problems.append(f'第{n}行场景编号为空：生成内部编号 {sid}（{name}），原表未修改；建议以后补正式编号')
+            else:
+                if name: problems.append(f'第{n}行 {name}：缺编号且没有识别/回复/转人工内容，未导入')
+                continue
         must, mustnot = lines(col(r, '识别信号（必须有）')), lines(col(r, '识别信号（不能有）'))
         refs = [col(r, '参考话术1'), col(r, '参考话术2'), col(r, '参考话术3', 0), col(r, '参考话术3', 1)]
         anti = col(r, '反面例子（错在哪）')

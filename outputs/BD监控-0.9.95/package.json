@@ -1,0 +1,14 @@
+{
+  "name": "bd-monitor-ai",
+  "private": true,
+  "version": "0.9.95",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.4.0"
+  },
+  "scripts": {
+    "start": "node bd-monitor-server.js"
+  }
+}
