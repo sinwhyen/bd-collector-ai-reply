@@ -1,0 +1,14 @@
+const A=require('assert/strict'),vm=require('vm'),fs=require('fs');
+const F=require('../../outputs/BD监控-0.9.123/buy-sample-flow.js');
+for(const text of ['Please send me your GCash account number.','Please provide your Maya account number.','Please share your TNG account number.','请发送GCash账号。'])A.equal(F.asksBankCard(text),false,text);
+for(const text of ['Please send your bank card number.','Please send your GCash account number and bank card number.','Please provide your account number.','请发送银行卡号。'])A.equal(F.asksBankCard(text),true,text);
+const src=fs.readFileSync('outputs/bd-collector-step1-0.9.123/content.js','utf8'),fn=src.slice(src.indexOf('  async function arPick'),src.indexOf('  async function arOneBody'));
+A(src.includes("warning:result.validationMessage||'',error:''"));
+(async()=>{let calls=0;const c={aiEpoch:1,aiReadRefreshing:false,aiOpenGate:{busy:false},readCard:()=>({name:'test'}),cardKeyOf:c=>c.name,replyShopChoiceKey:()=> 'PH',replyShop:()=> 'PH',currentDecision:()=>({code:'refund_review_ready'}),replyLanguage:()=> 'en',BDC_DECISION:{LABELS:{}},arLog:()=>{},selectedAIModel:()=> 'haiku',stage1Key:()=> 'current',generateAI:async()=>{calls++;return {key:'current',epoch:1}},aiView:{key:'current',cards:[{en:'unsafe',blocked:true},{en:'usable',blocked:false}],best:1,warning:'移除1条候选',error:''},autoReply:{stop:false},config:{},englishOnly:()=>true};vm.createContext(c);vm.runInContext(fn,c);A.equal((await c.arPick('test')).texts[0],'usable');A.equal(calls,1);
+c.aiView.cards=[{en:'unsafe',blocked:true,issues:[{rule:'ASKS_BANK_CARD',masked:'不能主动索要银行卡信息'}]}];await A.rejects(c.arPick('test'),/不能主动索要银行卡/);
+c.aiView.cards=[{en:'usable'}];c.aiView.handoff=true;c.aiView.reason='人工核对';await A.rejects(c.arPick('test'),/人工核对/);
+c.autoReply.dry=true;A.equal((await c.arPick('test')).texts[0],'usable');
+c.aiView.cards=[{en:'draft with warning',blocked:true}];A.equal((await c.arPick('test')).texts[0],'draft with warning');
+c.config.killSwitch=true;await A.rejects(c.arPick('test'),/没有可自动填入/);c.config.killSwitch=false;
+c.aiView.handoff=false;c.aiView.key='old';await A.rejects(c.arPick('test'),/旧AI/);
+console.log('PASS 16 wallet and candidate selection checks; model calls 0');})().catch(e=>{console.error(e);process.exitCode=1});

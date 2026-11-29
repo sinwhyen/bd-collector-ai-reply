@@ -1,0 +1,106 @@
+{
+  "manifest_version": 3,
+  "name": "BD话术采集器 · 人工回复测试版",
+  "version": "0.9.136",
+  "description": "手动AI真实聊天推荐，只填入不发送；支持达人资质后台读取、聊天采集与批量任务。",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "downloads",
+    "alarms",
+    "sidePanel",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "BD话术采集器"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.tiktokshopglobalselling.com/affiliate/creator/detail*"
+      ],
+      "js": [
+        "capture-bridge.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://*.tiktok.com/*",
+        "https://*.tiktokglobalshop.com/*",
+        "https://*.tiktokshop.com/*",
+        "https://*.tiktokshopglobalselling.com/*",
+        "https://*.tiktokglobalselling.com/*"
+      ],
+      "js": [
+        "image-codec.js",
+        "api-capture.js",
+        "main-world.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://*.tiktok.com/*",
+        "https://*.tiktokglobalshop.com/*",
+        "https://*.tiktokshop.com/*",
+        "https://*.tiktokshopglobalselling.com/*",
+        "https://*.tiktokglobalselling.com/*"
+      ],
+      "js": [
+        "image-codec.js",
+        "task-scope.js",
+        "invite-policy.js",
+        "update-utils.js",
+        "status-config.js",
+        "msgutil.js",
+        "reply-lib.js",
+        "batch-messages.js",
+        "context-planner.js",
+        "ai-privacy.js",
+        "stage1-privacy.js",
+        "creator-qualification.js",
+        "creator-intent.js",
+        "scene-evidence-v3.js",
+        "stage1-context.js",
+        "ai-adoption.js",
+        "qualification-dom.js",
+        "qualification-diagnostics.js",
+        "rule-context.js",
+        "scene-rules-v3.js",
+        "buy-sample-flow.js",
+        "ph-scenarios.js",
+        "decision-policy.js",
+        "scene-routing-v3.js",
+        "decision-layer.js",
+        "auto-reply-archive.js",
+        "ai-models.js",
+        "auto-recommend-gate.js",
+        "followup-qualification.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "toggle-panel": {
+      "suggested_key": {
+        "default": "Alt+Shift+B"
+      },
+      "description": "显示或隐藏BD插件面板"
+    }
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "minimum_chrome_version": "116"
+}

@@ -1,0 +1,20 @@
+const A=require('assert/strict'),path=require('path'),root=path.resolve('outputs/BD监控-0.9.111'),D=require(root+'/decision-layer'),C=require(root+'/stage1-context'),M=require(root+'/stage1-materials').createMaterials({root});
+const bd=text=>({sender:'bd',text}),cr=text=>({sender:'creator',text});
+const rows=[bd('Please confirm your payment account for the refund.'),cr('Confirmed'),bd('Are you interested in this commission campaign?')];
+const run=messages=>D.evaluate({shop:'PH',messages,qualification:{unitsSold:1,fulfillmentRate:0,videoMax:10}});
+let n=0;function test(name,f){f();n++;console.log('PASS',name)}
+for(const text of ['How do I register?','paano mag register?','如何注册？','I agree','Yes'])test('registration '+text,()=>{const d=run([...rows,cr(text)]);A.equal(d.workflow,'campaign_registration');A.equal(d.scenario.key,'H03');A.equal(d.campaignContext.refundCompleted,false);A.equal(d.campaignContext.registrationConfirmed,false);});
+test('decline is not registration',()=>A.equal(run([...rows,cr('No thanks, not interested')]).workflow,'campaign_declined'));
+test('details stay campaign despite failed qualification',()=>A.equal(run([...rows,cr('What commission does this offer?')]).workflow,'campaign_details'));
+test('current refund question is not campaign',()=>A.notEqual(run([...rows,cr('Where is my refund?')]).workflow,'campaign_registration'));
+test('new sample request not campaign',()=>A.notEqual(run([...rows,cr('Can I request another sample?')]).code,'campaign_followup'));
+test('no campaign does not infer registration',()=>A.notEqual(run([cr('How do I register?')]).workflow,'campaign_registration'));
+test('new invitation supersedes campaign',()=>A.notEqual(run([...rows,bd('Would you like to learn more about our cooperation?'),cr('Yes')]).workflow,'campaign_registration'));
+test('same message refund then campaign',()=>A.equal(run([bd('Your refund is being handled. Are you interested in our campaign?'),cr('How do I register?')]).workflow,'campaign_registration'));
+test('request uses only relevant standards',()=>{const p=M.prepare({clientId:'mock',conversationToken:'mock',shopCode:'PH',context:C.prepare([...rows,cr('How do I register?')])});A.equal(p.decision.workflow,'campaign_registration');A.equal(p.requestData.cases.length,0);A.equal(p.requestData.manual,null);A(!p.requestData.scenarioLibrary);A(p.requestData.standardReplies.every(x=>x.sourceId.startsWith('H03')));A(p.request.system.includes('registrationConfirmed=false'));});
+const d=run([...rows,cr('How do I register?')]);
+test('reject wrong monthly threshold',()=>A(D.check({en:'You need minimum 3 monthly sales to apply for free samples.'},d).includes('CAMPAIGN_WRONG_WORKFLOW')));
+test('reject refund output',()=>A(D.check({en:'Please send your account for a refund.'},d).includes('CAMPAIGN_WRONG_WORKFLOW')));
+test('do not claim unperformed registration',()=>A(D.check({en:"I've successfully registered you!"},d).includes('CAMPAIGN_REGISTRATION_UNCONFIRMED')));
+test('safe H03 adaptation',()=>A.equal(D.check({...D.ruleOverride(d).items[0],decisionFollowed:true},d).length,0));
+console.log({passed:n,realCalls:0});

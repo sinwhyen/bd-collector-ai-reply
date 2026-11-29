@@ -1,0 +1,14 @@
+const fs=require('fs'),vm=require('vm'),a=require('assert/strict');
+const s=fs.readFileSync('outputs/bd-collector-step1-0.9.126/content.js','utf8');const start=s.indexOf('  function stage1DecisionFacts('),end=s.indexOf('\n',s.indexOf('  function stage1Key()',start));
+const ctx={};vm.createContext(ctx);vm.runInContext(s.slice(start,s.indexOf('  function stage1Key()',start)),ctx);
+const f=x=>JSON.stringify(ctx.stage1DecisionFacts(x));
+a.equal(f({code:'free_sample_video',historyRef:'M1',qualification:{status:'pass'},replyRefs:['M2']}),f({replyRefs:['M22'],qualification:{status:'pass'},historyRef:'M21',code:'free_sample_video'}));
+a.notEqual(f({code:'free_sample_video'}),f({code:'refund_processing'}));
+a.notEqual(f({qualification:{status:'pass'}}),f({qualification:{status:'fail'}}));
+a.notEqual(f({flow:{agreed:false}}),f({flow:{agreed:true}}));
+const line=s.match(/const cardKeyOf = .*;/)[0];vm.runInContext('const nameKey=x=>x.toLowerCase();'+line+';globalThis.cardKeyOf=cardKeyOf;',ctx);
+a.equal(ctx.cardKeyOf({name:'A',avatar:'old'}),ctx.cardKeyOf({name:'A',avatar:'new'}));a.notEqual(ctx.cardKeyOf({name:'A'}),ctx.cardKeyOf({name:'B'}));
+const O=require('../../outputs/BD监控-0.9.126/model-output.js');const good={analysis:'mock',replies:[{en:'a'},{en:'b'},{en:'c'}],best:1,handoff:false};const data=x=>({stop_reason:'end_turn',content:[{type:'text',text:JSON.stringify(x)}]});
+a.deepEqual(O.decode(data({response:good})).output,good);a.deepEqual(O.decode(data({...good,replies:JSON.stringify(good.replies)})).output,good);
+a.throws(()=>O.decode(data({analysis:'private content',secretName:'private',best:1})),e=>{a.equal(e.code,'AI_JSON_SCHEMA');a.equal(e.responseFormat.outputShape,'json_without_replies');a.equal(e.responseFormat.repliesType,'missing');a(!JSON.stringify(e.responseFormat).includes('private'));return true;});
+console.log('PASS provenance/avatar do not invalidate; real decision/identity changes do; strict lossless JSON compatibility; structural telemetry contains no text');

@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>自动回复记录导出</title>
+<style>body{font:15px/1.65 system-ui,sans-serif;color:#202b38;background:#f6f8fa;margin:0}main{max-width:760px;margin:36px auto;padding:28px;background:white;border:1px solid #dce2e8;border-radius:12px}h1{font-size:24px;margin-top:0}button{font:inherit;padding:10px 18px;border-radius:7px;border:1px solid #b6c2cf;background:#fff;cursor:pointer}#export{background:#185fa3;color:white;border:0}button:disabled{opacity:.55;cursor:wait}small{color:#526174}#error{color:#b42318;white-space:pre-wrap}#status{padding:12px;background:#eef5fc;border-radius:7px}li{margin-bottom:6px}</style></head>
+<body><main><h1>自动回复记录导出</h1><p>查看聊过哪些达人、聊了什么、当时识别到哪个合作阶段。</p>
+<p id="status" role="status">正在读取本机记录…</p><label>开始日期 <input type="date" id="fromDate"></label> <label>结束日期 <input type="date" id="toDate"></label><small>按处理日期筛选，留空表示不限</small><button id="export" disabled>导出 Excel</button> <button id="refresh">刷新记录</button><p id="error" role="alert"></p>
+<ul><li>达人总览：按店铺和达人汇总，最新记录排在前面。</li><li>回复明细：完整回复、中文意思、来源、发送结果。</li><li>聊天上下文：每次处理时已经读取的消息。</li><li>AI 候选：当次取得的候选及是否选中。</li></ul>
+<p>“已发送”和“试运行未发送”分开记录；阶段是规则或 AI 的判断，需要人工核实。</p>
+<small>从 0.9.81 安装并刷新页面后的自动回复开始记录。旧版未保存的正文不能补回。仅导出本机记录，不调用模型、不发送消息，不删除已保存记录。图片和视频只记录数量；聊天中的凭据会遮盖。</small>
+</main><script src="xlsx.js"></script><script src="auto-reply-archive.js"></script><script src="auto-reply-export.js"></script></body></html>
